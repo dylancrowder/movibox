@@ -141,12 +141,17 @@ export default function FAQPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
+        "@type": "FAQPage",
         "@id": "https://www.movibox.com.ar/faq#webpage",
         name: "Preguntas frecuentes sobre mudanzas y guardamuebles en Córdoba",
         description:
           "Preguntas y respuestas prácticas sobre cotizaciones, servicios y contratación en Córdoba.",
         url: "https://www.movibox.com.ar/faq",
+        mainEntity: Object.values(faqs).flat().map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
       },
       createBreadcrumbJsonLd([
         { name: "Inicio", path: "/" },
