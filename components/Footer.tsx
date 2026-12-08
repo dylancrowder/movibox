@@ -36,7 +36,7 @@ const contactInfo = [
 
 const Footer = () => {
   return (
-    <footer className="border-t-2 border-primary/40 bg-white" style={{ contain: 'layout style paint' }}>
+    <footer className="border-t-2 border-secondary/70 bg-primary text-white" style={{ contain: 'layout style paint' }}>
       <div className="container px-4 md:px-6 py-24 min-h-[400px]">
         {/* TOP */}
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.6fr_1fr_1fr]">
@@ -51,14 +51,14 @@ const Footer = () => {
               quality={60}
             />
 
-            <p className="max-w-sm text-sm leading-relaxed text-foreground/70">
+            <p className="max-w-sm text-sm leading-relaxed text-white/80">
               Mudanzas residenciales y comerciales en Córdoba. Guardamuebles mensual en espacios cerrados dentro de un galpón sectorizado.
             </p>
           </div>
 
           {/* NAV */}
           <div className="space-y-6">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-foreground">
+            <h3 className="text-sm font-bold uppercase tracking-widest text-white">
               Navegación
             </h3>
 
@@ -67,7 +67,7 @@ const Footer = () => {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="font-medium text-foreground/70 transition-colors hover:text-primary"
+                  className="font-medium text-white/80 transition-colors hover:text-secondary"
                 >
                   {item.label}
                 </Link>
@@ -77,14 +77,14 @@ const Footer = () => {
 
           {/* CONTACT */}
           <div className="space-y-6">
-            <h3 className="text-sm font-bold uppercase tracking-widest text-foreground">
+            <h3 className="text-sm font-bold uppercase tracking-widest text-white">
               Contacto directo
             </h3>
 
-            <div className="space-y-4 text-sm text-foreground/70">
+            <div className="space-y-4 text-sm text-white/80">
               {contactInfo.map(({ icon: Icon, label, value, href }) => (
                 <div key={label} className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-secondary/80 text-white shadow-md shadow-secondary/30">
+                  <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-secondary text-white shadow-md shadow-secondary/30">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </div>
 
@@ -93,21 +93,21 @@ const Footer = () => {
                       href={href}
                       target={href.startsWith("http") ? "_blank" : undefined}
                       rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="flex flex-col transition-colors hover:text-primary"
+                      className="flex flex-col transition-colors hover:text-secondary"
                     >
-                      <span className="text-xs font-semibold uppercase tracking-widest text-foreground/80">
+                      <span className="text-xs font-semibold uppercase tracking-widest text-white/70">
                         {label}
                       </span>
-                      <span className="font-semibold text-foreground/90">
+                      <span className="font-semibold text-white">
                         {value}
                       </span>
                     </a>
                   ) : (
                     <div className="flex flex-col">
-                      <span className="text-xs font-semibold uppercase tracking-widest text-foreground/80">
+                      <span className="text-xs font-semibold uppercase tracking-widest text-white/70">
                         {label}
                       </span>
-                      <span className="font-semibold text-foreground/90">
+                      <span className="font-semibold text-white">
                         {value}
                       </span>
                     </div>
@@ -119,10 +119,10 @@ const Footer = () => {
         </div>
 
         {/* BOTTOM */}
-        <div className="mt-16 flex flex-col items-center gap-2 border-t border-muted pt-10 text-center text-xs text-foreground/70 md:flex-row md:justify-between md:text-left">
+        <div className="mt-16 flex flex-col items-center gap-2 border-t border-white/20 pt-10 text-center text-xs text-white/70 md:flex-row md:justify-between md:text-left">
           <p>
             © {new Date().getFullYear()}{" "}
-            <span className="font-bold text-foreground">
+            <span className="font-bold text-white">
               Movibox Mudanzas
             </span>
             . Todos los derechos reservados.
@@ -135,7 +135,7 @@ const Footer = () => {
                 href="https://www.linkedin.com/in/dylan-crowder-681226277/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-primary transition-colors hover:text-primary/80"
+                className="font-semibold text-secondary transition-colors hover:text-secondary/80"
               >
                 Dylan
               </a>
@@ -146,7 +146,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram de Movibox"
-              className="text-foreground/50 transition-colors hover:text-primary"
+              className="text-white/70 transition-colors hover:text-secondary"
             >
               <Instagram className="h-4 w-4" />
             </a>

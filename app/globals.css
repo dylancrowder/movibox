@@ -4,72 +4,66 @@
 
 @layer base {
   :root {
-    /* Movibox Design System - Professional & Coherent */
-    /* Primary: Azul Movibox #1e3a5f */
-    --primary: 217 68% 25%;
+    --primary: 218 74% 45%;
     --primary-foreground: 0 0% 100%;
 
-    /* Secondary: Naranja Movibox #ff9800 */
-    --secondary: 39 100% 50%;
+    --secondary: 20 100% 54%;
     --secondary-foreground: 0 0% 100%;
 
-    /* Neutrals */
-    --background: 217 33% 96%;
-    --foreground: 230 59% 10%;
+    --background: 216 26% 97%;
+    --foreground: 218 72% 15%;
     --card: 0 0% 100%;
-    --card-foreground: 230 59% 10%;
+    --card-foreground: 218 72% 15%;
     --popover: 0 0% 100%;
-    --popover-foreground: 230 59% 10%;
+    --popover-foreground: 218 72% 15%;
 
-    /* Muted variants */
-    --muted: 210 17% 84%;
-    --muted-foreground: 216 17% 35%;
+    --muted: 214 21% 85%;
+    --muted-foreground: 215 17% 35%;
 
-    /* Accent */
-    --accent: 39 100% 85%;
-    --accent-foreground: 230 59% 10%;
+    --accent: 216 26% 97%;
+    --accent-foreground: 218 72% 15%;
 
     /* States */
     --destructive: 4 97% 59%;
     --destructive-foreground: 0 0% 100%;
 
     /* Borders & Ring */
-    --border: 210 17% 84%;
-    --input: 210 17% 84%;
-    --ring: 39 100% 50%;
+    --border: 214 21% 85%;
+    --input: 214 21% 85%;
+    --ring: 20 100% 54%;
 
     /* Radius */
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 230 59% 10%;
-    --foreground: 217 33% 96%;
+    --background: 218 72% 15%;
+    --foreground: 216 26% 97%;
 
-    --card: 230 59% 17%;
-    --card-foreground: 217 33% 96%;
+    --card: 218 72% 19%;
+    --card-foreground: 216 26% 97%;
 
-    --popover: 230 59% 17%;
-    --popover-foreground: 217 33% 96%;
+    --popover: 218 72% 19%;
+    --popover-foreground: 216 26% 97%;
 
-    --primary: 217 68% 60%;
-    --primary-foreground: 230 59% 10%;
+    --primary: 218 74% 55%;
+    --primary-foreground: 218 72% 15%;
 
-    --secondary: 39 100% 60%;
-    --secondary-foreground: 230 59% 10%;
+    --secondary: 20 100% 60%;
+    --secondary-foreground: 218 72% 15%;
 
-    --muted: 230 59% 23%;
-    --muted-foreground: 216 17% 60%;
+    --muted: 218 45% 24%;
+    --muted-foreground: 214 21% 75%;
 
-    --accent: 217 50% 40%;
-    --accent-foreground: 217 33% 96%;
+    --accent: 218 45% 24%;
+    --accent-foreground: 216 26% 97%;
 
     --destructive: 4 97% 59%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 230 59% 23%;
-    --input: 230 59% 23%;
-    --ring: 39 100% 50%;
+    --border: 218 45% 24%;
+    --input: 218 45% 24%;
+    --ring: 20 100% 60%;
   }
 }
 
@@ -144,7 +138,7 @@
 /* Botones: hover dorado brillante */
 @layer components {
   .btn-brand-hover:hover {
-    background-color: #E5A000;
+    background-color: #d9570e;
   }
 }
 

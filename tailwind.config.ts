@@ -26,39 +26,40 @@ const config = {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
 
-        // Primario - Azul Movibox
         primary: {
-          50:  "#f0f4f9",
-          100: "#d9e8f5",
-          200: "#b3d0eb",
-          300: "#8db9e1",
-          400: "#6da2d7",
-          500: "#4d8bcd",
-          600: "#2d5a8f",
-          700: "#1e3a5f",
-          800: "#152947",
-          900: "#0c1929",
-          950: "#050d16",
-          DEFAULT: "#1e3a5f",
+          50:  "#eaf1fc",
+          100: "#d5e3f9",
+          200: "#abc7f2",
+          300: "#81abeb",
+          400: "#578fe4",
+          500: "#1e5bc6",
+          600: "#194aa3",
+          700: "#153a80",
+          800: "#10295d",
+          900: "#0b1f44",
+          950: "#06142f",
+          DEFAULT: "#1e5bc6",
           foreground: "#ffffff",
         },
 
-        // Secundario - Naranja Movibox
         secondary: {
-          50:  "#fff7e6",
-          100: "#ffe0b2",
-          200: "#ffc866",
-          300: "#ffb03d",
-          400: "#ff9800",
-          500: "#ff8a00",
-          600: "#e68900",
-          700: "#cc7700",
-          800: "#b26600",
-          900: "#805200",
-          950: "#663d00",
-          DEFAULT: "#ff9800",
+          50:  "#fff1e8",
+          100: "#ffe3d1",
+          200: "#ffc7a3",
+          300: "#ffab75",
+          400: "#ff8f47",
+          500: "#ff6a13",
+          600: "#d9570e",
+          700: "#b3440b",
+          800: "#8c3509",
+          900: "#662606",
+          950: "#401804",
+          DEFAULT: "#ff6a13",
           foreground: "#ffffff",
         },
+
+        navy: "#0b1f44",
+        slate: "#4a5568",
 
         // WhatsApp Verde
         whatsapp: {
@@ -79,17 +80,17 @@ const config = {
 
         // Grises Neutrales
         neutral: {
-          50:  "#fafafa",
-          100: "#edf2f7",
-          200: "#e2e8f0",
-          300: "#cbd5e0",
-          400: "#a0aec0",
+          50:  "#ffffff",
+          100: "#f4f6f9",
+          200: "#e5eaf0",
+          300: "#d1d9e3",
+          400: "#aab5c4",
           500: "#718096",
           600: "#4a5568",
-          700: "#2d3748",
-          800: "#1a202c",
-          900: "#0a0e27",
-          950: "#030612",
+          700: "#344054",
+          800: "#1f2937",
+          900: "#0b1f44",
+          950: "#06142f",
         },
 
         // Estados
@@ -100,16 +101,16 @@ const config = {
 
         // Legacy brand colors (kept for backward compatibility)
         brand: {
-          DEFAULT: "#1e3a5f",
-          deep: "#1e3a5f",
-          bright: "#ff9800",
-          orange: "#ff9800",
-          darkblue: "#1e3a5f",
-          lightblue: "#2d5a8f",
+          DEFAULT: "#1e5bc6",
+          deep: "#0b1f44",
+          bright: "#ff6a13",
+          orange: "#ff6a13",
+          darkblue: "#0b1f44",
+          lightblue: "#1e5bc6",
           graphite: "#4a5568",
-          industrial: "#2d3748",
+          industrial: "#0b1f44",
           metallic: "#718096",
-          soft: "#f0f4f9",
+          soft: "#f4f6f9",
         },
 
         destructive: {
@@ -182,10 +183,10 @@ const config = {
       },
 
       boxShadow: {
-        card: "0 1px 3px rgba(30, 58, 95, 0.12)",
-        "card-hover": "0 4px 12px rgba(30, 58, 95, 0.15)",
-        modal: "0 20px 40px rgba(30, 58, 95, 0.25)",
-        "input-focus": "0 0 0 3px rgba(255, 152, 0, 0.1)",
+        card: "0 1px 3px rgba(11, 31, 68, 0.12)",
+        "card-hover": "0 4px 12px rgba(11, 31, 68, 0.15)",
+        modal: "0 20px 40px rgba(11, 31, 68, 0.25)",
+        "input-focus": "0 0 0 3px rgba(255, 106, 19, 0.18)",
       },
 
       transitionDuration: {

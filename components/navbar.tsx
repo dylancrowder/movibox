@@ -31,12 +31,12 @@ export function Navbar() {
   const handleLinkClick = () => setIsOpen(false);
 
   const baseLinkClass =
-    "relative font-semibold text-sm uppercase tracking-[0.14em] transition-colors after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-200 after:content-['']";
+    "relative font-semibold text-sm uppercase tracking-[0.14em] transition-colors after:absolute after:-bottom-2 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-secondary after:transition-transform after:duration-200 after:content-['']";
 
   const linkClass = (href: string) =>
     pathname === href
-      ? `${baseLinkClass} font-extrabold text-primary after:scale-x-100`
-      : `${baseLinkClass} text-foreground/70 hover:text-primary hover:after:scale-x-100`;
+      ? `${baseLinkClass} font-extrabold text-white after:scale-x-100`
+      : `${baseLinkClass} text-white/85 hover:text-secondary hover:after:scale-x-100`;
 
   const linkClassMobile = (href: string) =>
     pathname === href
@@ -45,7 +45,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b-2 border-primary/10 bg-white/85 shadow-lg shadow-primary/5 backdrop-blur-md transition-transform duration-300 supports-[backdrop-filter]:bg-white/75 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-white/20 bg-primary shadow-lg shadow-primary/20 transition-transform duration-300 ${
         isVisible ? "translate-y-0" : "lg:-translate-y-full"
       }`}
     >
@@ -98,7 +98,7 @@ export function Navbar() {
             <SheetTrigger asChild className="lg:hidden">
               <Button
                 variant="ghost"
-                className="text-foreground hover:bg-primary/10 hover:text-primary"
+                className="text-white hover:bg-white/10 hover:text-white"
                 aria-label="Abrir menú"
               >
                 <Menu className="!h-6 !w-6" />
