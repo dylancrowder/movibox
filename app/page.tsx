@@ -118,6 +118,49 @@ const benefits = [
   },
 ];
 
+
+
+
+
+
+
+
+
+
+
+
+const cards = [
+  {
+    number: "01",
+    title: "Mudanzas",
+    description: "Trasladamos tus pertenencias de forma organizada y segura.",
+  },
+  {
+    number: "02",
+    title: "Fletes",
+    description: "Soluciones de transporte para cada tipo de traslado.",
+  },
+  {
+    number: "03",
+    title: "Guardamuebles",
+    description: "Espacios seguros para guardar tus pertenencias.",
+  },
+];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const homePageSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -157,7 +200,7 @@ export default function Home() {
 
       {/* HERO */}
       {/* HERO: RUTA CRÍTICA (Sin animaciones pesadas para bajar el LCP delay) */}
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden pt-24">
+      <section className="relative flex min-h-[95svh] items-center overflow-hidden pt-24">
         <Image
           src={img}
           alt="Flota de Movibox para mudanzas y fletes en Córdoba"
@@ -174,18 +217,14 @@ export default function Home() {
         <div className="container relative z-10 px-4 pb-24 pt-16 md:px-6">
           <div className="flex flex-col items-center text-center md:items-start md:text-left">
             <div className="space-y-6 md:max-w-2xl">
-              <span className="inline-flex items-center justify-center rounded-full bg-white/15 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white/90 border border-white/20">
-                Empresa de transporte y depósito
-              </span>
+
 
               {/* El H1 ahora renderiza sin esperar a JS de animaciones */}
               <h1 className="text-4xl font-black text-white sm:text-6xl leading-tight">
                 Mudanzas y Guardamuebles en Córdoba Capital
               </h1>
 
-              <p className="text-lg text-white/90 sm:text-xl leading-relaxed">
-                En <strong>Movibox Mudanzas</strong> ofrecemos servicios de mudanza en Córdoba Capital y provincia, además de guardamuebles con espacios cerrados en un galpón sectorizado.
-              </p>
+
 
               <div className="flex flex-col items-center gap-4 sm:flex-row md:items-start">
                 <HeroButtons />
@@ -198,57 +237,59 @@ export default function Home() {
           <ChevronDown className="h-10 w-10 text-white/60 animate-bounce" />
         </div>
       </section>
-      {/* ABOUT */}
-      <section className="bg-white py-32">
-        <div className="container px-4 md:px-6 grid gap-16 lg:grid-cols-2 items-center">
-          <ScrollAnimation animation="fade-up" className="space-y-8">
-            <span className="inline-block text-sm font-bold uppercase tracking-widest text-secondary-700 bg-secondary-100 px-3 py-1.5 rounded-full">
-              Mucho más que un traslado
-            </span>
 
+      {/* 333333333333333333333333333333333333333333333333333333333333333333333 */}
 
-            <h2 className="text-4xl font-black sm:text-5xl leading-tight text-primary">
-              Mudanzas y guardamuebles en Córdoba, con galpón propio
+      {/* selecionar*/}
+      <section className="relative isolate w-full overflow-hidden py-24 md:py-32">
+
+        {/* Fondo dividido en dos colores */}
+        <div className="absolute inset-0 -z-10">
+          <div className="h-1/2 bg-[#0B1F44]" />
+          <div className="h-1/2 bg-[#FF6A13]" />
+        </div>
+
+        <div className="mx-auto max-w-7xl px-6">
+
+          {/* Título y subtítulo */}
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
+              Nuestros servicios
+              
             </h2>
-            <p className="text-lg leading-relaxed text-neutral-600">
 
-              Desde Córdoba brindamos un servicio integral que incluye{" "}
-              <strong>mudanzas completas</strong>, <strong>almacenamiento seguro</strong> y{" "}
-              <strong>fletes especializados.</strong> Cada
-              servicio es planificado según el tipo de carga, ubicación y tiempo de entrega
-              requerido.
+            <p className="mt-4 text-base leading-relaxed text-white/80 md:text-lg">n trasladar, transportar y almacenar
+              tus pertenencias.
             </p>
-            <p className="text-lg text-neutral-600">
-              Contamos con un equipo profesional que maneja cada
-              traslado con cuidado.
-            </p>
-            <ul className="space-y-4">
-              {aboutHighlights.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <span className="mt-1 rounded-full bg-secondary-500 p-1.5 text-white shadow-md flex-shrink-0">
-                    <CheckCircle2 className="h-4 w-4" />
-                  </span>
+          </div>
 
-                  <span className="text-sm font-medium text-neutral-700">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </ScrollAnimation>
+          {/* Tres tarjetas */}
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {cards.map((card) => (
+              <div
+                key={card.number}
+                className="group rounded-2xl border border-gray-100 bg-white p-8 shadow-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
+              >
+                <span className="text-sm font-semibold text-[#FF6A13]">
+                  {card.number}
+                </span>
 
-          <ScrollAnimation animation="slide-in-right">
-            <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-[903/763]">
-              <Image
-                src={mudanza_imagen}
-                alt="Equipo profesional de Movibox Mudanzas realizando mudanza"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-                quality={70}
-              />
-            </div>
-          </ScrollAnimation>
+                <h3 className="mt-5 text-2xl font-bold text-[#0B1F44]">
+                  {card.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-gray-500">
+                  {card.description}
+                </p>
+
+                <div className="mt-8 h-1 w-12 rounded-full bg-[#FF6A13] transition-all duration-300 group-hover:w-20" />
+              </div>
+            ))}
+          </div>
+
         </div>
       </section>
+
 
       {/* SERVICES */}
       <section className="bg-accent py-32">

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, MapPin, Instagram } from "lucide-react";
-import logo from "../public/images/iconos/logo-movibox.svg";
+
 
 const quickLinks = [
   { label: "Inicio", href: "/" },
@@ -43,7 +43,7 @@ const Footer = () => {
           {/* BRAND */}
           <div className="space-y-8">
             <Image
-              src={logo}
+              src="https://cdn.builder.io/api/v1/image/assets%2F8b62ca2d48894c09820e34e091dc7d21%2F8820e1eb1eec4260809fb46e01336d8d?format=webp&amp;width=800&amp;height=1200"
               alt="Movibox Mudanzas"
               width={220}
               height={60}
