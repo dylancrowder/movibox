@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
@@ -5,7 +6,6 @@ import {
   MapPin,
   PackageCheck,
   ChevronDown,
-  CheckCircle2,
   ShieldCheck,
   Clock,
   ArrowRight,
@@ -16,9 +16,7 @@ import HeroButtons from "@/components/HeroButtons";
 import Link from "next/link";
 import img from "../public/images/header/flota.webp";
 import { Button } from "@/components/ui/button";
-import mudanza_imagen from "@/public/images/camion/imagen_fish2.webp"
 import wsp from "@/public/images/iconos/whatsapp.webp";
-
 import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
 
 export const metadata: Metadata = {
@@ -26,11 +24,9 @@ export const metadata: Metadata = {
   description:
     "Conocé los servicios de mudanza y guardamuebles de Movibox en Córdoba Capital y provincia. Consultá por WhatsApp cuál se adapta a tu necesidad.",
   alternates: { canonical: "https://www.movibox.com.ar/" },
-
   openGraph: {
     type: "website",
-    title:
-      "Mudanzas y guardamuebles en Córdoba | Movibox",
+    title: "Mudanzas y guardamuebles en Córdoba | Movibox",
     description:
       "Conocé los servicios de mudanza y guardamuebles de Movibox en Córdoba Capital y provincia.",
     url: "https://www.movibox.com.ar/",
@@ -51,19 +47,9 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const stats = [
-  { icon: Truck, label: "Transporte", value: "Camión" },
-  { icon: MapPin, label: "Cobertura", value: "Córdoba" },
-  { icon: Clock, label: "Consultas", value: "Por WhatsApp" },
-];
+// ANCHO GENERAL DE TODAS LAS SECCIONES
+const containerWidth = "mx-auto w-[90%] md:w-[80%] max-w-7xl";
 
-const aboutHighlights = [
-  "Mudanzas y fletes en Córdoba Capital y provincia",
-  "Guardamuebles en espacios cerrados dentro de un galpón sectorizado",
-  "Contratación mensual para almacenamiento temporal",
-  "Camión equipado para mudanzas residenciales y comerciales",
-];
-//h
 const services = [
   {
     icon: Truck,
@@ -118,17 +104,6 @@ const benefits = [
   },
 ];
 
-
-
-
-
-
-
-
-
-
-
-
 const cards = [
   {
     number: "01",
@@ -147,20 +122,6 @@ const cards = [
   },
 ];
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 const homePageSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -172,34 +133,32 @@ const homePageSchema = {
       url: "https://www.movibox.com.ar/",
       primaryImageOfPage: "https://www.movibox.com.ar/images/header/flota.webp",
       mainEntity: {
-        "@id": "https://www.movibox.com.ar/#movingcompany"
-      }
+        "@id": "https://www.movibox.com.ar/#movingcompany",
+      },
     },
     {
       "@type": "BreadcrumbList",
-      "itemListElement": [
+      itemListElement: [
         {
           "@type": "ListItem",
-          "position": 1,
-          "name": "Inicio",
-          "item": "https://www.movibox.com.ar"
-        }
-      ]
-    }
-  ]
+          position: 1,
+          name: "Inicio",
+          item: "https://www.movibox.com.ar",
+        },
+      ],
+    },
+  ],
 };
 
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col overflow-x-hidden">
-
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageSchema) }}
       />
 
       {/* HERO */}
-      {/* HERO: RUTA CRÍTICA (Sin animaciones pesadas para bajar el LCP delay) */}
       <section className="relative flex min-h-[95svh] items-center overflow-hidden pt-24">
         <Image
           src={img}
@@ -207,24 +166,20 @@ export default function Home() {
           fill
           className="object-cover"
           priority
-          fetchPriority="high" // Prioridad máxima para el navegador
-          loading="eager"      // Fuerza la carga inmediata
+          fetchPriority="high"
+          loading="eager"
           sizes="100vw"
-          quality={60}         // Bajamos un 5% más para ganar velocidad
+          quality={60}
         />
-        <div className="absolute inset-0 bg-black/60" /> {/* Simplificado gradiente */}
 
-        <div className="container relative z-10 px-4 pb-24 pt-16 md:px-6">
+        <div className="absolute inset-0 bg-black/60" />
+
+        <div className={`relative z-10 ${containerWidth} pb-24 pt-16`}>
           <div className="flex flex-col items-center text-center md:items-start md:text-left">
             <div className="space-y-6 md:max-w-2xl">
-
-
-              {/* El H1 ahora renderiza sin esperar a JS de animaciones */}
               <h1 className="text-4xl font-black text-white sm:text-6xl leading-tight">
                 Mudanzas y Guardamuebles en Córdoba Capital
               </h1>
-
-
 
               <div className="flex flex-col items-center gap-4 sm:flex-row md:items-start">
                 <HeroButtons />
@@ -238,80 +193,75 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 333333333333333333333333333333333333333333333333333333333333333333333 */}
-
-      {/* selecionar*/}
+      {/* NUESTROS SERVICIOS - TARJETAS */}
       <section className="relative isolate w-full overflow-hidden py-24 md:py-32">
-
-        {/* Fondo dividido en dos colores */}
-        <div className="absolute inset-0 -z-10">
-          <div className="h-1/2 bg-[#0B1F44]" />
-          <div className="h-1/2 bg-[#FF6A13]" />
+        <div className="absolute inset-0 -z-10 flex flex-col">
+          <div className="h-1/2 w-full bg-primary" />
+          <div className="h-1/2 w-full bg-white" />
         </div>
 
-        <div className="mx-auto max-w-7xl px-6">
-
-          {/* Título y subtítulo */}
-          <div className="mx-auto mb-12 max-w-2xl text-center">
+        <div className={`relative ${containerWidth}`}>
+          <div className="mb-12">
             <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
               Nuestros servicios
-              
             </h2>
 
-            <p className="mt-4 text-base leading-relaxed text-white/80 md:text-lg">n trasladar, transportar y almacenar
-              tus pertenencias.
+            <p className="mt-4 text-base leading-relaxed text-white/80 md:text-lg">
+              Nos encargamos de trasladar, transportar y almacenar tus
+              pertenencias.
             </p>
           </div>
 
-          {/* Tres tarjetas */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
             {cards.map((card) => (
               <div
                 key={card.number}
-                className="group rounded-2xl border border-gray-100 bg-white p-8 shadow-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
+                className="group flex flex-col items-start justify-start rounded-2xl border border-gray-100 bg-white p-8 text-left shadow-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
               >
-                <span className="text-sm font-semibold text-[#FF6A13]">
+                <span className="text-left text-sm font-semibold text-[#FF6A13]">
                   {card.number}
                 </span>
 
-                <h3 className="mt-5 text-2xl font-bold text-[#0B1F44]">
+                <h3 className="mt-5 text-left text-2xl font-bold text-[#0B1F44]">
                   {card.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-gray-500">
+                <p className="mt-3 text-left text-sm leading-7 text-gray-500">
                   {card.description}
                 </p>
 
-                <div className="mt-8 h-1 w-12 rounded-full bg-[#FF6A13] transition-all duration-300 group-hover:w-20" />
+                <div className="mt-auto pt-8">
+                  <div className="h-1 w-12 rounded-full bg-[#FF6A13] transition-all duration-300 group-hover:w-20" />
+                </div>
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
-
       {/* SERVICES */}
       <section className="bg-accent py-32">
-        <div className="container px-4 md:px-6 text-center">
-          <ScrollAnimation animation="fade-up" className="space-y-6 mb-20">
-            <span className="inline-block text-sm font-bold uppercase tracking-widest text-secondary-700 bg-secondary-100 px-3 py-1.5 rounded-full">
+        <div className={`${containerWidth} text-center`}>
+          <ScrollAnimation
+            animation="fade-up"
+            className="mb-20 space-y-6"
+          >
+            <span className="inline-block rounded-full bg-secondary-100 px-3 py-1.5 text-sm font-bold uppercase tracking-widest text-secondary-700">
               Nuestros servicios
             </span>
 
-
-            <h2 className="text-4xl font-black sm:text-5xl leading-tight text-primary">
+            <h2 className="text-4xl font-black leading-tight text-primary sm:text-5xl">
               Mudanzas y guardamuebles - Soluciones completas en Córdoba
             </h2>
 
-            <p className="text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-              Cada servicio está diseñado para ofrecer seguridad, eficiencia y confiabilidad.
-              Desde mudanzas residenciales hasta fletes especializados y almacenamiento, nos
-              adaptamos a tus necesidades y garantizamos atención profesional en cada etapa.
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-neutral-600">
+              Cada servicio está diseñado para ofrecer seguridad, eficiencia y
+              confiabilidad. Desde mudanzas residenciales hasta fletes
+              especializados y almacenamiento, nos adaptamos a tus necesidades y
+              garantizamos atención profesional en cada etapa.
             </p>
           </ScrollAnimation>
 
-          {/* FILA HORIZONTAL CENTRADA */}
           <div className="mb-12 flex flex-wrap justify-center gap-8">
             {services.map((service, index) => (
               <ScrollAnimation
@@ -320,21 +270,7 @@ export default function Home() {
                 delay={index * 100}
               >
                 <Link href={service.href}>
-                  <article className="
-  w-full
-  max-w-[360px]
-  min-h-[520px]
-  flex flex-col
-  rounded-3xl
-  overflow-hidden
-  border border-primary/70
-  bg-white
-  shadow-sm
-  transition
-  hover:-translate-y-1
-  hover:shadow-lg
-">
-
+                  <article className="flex min-h-[520px] w-full max-w-[360px] flex-col overflow-hidden rounded-3xl border border-primary/70 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                     <div className="relative aspect-video overflow-hidden">
                       <Image
                         src={service.image}
@@ -346,19 +282,9 @@ export default function Home() {
                       />
                     </div>
 
-                    {/* Contenido */}
-                    <div className="p-8 flex flex-col flex-1 text-left">
-
-                      <div className="flex items-center gap-3 mb-3">
-                        <div
-                          className="
-                  rounded-full
-                  p-3
-                  bg-muted/40
-                  ring-1 ring-primary/40
-                  text-primary
-                "
-                        >
+                    <div className="flex flex-1 flex-col p-8 text-left">
+                      <div className="mb-3 flex items-center gap-3">
+                        <div className="rounded-full bg-muted/40 p-3 text-primary ring-1 ring-primary/40">
                           <service.icon className="h-5 w-5" />
                         </div>
 
@@ -367,19 +293,13 @@ export default function Home() {
                         </div>
                       </div>
 
-                      {/* Descripción */}
-                      <p className="text-sm text-slate-600 mb-6">
-
+                      <p className="mb-6 text-sm text-slate-600">
                         {service.description}
                       </p>
 
-                      {/* CTA */}
-                      <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-2 transition-colors duration-200 hover:text-orange-500 hover:underline active:text-orange-700 cursor-pointer">
+                      <span className="mt-auto inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary underline-offset-2 transition-colors duration-200 hover:text-orange-500 hover:underline active:text-orange-700">
                         Conocer más <ArrowRight className="h-4 w-4" />
                       </span>
-
-
-
                     </div>
                   </article>
                 </Link>
@@ -387,49 +307,55 @@ export default function Home() {
             ))}
           </div>
 
-
           <ScrollAnimation animation="fade-up">
             <div className="mt-6 flex justify-center">
-              <Button
-                asChild
-                variant="primary"
-                size="lg"
-              >
+              <Button asChild variant="primary" size="lg">
                 <Link href="/mudanzas">Ver mudanzas</Link>
               </Button>
             </div>
-
-
           </ScrollAnimation>
         </div>
       </section>
 
-
-
-
       {/* BENEFITS */}
       <section className="bg-neutral-100 py-32">
-        <div className="container px-4 md:px-6 text-center">
-          <ScrollAnimation animation="fade-up" className="space-y-6 mb-20">
-            <span className="inline-block text-sm font-bold uppercase tracking-widest text-secondary-700 bg-secondary-100 px-3 py-1.5 rounded-full">
+        <div className={`${containerWidth} text-center`}>
+          <ScrollAnimation
+            animation="fade-up"
+            className="mb-20 space-y-6"
+          >
+            <span className="inline-block rounded-full bg-secondary-100 px-3 py-1.5 text-sm font-bold uppercase tracking-widest text-secondary-700">
               Por qué elegirnos
             </span>
-            <h2 className="text-4xl font-black sm:text-5xl leading-tight text-primary">
+
+            <h2 className="text-4xl font-black leading-tight text-primary sm:text-5xl">
               Beneficios de mudarte y guardar muebles al mejor precio
             </h2>
-            <p className="text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-              Nuestro compromiso es brindarte un servicio confiable y profesional. Cada traslado se ejecuta con seguridad, eficiencia y respeto por tus pertenencias. La experiencia nos permiten ofrecer soluciones adaptadas a cada cliente.
+
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-neutral-600">
+              Nuestro compromiso es brindarte un servicio confiable y
+              profesional. Cada traslado se ejecuta con seguridad, eficiencia y
+              respeto por tus pertenencias. La experiencia nos permiten ofrecer
+              soluciones adaptadas a cada cliente.
             </p>
           </ScrollAnimation>
 
           <div className="grid gap-8 md:grid-cols-2">
             {benefits.map((benefit, index) => (
-              <ScrollAnimation key={benefit.title} animation="fade-up" delay={index * 120}>
-                <article className="h-full rounded-md border border-neutral-300 bg-white p-8 shadow-card hover:shadow-card-hover hover:-translate-y-1">
-                  <div className="rounded-full bg-secondary-500 w-fit p-3 text-white mb-4">
+              <ScrollAnimation
+                key={benefit.title}
+                animation="fade-up"
+                delay={index * 120}
+              >
+                <article className="h-full rounded-md border border-neutral-300 bg-white p-8 shadow-card transition hover:-translate-y-1 hover:shadow-card-hover">
+                  <div className="mb-4 w-fit rounded-full bg-secondary-500 p-3 text-white">
                     <benefit.icon className="h-6 w-6" />
                   </div>
-                  <h3 className="text-lg font-semibold text-primary mb-3">{benefit.title}</h3>
+
+                  <h3 className="mb-3 text-lg font-semibold text-primary">
+                    {benefit.title}
+                  </h3>
+
                   <p className="text-sm leading-relaxed text-neutral-600">
                     {benefit.description}
                   </p>
@@ -442,19 +368,23 @@ export default function Home() {
 
       {/* BLOG SEO SECTION */}
       <section className="bg-secondary-50 py-32">
-        <div className="container px-4 md:px-6">
-          <ScrollAnimation animation="fade-up" className="text-center space-y-6 mb-20">
-            <span className="inline-block text-sm font-bold uppercase tracking-widest text-secondary-700 bg-secondary-100 px-3 py-1.5 rounded-full">
+        <div className={containerWidth}>
+          <ScrollAnimation
+            animation="fade-up"
+            className="mb-20 space-y-6 text-center"
+          >
+            <span className="inline-block rounded-full bg-secondary-100 px-3 py-1.5 text-sm font-bold uppercase tracking-widest text-secondary-700">
               Blog & Consejos
             </span>
 
-            <h2 className="text-4xl font-black sm:text-5xl leading-tight text-primary">
+            <h2 className="text-4xl font-black leading-tight text-primary sm:text-5xl">
               Consejos útiles para mudanzas y guardamuebles en Córdoba
             </h2>
 
-            <p className="text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-              Compartimos guías prácticas, recomendaciones y experiencias reales para ayudarte
-              a planificar tu mudanza, reducir costos y proteger tus pertenencias.
+            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-neutral-600">
+              Compartimos guías prácticas, recomendaciones y experiencias reales
+              para ayudarte a planificar tu mudanza, reducir costos y proteger
+              tus pertenencias.
             </p>
           </ScrollAnimation>
 
@@ -479,18 +409,23 @@ export default function Home() {
                 href: "/blog/errores-comunes-al-contratar-una-mudanza",
               },
             ].map((post, index) => (
-              <ScrollAnimation key={post.title} animation="fade-up" delay={index * 120}>
-                <article className="h-full rounded-md bg-white p-8 shadow-card border border-neutral-300 flex flex-col hover:shadow-card-hover hover:-translate-y-1">
-                  <div className="text-lg font-semibold text-primary mb-3">
+              <ScrollAnimation
+                key={post.title}
+                animation="fade-up"
+                delay={index * 120}
+              >
+                <article className="flex h-full flex-col rounded-md border border-neutral-300 bg-white p-8 shadow-card transition hover:-translate-y-1 hover:shadow-card-hover">
+                  <div className="mb-3 text-lg font-semibold text-primary">
                     {post.title}
                   </div>
-                  <p className="text-sm text-neutral-600 mb-6 leading-relaxed">
+
+                  <p className="mb-6 text-sm leading-relaxed text-neutral-600">
                     {post.description}
                   </p>
 
                   <Link
                     href={post.href}
-                    className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-primary underline-offset-2 transition-colors duration-200 hover:text-secondary-600 hover:underline active:text-secondary-700 cursor-pointer"
+                    className="mt-auto inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary underline-offset-2 transition-colors duration-200 hover:text-secondary-600 hover:underline active:text-secondary-700"
                   >
                     Leer artículo <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -509,34 +444,25 @@ export default function Home() {
         </div>
       </section>
 
-
-
-
       {/* CALL TO ACTION FINAL */}
       <section className="bg-white py-32">
-        <div className="container mx-auto px-4 md:px-6 text-center">
+        <div className={containerWidth}>
           <ScrollAnimation
             animation="fade-up"
-            className="space-y-8 max-w-3xl mx-auto"
+            className="mx-auto max-w-3xl space-y-8 text-center"
           >
-            <h2 className="text-4xl font-black sm:text-5xl text-primary leading-tight">
+            <h2 className="text-4xl font-black leading-tight text-primary sm:text-5xl">
               ¿Listo para coordinar tu mudanza o flete?
             </h2>
 
             <p className="text-lg leading-relaxed text-neutral-600">
-
               Nuestro equipo especializado te asesora en cada etapa: embalaje,
               traslado, depósito y entrega final. Recibí un presupuesto rápido,
               claro y sin compromiso.
             </p>
 
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              {/* WhatsApp */}
-              <Button
-                asChild
-                variant="whatsapp"
-                size="lg"
-              >
+              <Button asChild variant="whatsapp" size="lg">
                 <WhatsAppConversionLink
                   href="https://wa.me/5493512586221"
                   className="flex items-center gap-3"
@@ -552,14 +478,12 @@ export default function Home() {
                 </WhatsAppConversionLink>
               </Button>
 
-              {/* Ver ubicación */}
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-              >
-                <Link href="/contacto#ubicacion" className="flex items-center gap-2">
-                  <MapPin className="w-5 h-5" />
+              <Button asChild variant="outline" size="lg">
+                <Link
+                  href="/contacto#ubicacion"
+                  className="flex items-center gap-2"
+                >
+                  <MapPin className="h-5 w-5" />
                   Ver ubicación
                 </Link>
               </Button>
