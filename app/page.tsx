@@ -208,7 +208,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/60" />
 
         <div className={`relative z-10 ${containerWidth} pb-24 pt-16`}>
-          <div className="flex flex-col items-center text-center md:items-start md:text-left">
+          <div className="flex flex-col items-start text-left md:items-start md:text-left">
             <div className="space-y-5 md:max-w-2xl">
               <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">
                 Mudanzas y guardamuebles en Córdoba
@@ -219,7 +219,7 @@ export default function Home() {
                 Presupuesto rápido por WhatsApp.
               </p>
 
-              <div className="w-full px-3 pt-1 sm:px-0">
+              <div className="w-full pt-1">
                 <HeroButtons />
               </div>
             </div>

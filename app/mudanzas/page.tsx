@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowRight,
   CalendarDays,
   ChevronDown,
   Clock3,
@@ -14,21 +15,16 @@ import {
   Truck,
   UsersRound,
 } from "lucide-react";
-import { ScrollAnimation } from "@/components/scroll-animation";
 import FAQ from "@/components/FAQ";
-import { Breadcrumb } from "@/components/Breadcrumb";
-import { Button } from "@/components/ui/button";
 import HeroButtons from "@/components/HeroButtons";
 import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
 import { VehicleImageCarousel } from "@/components/vehicle-image-carousel";
-
-
 import wsp from "@/public/images/iconos/whatsapp.webp";
 
 export const metadata: Metadata = {
   title: "Mudanzas en Córdoba Capital y Provincia | Movibox",
   description:
-    "Empresa de mudanzas en Córdoba para casas, departamentos y oficinas. Camión, ayudantes y protección de muebles. Coordiná tu presupuesto por WhatsApp.",
+    "Empresa de mudanzas en Córdoba para casas, departamentos y oficinas. Camión, ayudantes y protección de muebles. Pedí tu presupuesto por WhatsApp.",
   alternates: {
     canonical: "https://www.movibox.com.ar/mudanzas",
   },
@@ -38,27 +34,168 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mudanzas en Córdoba Capital | Movibox",
+    title: "Mudanzas en Córdoba Capital y Provincia | Movibox",
     description:
-      "Mudanzas de casas, departamentos y oficinas en Córdoba Capital y provincia. Consultá por WhatsApp.",
-    images: [
-      "https://www.movibox.com.ar/images/header/flota.webp",
-    ],
+      "Mudanzas de casas, departamentos y oficinas en Córdoba Capital y provincia. Camión, ayudantes y presupuesto por WhatsApp.",
+    images: ["https://www.movibox.com.ar/images/header/flota.webp"],
   },
   openGraph: {
     type: "website",
-    title: "Mudanzas en Córdoba Capital y provincia | Movibox",
+    title: "Mudanzas en Córdoba Capital y Provincia | Movibox",
     description:
       "Mudanzas de casas, departamentos y oficinas en Córdoba Capital y provincia. Camión, ayudantes para carga y descarga y cotizaciones por WhatsApp.",
     url: "https://www.movibox.com.ar/mudanzas",
     images: [
       {
         url: "https://www.movibox.com.ar/images/header/flota.webp",
-        alt: "Flota de Movibox para mudanzas en Córdoba",
+        alt: "Flota de Movibox para mudanzas en Córdoba Capital y provincia",
       },
     ],
   },
 };
+
+const containerWidth = "mx-auto w-[90%] md:w-[80%] max-w-7xl";
+const primaryButtonClass =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
+const secondaryButtonClass =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-md bg-secondary px-5 text-sm font-bold text-secondary-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
+const outlineButtonClass =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-md border border-primary bg-white px-5 text-sm font-bold text-primary shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
+const googleReviewsUrl =
+  "https://www.google.com/search?q=Movibox+mudanzas+y+guardamuebles";
+
+const reviews = [
+  {
+    inicial: "L",
+    name: "Ludmila Bustos",
+    origin: "Cliente de Movibox · Reseña en Google",
+    text: "¡Excelente el servicio!!! Nos encantó, los chicos cargaron y embalaron todo con mucho cuidado. El camión un lujo, están muy bien preparados y se nota que tienen muchísima experiencia. Muchas gracias por todo 🙌🏻",
+    rating: 5,
+    googleUrl: "https://maps.app.goo.gl/PsUtQbGTV6SiYhsG9",
+  },
+  {
+    inicial: "P",
+    name: "Pedro César Costa",
+    origin: "Cliente de Movibox · Reseña en Google",
+    text: "¡Excelente, muy rápido, eficiente, el camión mucho espacio y los chicos trataron todo con mucho cuidado. Muy recomendable!!!",
+    rating: 5,
+    googleUrl: "https://maps.app.goo.gl/FUxGnmCGp4zV8smr8",
+  },
+  {
+    inicial: "P",
+    name: "Pilar Fourcade",
+    origin: "Local Guide · Reseña en Google",
+    text: "Lo busqué siguiendo la referencia de una empresa chilena impecable y estuvieron más que a la altura: celeridad en la respuesta, comunicación clara, organización de logística a medida y un equipazo prolijo y educado en la jornada. Hicimos 3 servicios en uno con profesionalismo y buen precio. Y todo muy cuidado!",
+    rating: 5,
+    googleUrl: googleReviewsUrl,
+  },
+];
+
+const benefits = [
+  {
+    icon: Truck,
+    title: "Camión para el traslado",
+    description:
+      "Un vehículo de Movibox destinado a realizar la mudanza acordada.",
+  },
+  {
+    icon: UsersRound,
+    title: "Carga y descarga",
+    description:
+      "Personal para acompañar las tareas de carga y descarga de tus pertenencias.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Protección de muebles",
+    description:
+      "Mantas, film, fajas y herramientas para proteger y sujetar los muebles durante el traslado.",
+  },
+  {
+    icon: PackageCheck,
+    title: "Organización del servicio",
+    description:
+      "Coordinamos origen, destino, fecha y detalles del traslado antes de comenzar.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Coordinación directa",
+    description:
+      "Podés consultar y coordinar los detalles de tu mudanza por WhatsApp.",
+  },
+];
+
+const pasos = [
+  {
+    step: "1",
+    title: "Nos contactás por WhatsApp",
+    description: "Iniciamos la conversación para conocer qué necesitás.",
+    icon: MessageCircle,
+  },
+  {
+    step: "2",
+    title: "Nos contás los detalles",
+    description:
+      "Compartinos qué trasladás, el origen, el destino y la fecha.",
+    icon: PackageCheck,
+  },
+  {
+    step: "3",
+    title: "Presupuestamos y coordinamos",
+    description:
+      "Te enviamos el presupuesto y coordinamos la fecha del servicio.",
+    icon: CalendarDays,
+  },
+  {
+    step: "4",
+    title: "Realizamos la mudanza",
+    description:
+      "Hacemos la carga, el traslado y la descarga según lo coordinado.",
+    icon: Truck,
+  },
+];
+
+const faqItems = [
+  {
+    question: "¿Qué incluye el servicio de mudanza?",
+    answer:
+      "Incluye camión, personal para carga y descarga, organización del traslado y protección de muebles con mantas, film, fajas y herramientas.",
+  },
+  {
+    question: "¿Los ayudantes están incluidos?",
+    answer:
+      "Sí, el servicio contempla personal para la carga y descarga. Coordinamos el trabajo según lo que necesitás trasladar.",
+  },
+  {
+    question: "¿Cómo se calcula el precio?",
+    answer:
+      "En Córdoba Capital hay una tarifa por hora. Para otros recorridos, el presupuesto se define según el trayecto y las características de la mudanza.",
+  },
+  {
+    question: "¿El presupuesto tiene algún compromiso?",
+    answer:
+      "El presupuesto es sin compromiso. Si decidís avanzar, coordinamos la fecha y el alcance del servicio.",
+  },
+  {
+    question: "¿Cómo se coordina la fecha?",
+    answer:
+      "Escribinos por WhatsApp con la fecha que tenés en mente, el origen, el destino y qué necesitás trasladar para coordinar el servicio.",
+  },
+  {
+    question: "¿Realizan mudanzas dentro y fuera de Córdoba?",
+    answer:
+      "Sí, trabajamos en Córdoba Capital y distintas localidades de la provincia. Consultanos por tu recorrido.",
+  },
+  {
+    question: "¿Cómo protegen los muebles durante el traslado?",
+    answer:
+      "Usamos mantas, film, fajas y herramientas para proteger y sujetar los muebles durante la mudanza.",
+  },
+  {
+    question: "¿Cuánto tiempo puede durar una mudanza?",
+    answer:
+      "Depende del volumen, el recorrido y las condiciones de acceso. Al pedir el presupuesto, contanos esos detalles para coordinar mejor.",
+  },
+];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -71,19 +208,21 @@ const jsonLd = {
         "Mudanzas de casas, departamentos y oficinas en Córdoba Capital y provincia, con cotizaciones por WhatsApp.",
       url: "https://www.movibox.com.ar/mudanzas",
       primaryImageOfPage: "https://www.movibox.com.ar/images/header/flota.webp",
+      mainEntity: {
+        "@id": "https://www.movibox.com.ar/#movingcompany",
+      },
     },
     {
       "@type": "Service",
-      "@id":
-        "https://www.movibox.com.ar/mudanzas#residential-moving",
+      "@id": "https://www.movibox.com.ar/mudanzas#residential-moving",
       name: "Mudanzas Residenciales en Córdoba",
       description:
         "Mudanzas de casas y departamentos en Córdoba Capital y provincia, con camión y ayudantes para carga y descarga.",
       serviceType: "Mudanzas residenciales",
-      areaServed: {
-        "@type": "City",
-        name: "Córdoba",
-      },
+      areaServed: [
+        { "@type": "City", name: "Córdoba" },
+        { "@type": "State", name: "Córdoba" },
+      ],
       provider: {
         "@id": "https://www.movibox.com.ar/#movingcompany",
       },
@@ -91,20 +230,30 @@ const jsonLd = {
     },
     {
       "@type": "Service",
-      "@id":
-        "https://www.movibox.com.ar/mudanzas#commercial-moving",
+      "@id": "https://www.movibox.com.ar/mudanzas#commercial-moving",
       name: "Mudanzas Comerciales en Córdoba",
       description:
         "Mudanzas de oficinas y locales en Córdoba Capital y provincia.",
       serviceType: "Mudanzas comerciales",
-      areaServed: {
-        "@type": "City",
-        name: "Córdoba",
-      },
+      areaServed: [
+        { "@type": "City", name: "Córdoba" },
+        { "@type": "State", name: "Córdoba" },
+      ],
       provider: {
         "@id": "https://www.movibox.com.ar/#movingcompany",
       },
       telephone: "+5493512586221",
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
     {
       "@type": "BreadcrumbList",
@@ -113,7 +262,7 @@ const jsonLd = {
           "@type": "ListItem",
           position: 1,
           name: "Inicio",
-          item: "https://www.movibox.com.ar",
+          item: "https://www.movibox.com.ar/",
         },
         {
           "@type": "ListItem",
@@ -126,91 +275,7 @@ const jsonLd = {
   ],
 };
 
-/* =========================================================
-   RESEÑAS REALES DE GOOGLE
-   ========================================================= */
-
-const reviews = [
-  {
-    name: "Ludmila Bustos",
-    text: "Excelente el servicio!!! Nos encantó, los chicos cargaron y embalaron todo con mucho cuidado. El camión un lujo, están muy bien preparados y se nota que tienen muchísima experiencia.\n\nMuchas gracias por todo 🙌🏻",
-    rating: 5,
-    image: "/images/reviews/fotogoogle.png",
-    googleUrl: "https://maps.app.goo.gl/PsUtQbGTV6SiYhsG9",
-  },
-   {
-    name: "Pedro César Costa",
-    text: "Excelente, muy rápido, eficiente, el camión mucho espacio y los chicos trataron todo con mucho cuidado. Muy recomendable!!!",
-    rating: 5,
-    image: "/images/reviews/fp.png",
-    googleUrl: "https://maps.app.goo.gl/FUxGnmCGp4zV8smr8",
-  },
-];
-
 export default function MudanzasPage() {
-  const benefits = [
-    {
-      icon: Truck,
-      title: "Camión para el traslado",
-      description: "Un vehículo de Movibox destinado a realizar la mudanza acordada.",
-    },
-    {
-      icon: UsersRound,
-      title: "Carga y descarga",
-      description: "Personal para acompañar las tareas de carga y descarga de tus pertenencias.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Protección de muebles",
-      description: "Mantas, film, fajas y herramientas para proteger y sujetar los muebles durante el traslado.",
-    },
-    {
-      icon: PackageCheck,
-      title: "Organización del servicio",
-      description: "Coordinamos origen, destino, fecha y detalles del traslado antes de comenzar.",
-    },
-    {
-      icon: MessageCircle,
-      title: "Coordinación directa",
-      description: "Podés consultar y coordinar los detalles de tu mudanza por WhatsApp.",
-    },
-  ];
-
-  const faqItems = [
-    {
-      question: "¿Qué incluye el servicio de mudanza?",
-      answer: "Incluye camión, personal para carga y descarga, organización del traslado y protección de muebles con mantas, film, fajas y herramientas.",
-    },
-    {
-      question: "¿Los ayudantes están incluidos?",
-      answer: "Sí, el servicio contempla personal para la carga y descarga. Coordinamos el trabajo según lo que necesitás trasladar.",
-    },
-    {
-      question: "¿Cómo se calcula el precio?",
-      answer: "En Córdoba Capital hay una tarifa por hora. Para otros recorridos, el presupuesto se define según el trayecto y las características de la mudanza.",
-    },
-    {
-      question: "¿El presupuesto tiene algún compromiso?",
-      answer: "El presupuesto es sin compromiso. Si decidís avanzar, coordinamos la fecha y el alcance del servicio.",
-    },
-    {
-      question: "¿Cómo se coordina la fecha?",
-      answer: "Escribinos por WhatsApp con la fecha que tenés en mente, el origen, el destino y qué necesitás trasladar para coordinar el servicio.",
-    },
-    {
-      question: "¿Realizan mudanzas dentro y fuera de Córdoba?",
-      answer: "Sí, trabajamos en Córdoba Capital y distintas localidades de la provincia. Consultanos por tu recorrido.",
-    },
-    {
-      question: "¿Cómo protegen los muebles durante el traslado?",
-      answer: "Usamos mantas, film, fajas y herramientas para proteger y sujetar los muebles durante la mudanza.",
-    },
-    {
-      question: "¿Cuánto tiempo puede durar una mudanza?",
-      answer: "Depende del volumen, el recorrido y las condiciones de acceso. Al pedir el presupuesto, contanos esos detalles para coordinar mejor.",
-    },
-  ];
-
   return (
     <>
       <script
@@ -220,304 +285,191 @@ export default function MudanzasPage() {
         }}
       />
 
-      <article className="flex min-h-screen flex-col bg-white overflow-x-hidden">
-
+      <main className="flex min-h-screen flex-col overflow-x-hidden bg-background">
         {/* =====================================================
             HERO
         ====================================================== */}
-
-        <section className="relative flex min-h-screen items-center overflow-hidden overflow-x-hidden bg-black pt-24">
-
+        <section className="relative flex min-h-[95svh] items-center overflow-hidden bg-primary pt-24">
           <Image
             src="/images/header/flota.webp"
-            alt="Vehículos de Movibox para realizar mudanzas"
+            alt="Vehículos de Movibox para realizar mudanzas en Córdoba Capital y provincia"
             fill
-            className="object-cover object-center md:left-1/2 md:w-1/2"
+            className="object-cover"
             priority
-            unoptimized
-            sizes="(min-width: 768px) 50vw, 100vw"
+            fetchPriority="high"
+            loading="eager"
+            sizes="100vw"
+            quality={60}
           />
 
           <div className="absolute inset-0 bg-black/60" />
 
-          <div className="container relative z-10 px-4 pb-24 pt-16 md:px-6">
-
-            <div className="flex flex-col items-center text-center md:w-1/2 md:items-start md:text-left">
-
-              <div className="space-y-6 md:max-w-2xl">
-                <Breadcrumb items={[]} currentPage="Mudanzas" inverted />
-                <span className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/15 px-4 py-2.5 text-xs font-bold uppercase tracking-widest text-white/90">
-                  Casas · Departamentos · Oficinas
-                </span>
-                  
+          <div className={`${containerWidth} relative z-10 pb-24 pt-16`}>
+            <div className="flex flex-col items-start text-left md:items-start md:text-left">
+              <div className="space-y-5 md:max-w-2xl">
                 <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">
-                   <span className="text-secondary-400">
-                    Mudanzas
-                  </span> en Córdoba
-                  <br />
-                
+                  Mudanzas en Córdoba
                 </h1>
-                <p className="text-lg leading-relaxed text-white/90 sm:text-xl">
-                  Nos encargamos de organizar tu mudanza, con camión, ayudantes y protección para tus muebles. Vos no tenés que preocuparte por nada.
+
+                <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 sm:text-lg">
+                  Mudanzas de casas, departamentos y oficinas en Córdoba Capital
+                  y provincia, con camión, ayudantes y protección para tus
+                  muebles. Pedí tu presupuesto por WhatsApp.
                 </p>
-                <p className="text-sm leading-relaxed text-white/80">
-                  Trabajamos en Córdoba Capital y localidades de la provincia. Coordinamos cada detalle directamente por WhatsApp.
-                </p>
-                <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start md:items-center [&_a]:h-auto [&_a]:min-h-12 [&_a]:whitespace-normal [&_a]:px-4">
+
+                <div className="w-full pt-1">
                   <HeroButtons
                     whatsappMessage="Hola, quiero solicitar un presupuesto para una mudanza. Origen: ... Destino: ... Fecha: ..."
-                    whatsappLabel="Solicitar presupuesto por WhatsApp"
+                    whatsappLabel="Presupuesto por WhatsApp"
                   />
-                </div>
-                <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-medium text-white/90 md:justify-start">
-                  <span>Camión para el traslado</span>
-                  <span>Personal para carga y descarga</span>
-                  <span>Protección de muebles</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <a
-            href="#camion"
-            aria-label="Ir a la sección del camión"
-            className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 md:block"
+          <Link
+            href="#que-incluye"
+            aria-label="Bajar a qué incluye tu mudanza"
+            className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            <ChevronDown className="h-10 w-10 animate-bounce text-white/60" />
-          </a>
-
+            <ChevronDown className="h-10 w-10 animate-bounce text-white/80" />
+          </Link>
         </section>
 
-
         {/* =====================================================
-            POR QUÉ ELEGIRNOS
+            QUÉ INCLUYE TU MUDANZA
         ====================================================== */}
-
-        <section className="bg-neutral-100 py-16 sm:py-32 overflow-x-hidden">
-
-          <div className="container px-4 md:px-6 text-center max-w-7xl mx-auto">
-
-            <ScrollAnimation
-              animation="fade-up"
-              className="space-y-6 mb-20"
-            >
-              <span className="inline-block rounded-full bg-secondary-100 px-3 py-1.5 text-sm font-bold uppercase tracking-widest text-secondary-700">
-                Servicio de mudanza
-              </span>
-              <h2 className="text-4xl font-black leading-tight text-primary sm:text-5xl">
+        <section
+          id="que-incluye"
+          className="scroll-mt-20 bg-background py-16 md:py-20"
+        >
+          <div className={`${containerWidth}`}>
+            <div className="mb-10 text-center md:mb-12">
+              <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
                 Qué incluye tu mudanza
               </h2>
-              <p className="mx-auto max-w-2xl text-lg leading-relaxed text-neutral-600">
-                Organizamos el traslado para que sepas qué esperar desde el primer contacto hasta la descarga.
+              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Organizamos el traslado para que sepas qué esperar desde el
+                primer contacto hasta la descarga.
               </p>
-            </ScrollAnimation>
+            </div>
 
-            <div className="grid gap-6 sm:gap-8 grid-cols-1 md:grid-cols-3">
-
-              {benefits.map((benefit, index) => (
-                <ScrollAnimation
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {benefits.map((benefit) => (
+                <article
                   key={benefit.title}
-                  animation="fade-up"
-                  delay={index * 100}
+                  className="flex h-full flex-col rounded-lg bg-white p-6 text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <article className="h-full rounded-md border border-neutral-300 bg-white p-8 text-left shadow-card transition hover:-translate-y-1 hover:shadow-card-hover">
-                    <benefit.icon className="mb-6 h-12 w-12 text-secondary-500" />
-                    <h3 className="mb-3 text-lg font-semibold text-primary">
-                      {benefit.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-neutral-600">
-                      {benefit.description}
-                    </p>
-                  </article>
-                </ScrollAnimation>
+                  <benefit.icon className="mb-4 h-10 w-10 text-secondary" />
+                  <h3 className="text-lg font-bold text-primary">
+                    {benefit.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    {benefit.description}
+                  </p>
+                  <div className="mt-5 h-[3px] w-9 rounded-full bg-secondary" />
+                </article>
               ))}
-
             </div>
           </div>
         </section>
 
         {/* =====================================================
-            CAMIÓN
+            VEHÍCULOS DE MOVIBOX
         ====================================================== */}
-
-        <section
-          id="camion"
-          className="bg-white py-16 sm:py-32 overflow-x-hidden"
-        >
-
-          <div className="container px-4 md:px-6 max-w-7xl mx-auto">
-
-            <ScrollAnimation
-              animation="fade-up"
-              className="text-center space-y-6 mb-16"
-            >
-
-              <span className="inline-block text-sm font-bold uppercase tracking-widest text-secondary-700 bg-secondary-100 px-3 py-1.5 rounded-full">
-                Fotos reales de nuestros vehículos
-              </span>
-
-              <h2 className="text-4xl font-black sm:text-5xl leading-tight text-primary">
+        <section id="camion" className="scroll-mt-20 bg-white py-16 md:py-20">
+          <div className={`${containerWidth}`}>
+            <div className="mb-10 text-center md:mb-12">
+              <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
                 Vehículos de Movibox
               </h2>
-
-              <p className="text-lg text-neutral-600 max-w-2xl mx-auto">
-                Contamos con camión para realizar mudanzas y traslados. Consultá qué servicio se adapta al volumen de tus pertenencias.
+              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Contamos con camión para realizar mudanzas y traslados. Consultá
+                qué servicio se adapta al volumen de tus pertenencias.
               </p>
-
-            </ScrollAnimation>
-
-            <div className="max-w-3xl mx-auto">
-
-              <ScrollAnimation animation="fade-up">
-
-                <article className="rounded-md border border-neutral-300 shadow-card hover:shadow-card-hover transition">
-
-                  <VehicleImageCarousel initialIndex={1} />
-
-                  <div className="p-8 bg-gradient-to-br from-primary-50 to-secondary-50">
-
-                    <h3 className="text-sm text-neutral-600 font-semibold uppercase tracking-wide mb-4">
-                      Organizamos el traslado y tomamos recaudos para proteger tus muebles.
-                    </h3>
-
-                    <ul className="space-y-3 mb-6">
-
-                      <li className="flex items-start gap-2">
-                        <span className="text-secondary-500 font-bold mt-0.5">
-                          ✓
-                        </span>
-                        <span className="text-sm text-neutral-700">
-                          Protección para tus muebles
-                        </span>
-                      </li>
-
-                      <li className="flex items-start gap-2">
-                        <span className="text-secondary-500 font-bold mt-0.5">
-                          ✓
-                        </span>
-                        <span className="text-sm text-neutral-700">
-                          Mantas, film, fajas y herramientas para proteger y sujetar muebles
-                        </span>
-                      </li>
-
-                      <li className="flex items-start gap-2">
-                        <span className="text-secondary-500 font-bold mt-0.5">
-                          ✓
-                        </span>
-                        <span className="text-sm text-neutral-700">
-                          Carga segura durante el traslado
-                        </span>
-                      </li>
-
-                      <li className="flex items-start gap-2">
-                        <span className="text-secondary-500 font-bold mt-0.5">
-                          ✓
-                        </span>
-                        <span className="text-sm text-neutral-700">
-                          Cuidado en cada detalle
-                        </span>
-                      </li>
-
-                    </ul>
-
-                    <Button
-                      asChild
-                      variant="primary"
-                      size="lg"
-                      className="w-full"
-                    >
-                      <WhatsAppConversionLink
-                        href="https://wa.me/5493512586221?text=Hola%20%F0%9F%91%8B%2C%20quer%C3%ADa%20consultar%20por%20una%20mudanza.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20trabajan%20y%20me%20pasan%20un%20presupuesto%3F"
-                      >
-                        <Image
-                          src={wsp}
-                          alt="WhatsApp"
-                          width={32}
-                          height={32}
-                        />
-                        Solicitar presupuesto por WhatsApp
-                      </WhatsAppConversionLink>
-                    </Button>
-
-                  </div>
-                </article>
-
-              </ScrollAnimation>
             </div>
 
+            <div className="mx-auto max-w-3xl">
+              <article className="overflow-hidden rounded-lg bg-background shadow-md transition-shadow duration-300 hover:shadow-xl">
+                <VehicleImageCarousel initialIndex={1} />
+
+                <div className="p-6 md:p-8">
+                  <h3 className="mb-4 text-sm font-bold uppercase tracking-wide text-primary">
+                    Organizamos el traslado y tomamos recaudos para proteger tus
+                    muebles.
+                  </h3>
+
+                  <ul className="mb-6 space-y-2.5 text-sm text-slate-700">
+                    <li className="flex items-start gap-2">
+                      <span className="mt-0.5 font-bold text-secondary">✓</span>
+                      <span>Protección para tus muebles</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="mt-0.5 font-bold text-secondary">✓</span>
+                      <span>
+                        Mantas, film, fajas y herramientas para proteger y
+                        sujetar muebles
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="mt-0.5 font-bold text-secondary">✓</span>
+                      <span>Carga segura durante el traslado</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="mt-0.5 font-bold text-secondary">✓</span>
+                      <span>Cuidado en cada detalle</span>
+                    </li>
+                  </ul>
+
+                  <WhatsAppConversionLink
+                    href="https://wa.me/5493512586221?text=Hola%20%F0%9F%91%8B%2C%20quer%C3%ADa%20consultar%20por%20una%20mudanza.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20trabajan%20y%20me%20pasan%20un%20presupuesto%3F"
+                    className={`${primaryButtonClass} w-full`}
+                  >
+                    <Image
+                      src={wsp}
+                      alt="WhatsApp"
+                      width={24}
+                      height={24}
+                      className="h-5 w-5 object-contain"
+                    />
+                    Presupuesto por WhatsApp
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </WhatsAppConversionLink>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
 
         {/* =====================================================
-            PROCESO SIMPLE
+            ASÍ TRABAJAMOS TU MUDANZA
         ====================================================== */}
-
-        <section className="bg-neutral-100 py-16 sm:py-32 overflow-x-hidden">
-
-          <div className="container px-4 md:px-6 max-w-7xl mx-auto">
-
-            <ScrollAnimation
-              animation="fade-up"
-              className="text-center space-y-6 mb-20"
-            >
-              <h2 className="text-4xl font-black sm:text-5xl leading-tight text-primary">
+        <section className="bg-background py-16 md:py-20">
+          <div className={`${containerWidth}`}>
+            <div className="mb-10 text-center md:mb-12">
+              <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
                 Así trabajamos tu mudanza
               </h2>
-            </ScrollAnimation>
+            </div>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
-              {[
-                {
-                  step: "1",
-                  title: "Nos contactás por WhatsApp",
-                  description: "Iniciamos la conversación para conocer qué necesitás.",
-                  icon: MessageCircle,
-                },
-                {
-                  step: "2",
-                  title: "Nos contás los detalles",
-                  description: "Compartinos qué trasladás, el origen, el destino y la fecha.",
-                  icon: PackageCheck,
-                },
-                {
-                  step: "3",
-                  title: "Presupuestamos y coordinamos",
-                  description: "Te enviamos el presupuesto y coordinamos la fecha del servicio.",
-                  icon: CalendarDays,
-                },
-                {
-                  step: "4",
-                  title: "Realizamos la mudanza",
-                  description: "Hacemos la carga, el traslado y la descarga según lo coordinado.",
-                  icon: Truck,
-                },
-              ].map((item) => (
-
-                <ScrollAnimation
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {pasos.map((item) => (
+                <article
                   key={item.step}
-                  animation="fade-up"
+                  className="flex h-full flex-col items-center rounded-lg bg-white p-6 text-center shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
-
-                  <article className="h-full rounded-md border-2 border-primary-700 bg-white p-6 sm:p-8 text-center shadow-card hover:shadow-card-hover hover:-translate-y-1">
-
-                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-secondary-500 text-lg font-bold text-white">
-                      {item.step}
-                    </div>
-                    <item.icon className="mx-auto mb-4 h-6 w-6 text-secondary-500" />
-                    <h3 className="mb-3 text-xl font-semibold text-primary">
-                      {item.title}
-                    </h3>
-
-                    <p className="text-neutral-600 text-sm leading-relaxed">
-                      {item.description}
-                    </p>
-
-                  </article>
-
-                </ScrollAnimation>
-
+                  <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-base font-black text-secondary-foreground">
+                    {item.step}
+                  </div>
+                  <item.icon className="mb-3 h-6 w-6 text-primary" />
+                  <h3 className="text-lg font-bold text-primary">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                    {item.description}
+                  </p>
+                </article>
               ))}
-
             </div>
           </div>
         </section>
@@ -525,214 +477,191 @@ export default function MudanzasPage() {
         {/* =====================================================
             RESEÑAS DE CLIENTES
         ====================================================== */}
-
-       {/* RESEÑAS DE CLIENTES */}
-<section className="bg-white py-16 sm:py-32 overflow-x-hidden">
-  <div className="container mx-auto px-4 md:px-6 max-w-7xl">
-
-    {/* ENCABEZADO */}
-    <ScrollAnimation
-      animation="fade-up"
-      className="text-center space-y-4 mb-16"
-    >
-      <span className="inline-block text-sm font-bold uppercase tracking-widest text-secondary-700 bg-secondary-100 px-3 py-1.5 rounded-full">
-        Reseñas en Google
-      </span>
-
-      <h2 className="text-4xl font-black sm:text-5xl leading-tight text-primary">
-        Lo que dicen nuestros clientes
-      </h2>
-
-      <p className="text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-        Opiniones reales de clientes que confiaron en Movibox.
-      </p>
-    </ScrollAnimation>
-
-    {/* TARJETAS DE RESEÑAS */}
-    <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
-
-      {reviews.map((review, index) => (
-        <ScrollAnimation
-          key={`${review.name}-${index}`}
-          animation="fade-up"
-          delay={index * 100}
-        >
-
-          <a
-            href={review.googleUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Ver la reseña de ${review.name} en Google`}
-            className="group block h-full"
-          >
-
-            <article className="flex h-full flex-col rounded-md border border-neutral-300 bg-white p-6 sm:p-8 shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 cursor-pointer">
-
-              {/* ESTRELLAS */}
-              <div className="flex items-center gap-1 mb-5">
-                {Array.from({ length: review.rating }).map(
-                  (_, starIndex) => (
-                    <Star
-                      key={starIndex}
-                      className="h-5 w-5 fill-secondary-500 text-secondary-500"
-                    />
-                  )
-                )}
-              </div>
-
-              {/* RESEÑA */}
-              <p className="text-sm sm:text-base leading-relaxed text-neutral-700 mb-7 whitespace-pre-line">
-                “{review.text}”
+        <section className="bg-white py-16 md:py-20">
+          <div className={`${containerWidth}`}>
+            <div className="mb-8 text-center md:mb-10">
+              <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
+                Lo que dicen nuestros clientes
+              </h2>
+              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Opiniones reales de clientes que confiaron en Movibox.
               </p>
+            </div>
 
-              {/* CLIENTE */}
-              <div className="flex items-center gap-4 mt-auto pt-5 border-t border-neutral-200">
+            <div className="grid w-full auto-rows-fr grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {reviews.map((review, index) => (
+                <Link
+                  key={`${review.name}-${index}`}
+                  href={review.googleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Ver la reseña de ${review.name} en Google`}
+                  className="group flex h-full cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+                >
+                  <article className="flex h-full min-h-[190px] w-full flex-col rounded-lg bg-background p-5 shadow-md transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg md:p-6">
+                    <div className="mb-3 flex items-center gap-1">
+                      {Array.from({ length: review.rating }).map((_, starIndex) => (
+                        <Star
+                          key={starIndex}
+                          className="h-4 w-4 fill-secondary text-secondary"
+                        />
+                      ))}
+                    </div>
 
-                {/* FOTO */}
-                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-neutral-100">
-                  <Image
-                    src={review.image}
-                    alt={`Foto de ${review.name}`}
-                    fill
-                    className="object-cover"
-                    sizes="48px"
-                  />
-                </div>
+                    <p className="flex-1 whitespace-pre-line text-sm leading-relaxed text-slate-600">
+                      “{review.text}”
+                    </p>
 
-                {/* NOMBRE */}
-                <div className="min-w-0">
-                  <p className="font-bold text-primary truncate">
-                    {review.name}
-                  </p>
+                    <div className="mt-4 border-t border-slate-200 pt-3">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-bold text-secondary-foreground">
+                          {review.inicial}
+                        </div>
 
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs text-neutral-500">
-                      Cliente de Movibox
-                    </span>
+                        <div className="min-w-0">
+                          <h3 className="truncate text-sm font-bold text-primary">
+                            {review.name}
+                          </h3>
+                          <p className="mt-0.5 text-[10px] text-slate-500">
+                            {review.origin}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </Link>
+              ))}
+            </div>
 
-                    <span className="text-neutral-300">
-                      ·
-                    </span>
-
-                    <span className="text-xs font-semibold text-secondary-700">
-                      Reseña en Google
-                    </span>
-                  </div>
-                </div>
-
-              </div>
-
-              {/* INDICADOR AL PASAR EL MOUSE */}
-              <div className="mt-5 text-xs font-semibold text-secondary-700 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                Ver reseña en Google →
-              </div>
-
-            </article>
-
-          </a>
-
-        </ScrollAnimation>
-      ))}
-
-    </div>
-
-    {/* BOTÓN PARA VER TODAS LAS RESEÑAS */}
-    <ScrollAnimation
-      animation="fade-up"
-      className="flex justify-center mt-12"
-    >
-
-      <a
-        href="https://share.google/HgF8uA5kwawwJXYdq"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Ver todas las reseñas de Movibox en Google"
-        className="inline-flex items-center justify-center rounded-md border-2 border-primary-700 px-6 py-3 text-sm font-bold text-primary-700 transition hover:bg-primary-700 hover:text-white"
-      >
-        Ver todas nuestras reseñas en Google →
-      </a>
-
-    </ScrollAnimation>
-
-  </div>
-</section>
-
-        {/* =====================================================
-            CTA PRINCIPAL
-        ====================================================== */}
-
-      <section className="bg-white py-16 sm:py-32">
-        <div className="container mx-auto max-w-7xl px-4 md:px-6">
-          <ScrollAnimation animation="fade-up" className="mb-12 space-y-6 text-center">
-            <span className="inline-block rounded-full bg-secondary-100 px-3 py-1.5 text-sm font-bold uppercase tracking-widest text-secondary-700">Presupuesto previo</span>
-            <h2 className="text-4xl font-black leading-tight text-primary sm:text-5xl">Precios y presupuestos claros</h2>
-            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-neutral-600">El costo se define según el recorrido y las características de la mudanza. Te compartimos el presupuesto antes de realizar el servicio.</p>
-          </ScrollAnimation>
-          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-            <article className="rounded-md border border-neutral-300 bg-neutral-100 p-8 text-center shadow-card">
-              <Clock3 className="mx-auto mb-4 h-10 w-10 text-secondary-500" />
-              <h3 className="mb-3 text-xl font-semibold text-primary">Dentro de Córdoba Capital</h3>
-              <p className="mb-6 text-sm leading-relaxed text-neutral-600">Consultá la tarifa por hora vigente y qué contempla el servicio.</p>
-              <Button asChild variant="primary" size="lg" className="w-full whitespace-normal sm:w-auto">
-                <Link href="/precios-mudanzas">Ver precios de mudanzas</Link>
-              </Button>
-            </article>
-            <article className="rounded-md border border-neutral-300 bg-neutral-100 p-8 text-center shadow-card">
-              <MapPin className="mx-auto mb-4 h-10 w-10 text-secondary-500" />
-              <h3 className="mb-3 text-xl font-semibold text-primary">Otras localidades</h3>
-              <p className="mb-6 text-sm leading-relaxed text-neutral-600">El presupuesto se prepara según el recorrido y los detalles de tu mudanza.</p>
-              <Button asChild variant="whatsapp" size="lg" className="w-full whitespace-normal sm:w-auto">
-                <WhatsAppConversionLink href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20consultar%20un%20presupuesto%20para%20una%20mudanza%20fuera%20de%20C%C3%B3rdoba%20Capital.%20Origen%3A%20...%20Destino%3A%20...">
-                  <Image src={wsp} alt="WhatsApp" width={28} height={28} />
-                  Solicitar presupuesto
-                </WhatsAppConversionLink>
-              </Button>
-            </article>
+            <div className="mt-8 flex justify-center md:mt-9">
+              <Link
+                href={googleReviewsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={outlineButtonClass}
+              >
+                Ver todas nuestras reseñas en Google
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
-
+        </section>
 
         {/* =====================================================
-            FAQ
+            PRECIOS Y PRESUPUESTOS CLAROS
         ====================================================== */}
+        <section className="bg-background py-16 md:py-20">
+          <div className={`${containerWidth}`}>
+            <div className="mb-10 text-center md:mb-12">
+              <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
+                Precios y presupuestos claros
+              </h2>
+              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                El costo se define según el recorrido y las características de la
+                mudanza. Te compartimos el presupuesto antes de realizar el
+                servicio.
+              </p>
+            </div>
 
-        <section className="py-16 sm:py-32 bg-neutral-100 overflow-x-hidden">
+            <div className="mx-auto grid max-w-4xl grid-cols-1 gap-5 md:grid-cols-2">
+              <article className="flex flex-col items-center rounded-lg bg-white p-6 text-center shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg md:p-8">
+                <Clock3 className="mb-4 h-10 w-10 text-secondary" />
+                <h3 className="text-xl font-bold text-primary">
+                  Dentro de Córdoba Capital
+                </h3>
+                <p className="mt-2 mb-6 text-sm leading-relaxed text-slate-600">
+                  Consultá la tarifa por hora vigente y qué contempla el
+                  servicio.
+                </p>
+                <div className="mt-auto w-full sm:w-auto">
+                  <Link href="/precios-mudanzas" className={primaryButtonClass}>
+                    Ver precios de mudanzas
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </article>
 
-          <div className="container px-4 md:px-6 max-w-7xl mx-auto">
+              <article className="flex flex-col items-center rounded-lg bg-white p-6 text-center shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg md:p-8">
+                <MapPin className="mb-4 h-10 w-10 text-secondary" />
+                <h3 className="text-xl font-bold text-primary">
+                  Otras localidades
+                </h3>
+                <p className="mt-2 mb-6 text-sm leading-relaxed text-slate-600">
+                  El presupuesto se prepara según el recorrido y los detalles de
+                  tu mudanza.
+                </p>
+                <div className="mt-auto w-full sm:w-auto">
+                  <WhatsAppConversionLink
+                    href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20consultar%20un%20presupuesto%20para%20una%20mudanza%20fuera%20de%20C%C3%B3rdoba%20Capital.%20Origen%3A%20...%20Destino%3A%20..."
+                    className={secondaryButtonClass}
+                  >
+                    <Image
+                      src={wsp}
+                      alt="WhatsApp"
+                      width={24}
+                      height={24}
+                      className="h-5 w-5 object-contain"
+                    />
+                    Presupuesto por WhatsApp
+                    <ArrowRight className="h-4 w-4" />
+                  </WhatsAppConversionLink>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
 
-            <ScrollAnimation
-              animation="fade-up"
-              className="text-center space-y-6 mb-20"
-            >
-
-              <h2 className="text-4xl font-black sm:text-5xl text-primary">
+        {/* =====================================================
+            PREGUNTAS FRECUENTES
+        ====================================================== */}
+        <section className="bg-white py-16 md:py-20">
+          <div className={`${containerWidth}`}>
+            <div className="mb-10 text-center md:mb-12">
+              <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
                 Preguntas frecuentes
               </h2>
-
-            </ScrollAnimation>
+            </div>
 
             <FAQ faqs={faqItems} />
-
           </div>
         </section>
 
-        <section className="bg-gradient-to-b from-primary-700 to-primary-800 py-16 text-white sm:py-24">
-          <div className="container mx-auto max-w-3xl px-4 text-center md:px-6">
-            <ScrollAnimation animation="fade-up" className="space-y-7">
-              <h2 className="text-4xl font-black leading-tight sm:text-5xl">¿Listo para organizar tu mudanza?</h2>
-              <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/90">Contanos origen, destino y qué necesitás trasladar. Te enviamos el presupuesto y coordinamos por WhatsApp.</p>
-              <Button asChild variant="whatsapp" size="lg" className="h-auto min-h-12 w-full whitespace-normal px-4 sm:w-auto">
-                <WhatsAppConversionLink href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20solicitar%20un%20presupuesto%20para%20una%20mudanza.%20Origen%3A%20...%20Destino%3A%20...%20Fecha%3A%20..." className="flex items-center gap-3">
-                  <Image src={wsp} alt="WhatsApp" width={28} height={28} />
-                  Solicitar presupuesto por WhatsApp
+        {/* =====================================================
+            CTA FINAL
+        ====================================================== */}
+        <section className="w-full overflow-hidden bg-primary py-14 md:py-20">
+          <div className={`${containerWidth}`}>
+            <div className="mx-auto max-w-3xl text-center text-white">
+              <span className="mb-3 inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-white/90">
+                MOVIBOX · CÓRDOBA
+              </span>
+              <h2 className="text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
+                ¿Listo para organizar tu mudanza?
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/90 md:text-base">
+                Contanos origen, destino y qué necesitás trasladar. Te enviamos
+                el presupuesto y coordinamos por WhatsApp.
+              </p>
+              <div className="mt-6 flex justify-center">
+                <WhatsAppConversionLink
+                  href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20solicitar%20un%20presupuesto%20para%20una%20mudanza.%20Origen%3A%20...%20Destino%3A%20...%20Fecha%3A%20..."
+                  className={secondaryButtonClass}
+                >
+                  <Image
+                    src={wsp}
+                    alt="WhatsApp"
+                    width={24}
+                    height={24}
+                    className="h-5 w-5 object-contain"
+                  />
+                  Presupuesto por WhatsApp
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </WhatsAppConversionLink>
-              </Button>
-            </ScrollAnimation>
+              </div>
+            </div>
           </div>
         </section>
-
-      </article>
+      </main>
     </>
   );
 }
