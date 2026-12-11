@@ -176,7 +176,7 @@ export default function Home() {
           </div>
 
           {/* TARJETAS */}
-          <div className="mt-6 grid w-full grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-4 md:mt-0">
+          <div className="mt-6 grid w-full grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 xl:gap-4 md:mt-0">
             {servicios.map((servicio) => (
               <Link
                 key={servicio.titulo}
@@ -345,7 +345,7 @@ export default function Home() {
           </div>
 
           {/* RESEÑAS */}
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-3">
             {/* RESEÑA 1 */}
             <article className="flex min-h-[190px] flex-col rounded-lg bg-white p-5 shadow-md md:p-6">
               <span className="mb-2 text-3xl font-black leading-none text-secondary">
@@ -407,6 +407,35 @@ export default function Home() {
                       Cliente de Movibox
                       <span className="mx-2">·</span>
                       Reseña en Google
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article className="flex min-h-[190px] flex-col rounded-lg bg-white p-5 shadow-md md:p-6">
+              <span className="mb-2 text-3xl font-black leading-none text-secondary">
+                “
+              </span>
+
+              <p className="flex-1 text-sm leading-relaxed text-slate-600">
+                Excelente atención y mucho cuidado con nuestras cosas. Todo salió
+                muy bien y la mudanza fue más fácil de lo que esperábamos.
+              </p>
+
+              <div className="mt-4 border-t border-slate-200 pt-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-medium text-secondary-foreground">
+                    M
+                  </div>
+
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-primary">
+                      María González
+                    </h3>
+
+                    <p className="mt-0.5 text-[10px] text-slate-500">
+                      Reseña provisional
                     </p>
                   </div>
                 </div>
