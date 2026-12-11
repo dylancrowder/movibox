@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
@@ -24,6 +25,18 @@ const whatsappMessages: Record<string, string> = {
 
 export function WhatsAppButton() {
   const pathname = usePathname();
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const threshold = Math.min(window.innerHeight * 0.75, 520);
+      setPastHero(window.scrollY > threshold);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const message =
     whatsappMessages[pathname] ??
@@ -35,13 +48,20 @@ export function WhatsAppButton() {
     window.open(`https://wa.me/5493512586221?text=${encodedMessage}`, "_blank");
   };
 
+  const visibilityClasses = pastHero
+    ? "opacity-100 translate-y-0 pointer-events-auto md:opacity-100 md:translate-y-0 md:pointer-events-auto"
+    : "opacity-0 translate-y-4 pointer-events-none md:opacity-100 md:translate-y-0 md:pointer-events-auto";
+
+  const buttonClasses = `fixed bottom-6 right-6 z-50 h-16 w-16 rounded-full shadow-lg transition-all duration-300 hover:scale-110 active:scale-95 ${visibilityClasses}`;
+
   if (pathname === "/fletes" || pathname === "/mudanzas") {
-    const title = pathname === "/fletes"
-      ? "Solicitar presupuesto de flete por WhatsApp"
-      : "Solicitar presupuesto de mudanza por WhatsApp";
+    const title =
+      pathname === "/fletes"
+        ? "Solicitar presupuesto de flete por WhatsApp"
+        : "Solicitar presupuesto de mudanza por WhatsApp";
 
     return (
-      <Button asChild variant="whatsapp" size="icon" className="fixed bottom-6 right-6 z-50 h-16 w-16 rounded-full shadow-lg hover:scale-110 active:scale-95">
+      <Button asChild variant="whatsapp" size="icon" className={buttonClasses}>
         <WhatsAppConversionLink
           href={`https://wa.me/5493512586221?text=${encodedMessage}`}
           title={title}
@@ -57,7 +77,7 @@ export function WhatsAppButton() {
       onClick={handleClick}
       variant="whatsapp"
       size="icon"
-      className="fixed bottom-6 right-6 z-50 h-16 w-16 rounded-full shadow-lg hover:scale-110 active:scale-95"
+      className={buttonClasses}
       title="Contacto por WhatsApp – Mudanzas y fletes en Córdoba"
       aria-label="Contactar por WhatsApp para mudanzas y fletes en Córdoba"
     >
