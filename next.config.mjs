@@ -31,9 +31,6 @@ const nextConfig = {
     qualities: [60, 65, 70, 75, 80, 85, 90],
   },
   experimental: {
-    webpackBuildWorker: true,
-    parallelServerBuildTraces: true,
-    parallelServerCompiles: true,
     optimizePackageImports: ['lucide-react', '@radix-ui/*'],
   },
   compress: true,
