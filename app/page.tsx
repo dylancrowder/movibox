@@ -63,7 +63,6 @@ const servicios = [
   },
 ];
 
-
 // DATOS ESTRUCTURADOS SEO
 const homePageSchema = {
   "@context": "https://schema.org",
@@ -224,30 +223,30 @@ export default function Home() {
         <div className={`${containerWidth}`}>
           {/* TITULO */}
           <div className="mb-10 text-center md:mb-12">
-            <h2 className="font-serif text-2xl font-bold text-primary md:text-3xl">
+            <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
               Cuidamos cada detalle.
             </h2>
           </div>
 
           {/* TARJETAS */}
-          <div className="mx-auto grid max-w-3xl grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {/* TARJETA 1 */}
             <article className="flex min-h-[200px] flex-col items-center justify-center rounded-lg bg-white px-6 py-6 text-center shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <div className="mb-4 flex h-16 w-28 items-center justify-center">
+              <div className="mb-4 flex h-24 w-full items-center justify-center">
                 <Image
                   src="/images/iconos/Paquete protegido con escudo y manos.png"
                   alt="Paquete protegido durante la mudanza"
-                  width={112}
-                  height={75}
+                  width={160}
+                  height={108}
                   className="object-contain"
                 />
               </div>
 
-              <h3 className="font-serif text-lg font-bold text-primary">
+              <h3 className="text-lg font-bold text-primary">
                 Trabajo cuidadoso
               </h3>
 
-              <p className="mt-1 max-w-[250px] text-xs leading-relaxed text-slate-600">
+              <p className="mt-1 max-w-[250px] text-sm leading-relaxed text-slate-600">
                 Manipulamos cada objeto con atención, desde la carga hasta la
                 descarga.
               </p>
@@ -257,21 +256,21 @@ export default function Home() {
 
             {/* TARJETA 2 */}
             <article className="flex min-h-[200px] flex-col items-center justify-center rounded-lg bg-white px-6 py-6 text-center shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <div className="mb-4 flex h-16 w-28 items-center justify-center">
+              <div className="mb-4 flex h-24 w-full items-center justify-center">
                 <Image
                   src="/images/iconos/Escudo protector con paquete isométrico.png"
                   alt="Escudo protegiendo un paquete"
-                  width={112}
-                  height={75}
+                  width={160}
+                  height={108}
                   className="object-contain"
                 />
               </div>
 
-              <h3 className="font-serif text-lg font-bold text-primary">
+              <h3 className="text-lg font-bold text-primary">
                 Protección en cada detalle
               </h3>
 
-              <p className="mt-1 max-w-[250px] text-xs leading-relaxed text-slate-600">
+              <p className="mt-1 max-w-[250px] text-sm leading-relaxed text-slate-600">
                 Utilizamos mantas, fajas y elementos de protección para cuidar
                 tus muebles durante el traslado.
               </p>
@@ -281,21 +280,21 @@ export default function Home() {
 
             {/* TARJETA 3 */}
             <article className="flex min-h-[200px] flex-col items-center justify-center rounded-lg bg-white px-6 py-6 text-center shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <div className="mb-4 flex h-16 w-28 items-center justify-center">
+              <div className="mb-4 flex h-24 w-full items-center justify-center">
                 <Image
                   src="/images/iconos/Ícono de depósito con candado naranja.png"
                   alt="Depósito con candado"
-                  width={112}
-                  height={75}
+                  width={160}
+                  height={108}
                   className="object-contain"
                 />
               </div>
 
-              <h3 className="font-serif text-lg font-bold text-primary">
+              <h3 className="text-lg font-bold text-primary">
                 Servicio de guardamuebles
               </h3>
 
-              <p className="mt-1 max-w-[250px] text-xs leading-relaxed text-slate-600">
+              <p className="mt-1 max-w-[250px] text-sm leading-relaxed text-slate-600">
                 Espacios privados, sectorizados para guardar tus pertenencias
                 durante el tiempo que necesites.
               </p>
@@ -305,21 +304,21 @@ export default function Home() {
 
             {/* TARJETA 4 */}
             <article className="flex min-h-[200px] flex-col items-center justify-center rounded-lg bg-white px-6 py-6 text-center shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <div className="mb-4 flex h-16 w-28 items-center justify-center">
+              <div className="mb-4 flex h-24 w-full items-center justify-center">
                 <Image
                   src="/images/iconos/movibox-icono-camion-transparente.png"
                   alt="Camión de mudanzas Movibox"
-                  width={112}
-                  height={75}
+                  width={160}
+                  height={108}
                   className="object-contain"
                 />
               </div>
 
-              <h3 className="font-serif text-lg font-bold text-primary">
+              <h3 className="text-lg font-bold text-primary">
                 Transporte seguro
               </h3>
 
-              <p className="mt-1 max-w-[250px] text-xs leading-relaxed text-slate-600">
+              <p className="mt-1 max-w-[250px] text-sm leading-relaxed text-slate-600">
                 Acomodamos y sujetamos tus pertenencias para que viajen
                 protegidas durante todo el recorrido.
               </p>
@@ -331,36 +330,176 @@ export default function Home() {
       </section>
 
       {/* ================================================== */}
+      {/* OPINIONES DE CLIENTES */}
+      {/* ================================================== */}
+
+      <section className="w-full bg-[#F3F4F8] py-16 md:py-20">
+        <div className={`${containerWidth}`}>
+          {/* TITULO */}
+          <div className="mb-8 text-center md:mb-10">
+            <h2 className="text-3xl font-black leading-tight text-primary sm:text-4xl md:text-5xl">
+              Lo que dicen nuestros clientes
+            </h2>
+          </div>
+
+          {/* RESEÑAS */}
+          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-2">
+            {/* RESEÑA 1 */}
+            <article className="flex min-h-[190px] flex-col rounded-lg bg-white p-5 shadow-md md:p-6">
+              <span className="mb-2 text-3xl font-black leading-none text-secondary">
+                “
+              </span>
+
+              <p className="flex-1 text-sm leading-relaxed text-slate-600">
+                ¡Excelente el servicio!!! Nos encantó, los chicos cargaron y
+                embalaron todo con mucho cuidado. El camión un lujo, están muy
+                bien preparados y se nota que tienen muchísima experiencia.
+                <br />
+                Muchas gracias por todo 🙌🏻
+              </p>
+
+              <div className="mt-4 border-t border-slate-200 pt-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-200 text-xs font-bold text-primary">
+                    L
+                  </div>
+
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-primary">
+                      Ludmila Bustos
+                    </h3>
+
+                    <p className="mt-0.5 text-[10px] text-slate-500">
+                      Cliente de Movibox
+                      <span className="mx-2">·</span>
+                      Reseña en Google
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            {/* RESEÑA 2 */}
+            <article className="flex min-h-[190px] flex-col rounded-lg bg-white p-5 shadow-md md:p-6">
+              <span className="mb-2 text-3xl font-black leading-none text-secondary">
+                “
+              </span>
+
+              <p className="flex-1 text-sm leading-relaxed text-slate-600">
+                ¡Excelente, muy rápido, eficiente, el camión mucho espacio y los
+                chicos trataron todo con mucho cuidado. Muy recomendable!!!
+              </p>
+
+              <div className="mt-4 border-t border-slate-200 pt-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C2185B] text-sm font-medium text-white">
+                    P
+                  </div>
+
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-primary">
+                      Pedro César Costa
+                    </h3>
+
+                    <p className="mt-0.5 text-[10px] text-slate-500">
+                      Cliente de Movibox
+                      <span className="mx-2">·</span>
+                      Reseña en Google
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          {/* BOTON GOOGLE */}
+          <div className="mt-8 flex justify-center md:mt-9">
+            <Link
+              href="https://www.google.com/search?q=Movibox+mudanzas+y+guardamuebles"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 rounded-md border border-primary px-5 py-3 text-xs font-bold text-primary transition-all duration-300 hover:bg-primary hover:text-white"
+            >
+              Ver todas nuestras reseñas en Google
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================== */}
+      {/* CTA FINAL - PEDÍ TU PRESUPUESTO */}
+      {/* ================================================== */}
+
+      <section className="w-full overflow-hidden bg-[#245FC4] py-14 md:py-20">
+        <div className={`${containerWidth}`}>
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
+            {/* TEXTO */}
+            <div className="flex flex-col items-center text-center text-white md:items-start md:text-left">
+              <span className="mb-4 text-[10px] font-bold uppercase tracking-[0.18em] text-white/90">
+                MOVIBOX · CÓRDOBA
+              </span>
+
+              <h2 className="max-w-xl text-3xl font-bold leading-tight sm:text-4xl md:text-[38px]">
+                Tu próxima mudanza,
+                <span className="block font-normal">en buenas manos.</span>
+              </h2>
+
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
+                Mudanzas, fletes y guardamuebles. Contanos qué necesitás y te
+                pasamos un presupuesto.
+              </p>
+
+              {/* BOTÓN */}
+              <div className="mt-6">
+                <WhatsAppConversionLink
+                  href="https://wa.me/5493512586221"
+                  className="inline-flex items-center gap-3 rounded-md bg-[#FF6A13] px-5 py-3 text-xs font-bold text-[#0B1F44] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#ff812f] hover:shadow-lg"
+                >
+                  <ArrowRight className="h-4 w-4" />
+                  Pedí tu presupuesto
+                </WhatsAppConversionLink>
+              </div>
+            </div>
+
+            {/* IMAGEN */}
+            <div className="relative mx-auto aspect-[4/3] w-full max-w-[480px] overflow-hidden rounded-xl shadow-xl md:ml-auto">
+              <Image
+                src="/images/fletes/fiorinoflete.webp"
+                alt="Vehículo de Movibox preparado para transportar muebles y pertenencias"
+                fill
+                sizes="(max-width: 768px) 90vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================== */}
       {/* BLOG SEO */}
       {/* ================================================== */}
 
-      <section className="bg-white py-20 md:py-24">
-        <div className={containerWidth}>
-          <ScrollAnimation
-            animation="fade-up"
-            className="mb-12 space-y-6 text-center md:mb-20"
-          >
-            <span className="inline-block rounded-full bg-secondary-100 px-3 py-1.5 text-sm font-bold uppercase tracking-widest text-secondary-700">
-              Blog & Consejos
-            </span>
+      {/* ================================================== */}
+      {/* CONSEJOS PARA MUDARTE */}
+      {/* ================================================== */}
 
-            <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
-              Consejos útiles para mudanzas y guardamuebles en Córdoba
+      <section className="w-full bg-[#F3F4F8] py-16 md:py-20">
+        <div className={`${containerWidth}`}>
+          {/* TITULO */}
+          <div className="mb-8 text-center md:mb-10">
+            <h2 className="font-serif text-3xl font-bold leading-tight text-primary sm:text-4xl md:text-5xl">
+              Consejos para mudarte
             </h2>
+          </div>
 
-            <p className="mx-auto max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg">
-              Compartimos guías prácticas, recomendaciones y experiencias reales
-              para ayudarte a planificar tu mudanza, reducir costos y proteger
-              tus pertenencias.
-            </p>
-          </ScrollAnimation>
-
-          <div className="grid gap-5 md:grid-cols-3 md:gap-8">
+          {/* TARJETAS */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
-                title: "Cómo organizar una mudanza sin estrés en Córdoba",
+                title: "Cómo organizar tu mudanza",
                 description:
-                  "Guía paso a paso para planificar tiempos, embalaje y traslado de forma segura.",
+                  "Qué preparar antes del traslado y cómo ordenar tus cajas para encontrarlas al llegar.",
                 href: "/blog/como-organizar-una-mudanza-sin-estres",
                 image: "/images/webimages/hombre_subiendo_caja.webp",
               },
@@ -379,102 +518,46 @@ export default function Home() {
                 image:
                   "/images/webimages/pexels-tima-miroshnichenko-6169181.webp",
               },
-            ].map((post, index) => (
-              <ScrollAnimation
+            ].map((post) => (
+              <article
                 key={post.title}
-                animation="fade-up"
-                delay={index * 120}
+                className="group flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <article className="flex h-full flex-col overflow-hidden rounded-lg bg-[#F3F4F8] shadow-md transition hover:-translate-y-1 hover:shadow-xl">
-                  <div className="relative h-52 w-full">
-                    <Image
-                      src={post.image}
-                      alt=""
-                      fill
-                      sizes="(max-width: 768px) 90vw, 27vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6 md:p-8">
-                    <h3 className="mb-3 text-lg font-semibold text-primary">
-                      {post.title}
-                    </h3>
+                {/* IMAGEN */}
+                <div className="relative h-28 w-full shrink-0 overflow-hidden md:h-24 lg:h-28">
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 40vw, 27vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
 
-                    <p className="mb-6 text-sm leading-relaxed text-neutral-600">
-                      {post.description}
-                    </p>
+                {/* CONTENIDO */}
+                <div className="flex flex-1 flex-col p-4 md:p-4">
+                  <h3 className="font-serif text-lg font-bold leading-snug text-primary">
+                    {post.title}
+                  </h3>
 
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 md:text-sm">
+                    {post.description}
+                  </p>
+
+                  {/* BOTON */}
+                  <div className="mt-auto pt-4">
                     <Link
                       href={post.href}
-                      className="mt-auto inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-primary underline-offset-2 transition-colors duration-200 hover:text-secondary-600 hover:underline active:text-secondary-700"
+                      className="inline-flex items-center gap-2 rounded-md border border-primary px-3.5 py-2 text-[11px] font-bold text-primary transition-all duration-300 hover:bg-primary hover:text-white"
                     >
                       Leer artículo
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="h-3.5 w-3.5 -rotate-45" />
                     </Link>
                   </div>
-                </article>
-              </ScrollAnimation>
+                </div>
+              </article>
             ))}
           </div>
-
-          <ScrollAnimation animation="fade-up">
-            <div className="mt-12 flex justify-center md:mt-16">
-              <Button asChild variant="primary" size="lg">
-                <Link href="/blog">Ver todos los artículos</Link>
-              </Button>
-            </div>
-          </ScrollAnimation>
-        </div>
-      </section>
-
-      {/* ================================================== */}
-      {/* CTA FINAL */}
-      {/* ================================================== */}
-
-      <section className="bg-[#F3F4F8] py-20 md:py-24">
-        <div className={containerWidth}>
-          <ScrollAnimation
-            animation="fade-up"
-            className="mx-auto max-w-3xl space-y-8 text-center"
-          >
-            <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
-              ¿Listo para coordinar tu mudanza o flete?
-            </h2>
-
-            <p className="text-base leading-relaxed text-neutral-600 md:text-lg">
-              Nuestro equipo especializado te asesora en cada etapa: embalaje,
-              traslado, depósito y entrega final. Recibí un presupuesto rápido,
-              claro y sin compromiso.
-            </p>
-
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button asChild variant="whatsapp" size="lg">
-                <WhatsAppConversionLink
-                  href="https://wa.me/5493512586221"
-                  className="flex items-center gap-3"
-                >
-                  <Image
-                    src={wsp}
-                    alt="WhatsApp"
-                    width={24}
-                    height={24}
-                    priority
-                  />
-                  Consultar por WhatsApp
-                </WhatsAppConversionLink>
-              </Button>
-
-              <Button asChild variant="outline" size="lg">
-                <Link
-                  href="/contacto#ubicacion"
-                  className="flex items-center gap-2"
-                >
-                  <MapPin className="h-5 w-5" />
-                  Ver ubicación
-                </Link>
-              </Button>
-            </div>
-          </ScrollAnimation>
         </div>
       </section>
     </main>
