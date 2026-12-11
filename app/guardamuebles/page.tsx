@@ -209,9 +209,9 @@ const jsonLd = {
     {
       "@type": "WebPage",
       "@id": "https://www.movibox.com.ar/guardamuebles#webpage",
-      name: "Alquiler de guardamuebles en Córdoba",
+      name: "Alquiler de guardamuebles en Córdoba Capital",
       description:
-        "Alquiler mensual de guardamuebles en Córdoba, en espacios cerrados dentro de un galpón sectorizado.",
+        "Alquiler mensual de guardamuebles en Córdoba Capital y Provincia de Córdoba, en espacios cerrados dentro de un galpón sectorizado.",
       url: "https://www.movibox.com.ar/guardamuebles",
       primaryImageOfPage:
         "https://www.movibox.com.ar/images/guardamuebles/box2.jpeg",
@@ -226,10 +226,10 @@ const jsonLd = {
       provider: {
         "@id": "https://www.movibox.com.ar/#movingcompany",
       },
-      areaServed: {
-        "@type": "City",
-        name: "Córdoba Capital",
-      },
+      areaServed: [
+        { "@type": "City", name: "Córdoba Capital" },
+        { "@type": "State", name: "Provincia de Córdoba" },
+      ],
       offers: STORAGE_MONTHLY_PLANS.map((plan) => ({
         "@type": "Offer",
         name: `Guardamuebles ${plan.volumeM3} m³ por mes`,
@@ -258,8 +258,19 @@ const jsonLd = {
         },
       ],
     },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
   ],
 };
+
+const googleReviewsUrl = "https://share.google/HgF8uA5kwawwJXYdq";
+const combinedWhatsAppMessage = "Hola, necesito contratar juntos mudanza y guardamuebles en Córdoba. ¿Me pasan un presupuesto?";
 
 export default function GuardamueblesPage() {
   return (
@@ -304,8 +315,8 @@ export default function GuardamueblesPage() {
 
                 <div className="flex w-full justify-center pt-4 md:justify-start md:pt-2">
                   <HeroButtons
-                    whatsappMessage="Hola, estoy buscando un guardamuebles en Córdoba. ¿Tienen disponibilidad? Me gustaría recibir información y ayuda para cotizar."
-                    whatsappLabel="Presupuesto por WhatsApp"
+                    whatsappMessage="Hola, quiero consultar por un guardamuebles en Córdoba. ¿Me pasan un presupuesto?"
+                    whatsappLabel="Consultar disponibilidad"
                   />
                 </div>
               </div>
@@ -635,7 +646,7 @@ export default function GuardamueblesPage() {
 
                 <div className="mt-7">
                   <WhatsAppConversionLink
-                    href="https://wa.me/5493512586221?text=Hola%20quiero%20visitar%20el%20galp%C3%B3n%20de%20guardamuebles"
+                    href="https://wa.me/5493512586221?text=Hola%20quiero%20visitar%20el%20galp%C3%B3n%20de%20Movibox%20en%20C%C3%B3rdoba.%20%C2%BFMe%20indican%20cu%C3%A1ndo%20puedo%20ir%3F"
                     className={`${secondaryButtonClass} w-full`}
                   >
                     <Image
@@ -730,21 +741,23 @@ export default function GuardamueblesPage() {
                 MOVIBOX · CÓRDOBA
               </span>
               <h2 className="text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
-                ¿También necesitás una mudanza?
+                ¿Mudanza y guardamuebles juntos?
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/90 md:text-base">
-                Realizamos mudanzas en Córdoba Capital y provincia con camión y
-                ayudantes. Consultanos para coordinar traslado y
-                guardamuebles.
+                Coordinamos el traslado y el almacenamiento temporal en Córdoba para que tu mudanza tenga una solución completa.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Link href="/mudanzas" className={secondaryButtonClass}>
-                  Conocer nuestras mudanzas
+                  Ver mudanzas
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
-                <Link href="/mudanzas" className={outlineButtonClass}>
-                  Ver servicio de mudanzas
-                </Link>
+                <WhatsAppConversionLink
+                  href={`https://wa.me/5493512586221?text=${encodeURIComponent(combinedWhatsAppMessage)}`}
+                  className={outlineButtonClass}
+                >
+                  <Image src={wsp} alt="" width={24} height={24} className="h-5 w-5 object-contain" />
+                  Consultar mudanza + guardamuebles
+                </WhatsAppConversionLink>
               </div>
             </div>
           </div>

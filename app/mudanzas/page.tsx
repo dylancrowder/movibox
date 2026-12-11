@@ -62,7 +62,7 @@ const secondaryButtonClass =
 const outlineButtonClass =
   "inline-flex h-12 items-center justify-center gap-2 rounded-md border border-primary bg-white px-5 text-sm font-bold text-primary shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
 const googleReviewsUrl =
-  "https://www.google.com/search?q=Movibox+mudanzas+y+guardamuebles";
+  "https://share.google/HgF8uA5kwawwJXYdq";
 
 const reviews = [
   {
@@ -71,7 +71,7 @@ const reviews = [
     origin: "Cliente de Movibox · Reseña en Google",
     text: "¡Excelente el servicio!!! Nos encantó, los chicos cargaron y embalaron todo con mucho cuidado. El camión un lujo, están muy bien preparados y se nota que tienen muchísima experiencia. Muchas gracias por todo 🙌🏻",
     rating: 5,
-    googleUrl: "https://maps.app.goo.gl/PsUtQbGTV6SiYhsG9",
+    googleUrl: googleReviewsUrl,
   },
   {
     inicial: "P",
@@ -79,7 +79,7 @@ const reviews = [
     origin: "Cliente de Movibox · Reseña en Google",
     text: "¡Excelente, muy rápido, eficiente, el camión mucho espacio y los chicos trataron todo con mucho cuidado. Muy recomendable!!!",
     rating: 5,
-    googleUrl: "https://maps.app.goo.gl/FUxGnmCGp4zV8smr8",
+    googleUrl: googleReviewsUrl,
   },
   {
     inicial: "P",
@@ -220,8 +220,8 @@ const jsonLd = {
         "Mudanzas de casas y departamentos en Córdoba Capital y provincia, con camión y ayudantes para carga y descarga.",
       serviceType: "Mudanzas residenciales",
       areaServed: [
-        { "@type": "City", name: "Córdoba" },
-        { "@type": "State", name: "Córdoba" },
+        { "@type": "City", name: "Córdoba Capital" },
+        { "@type": "State", name: "Provincia de Córdoba" },
       ],
       provider: {
         "@id": "https://www.movibox.com.ar/#movingcompany",
@@ -321,8 +321,8 @@ export default function MudanzasPage() {
 
                 <div className="flex w-full justify-center pt-4 md:justify-start md:pt-2">
                   <HeroButtons
-                    whatsappMessage="Hola, quiero solicitar un presupuesto para una mudanza. Origen: ... Destino: ... Fecha: ..."
-                    whatsappLabel="Presupuesto por WhatsApp"
+                    whatsappMessage="Hola, quiero cotizar una mudanza en Córdoba. ¿Me pasan un presupuesto?"
+                    whatsappLabel="Cotizar mi mudanza"
                   />
                 </div>
               </div>
@@ -559,9 +559,14 @@ export default function MudanzasPage() {
                 Precios y presupuestos claros
               </h2>
               <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                El costo se define según el recorrido y las características de la
-                mudanza. Te compartimos el presupuesto antes de realizar el
-                servicio.
+                El costo se define según el recorrido y las características de la mudanza. Consultá{" "}
+                <Link href="/precios-mudanzas" className="font-bold underline underline-offset-4">
+                  los precios de mudanzas
+                </Link>{" "}
+                o si necesitás guardar muebles entre dos fechas, conocé el{" "}
+                <Link href="/guardamuebles" className="font-bold underline underline-offset-4">
+                  guardamuebles de Movibox
+                </Link>.
               </p>
             </div>
 
@@ -594,7 +599,7 @@ export default function MudanzasPage() {
                 </p>
                 <div className="mt-auto w-full sm:w-auto">
                   <WhatsAppConversionLink
-                    href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20consultar%20un%20presupuesto%20para%20una%20mudanza%20fuera%20de%20C%C3%B3rdoba%20Capital.%20Origen%3A%20...%20Destino%3A%20..."
+                    href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20consultar%20un%20presupuesto%20para%20una%20mudanza%20fuera%20de%20C%C3%B3rdoba%20Capital.%20%C2%BFMe%20pasan%20un%20presupuesto%3F"
                     className={secondaryButtonClass}
                   >
                     <Image
@@ -646,7 +651,7 @@ export default function MudanzasPage() {
               </p>
               <div className="mt-6 flex justify-center">
                 <WhatsAppConversionLink
-                  href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20solicitar%20un%20presupuesto%20para%20una%20mudanza.%20Origen%3A%20...%20Destino%3A%20...%20Fecha%3A%20..."
+                  href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20solicitar%20un%20presupuesto%20para%20una%20mudanza%20en%20C%C3%B3rdoba.%20%C2%BFMe%20pueden%20cotizar%3F"
                   className={secondaryButtonClass}
                 >
                   <Image

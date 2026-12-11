@@ -18,8 +18,10 @@ import { VehicleImageCarousel } from "@/components/vehicle-image-carousel";
 import wsp from "@/public/images/iconos/whatsapp.webp";
 
 const pageUrl = "https://www.movibox.com.ar/fletes";
+const googleReviewsUrl = "https://share.google/HgF8uA5kwawwJXYdq";
+
 const whatsappMessage =
-  "Hola, quería consultar por un flete. ¿Me pasan un presupuesto?";
+  "Hola, quiero consultar por un flete en Córdoba. ¿Me pasan un presupuesto?";
 
 export const metadata: Metadata = {
   title: "Fletes y Minifletes en Córdoba | Movibox",
@@ -74,9 +76,12 @@ const jsonLd = {
       "@id": `${pageUrl}#fletes`,
       name: "Fletes y minifletes en Córdoba",
       description:
-        "Traslados de objetos puntuales, muebles y cargas de distintos tamaños. El servicio incluye chofer y permite sumar un ayudante para carga y descarga.",
+        "Traslados en Córdoba Capital y Provincia de Córdoba para objetos puntuales, muebles y cargas de distintos tamaños, con opción de sumar un ayudante.",
       serviceType: "Fletes y minifletes",
-      areaServed: { "@type": "City", name: "Córdoba" },
+      areaServed: [
+        { "@type": "City", name: "Córdoba Capital" },
+        { "@type": "State", name: "Provincia de Córdoba" },
+      ],
       provider: { "@id": "https://www.movibox.com.ar/#movingcompany" },
       telephone: "+5493512586221",
     },
@@ -130,7 +135,7 @@ const loads = [
     title: "Muebles",
     description: "Sillones, camas, mesas y placares.",
     image:
-      "https://images.pexels.com/photos/7464722/pexels-photo-7464722.jpeg?auto=compress&cs=tinysrgb&w=640",
+      "/images/fletes/muebles.webp",
     alt: "Traslado de un sillón",
   },
   {
@@ -183,7 +188,7 @@ const faqs = [
   {
     question: "¿Cómo se cotiza por traslado?",
     answer:
-      "Consideramos el origen, el destino, el tipo de carga y las características del trabajo.",
+      "Cotizamos según el origen, el destino y el volumen de la carga. Para mudanzas completas, conocé nuestro <Link href=\"/mudanzas\" className=\"font-bold underline underline-offset-4\">servicio de mudanzas</Link>. Si necesitás guardar muebles temporalmente, consultá por <Link href=\"/guardamuebles\" className=\"font-bold underline underline-offset-4\">guardamuebles</Link>.",
   },
   {
     question: "¿Puedo contratar ayudantes?",
@@ -347,8 +352,9 @@ export default function FletesPage() {
                 <MapPin className="mb-4 h-10 w-10 text-secondary" />
                 <h3 className="text-xl font-bold text-primary">Por traslado</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Cotizamos según el origen, el destino, el tipo de carga y las
-                  características del trabajo.
+                  Cotizamos según el origen, el destino y el volumen de la carga. Para mudanzas completas, conocé nuestro{" "}
+                  <Link href="/mudanzas" className="font-bold underline underline-offset-4">servicio de mudanzas</Link>. Si necesitás guardar muebles temporalmente, consultá por{" "}
+                  <Link href="/guardamuebles" className="font-bold underline underline-offset-4">guardamuebles</Link>.
                 </p>
                 <div className="mt-5 h-[3px] w-9 rounded-full bg-secondary" />
               </article>
@@ -512,7 +518,7 @@ export default function FletesPage() {
 
             <div className="mt-8 flex justify-center md:mt-9">
               <a
-                href="https://share.google/HgF8uA5kwawwJXYdq"
+                href={googleReviewsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Ver todas las reseñas de Movibox en Google"

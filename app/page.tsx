@@ -39,7 +39,7 @@ const containerWidth = "mx-auto w-[90%] md:w-[80%] max-w-7xl";
 const homeButtonClass =
   "inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 text-sm font-bold shadow-sm transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
 const googleReviewsUrl =
-  "https://www.google.com/search?q=Movibox+mudanzas+y+guardamuebles";
+  "https://share.google/HgF8uA5kwawwJXYdq";
 
 // SERVICIOS DE LAS TARJETAS
 const servicios = [
@@ -451,17 +451,16 @@ export default function Home() {
               </h2>
 
               <p className="mt-4 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
-                Mudanzas, fletes y guardamuebles. Contanos qué necesitás y te
-                pasamos un presupuesto.
+                Mudanzas, fletes y guardamuebles en Córdoba. Contanos qué necesitás y te indicamos el servicio adecuado.
               </p>
 
               {/* BOTÓN */}
               <div className="mt-6">
                 <WhatsAppConversionLink
-                  href="https://wa.me/5493512586221"
+                  href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20consultar%20por%20mudanzas%2C%20fletes%20o%20guardamuebles%20en%20C%C3%B3rdoba.%20%C2%BFMe%20pasan%20un%20presupuesto%3F"
                   className={`${homeButtonClass} bg-secondary text-secondary-foreground hover:bg-secondary/90`}
                 >
-                  Pedí tu presupuesto
+                  Pedí un presupuesto
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </WhatsAppConversionLink>
               </div>
