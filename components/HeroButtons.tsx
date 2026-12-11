@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import wsp from "@/public/images/iconos/whatsapp.webp";
 import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
 
@@ -25,19 +25,21 @@ export default function HeroButtons({
         asChild
         variant="whatsapp"
         size="lg"
+        className="h-12 rounded-md px-5 text-sm font-bold"
       >
         <WhatsAppConversionLink
           href={whatsappUrl}
-          className="flex items-center gap-3"
+          className="flex h-full items-center gap-2"
         >
           <Image
             src={wsp}
             alt="WhatsApp"
-            width={32}
-            height={32}
+            width={24}
+            height={24}
             priority
           />
           {whatsappLabel}
+          <ArrowRight className="h-4 w-4 shrink-0" />
         </WhatsAppConversionLink>
       </Button>
 
@@ -46,10 +48,12 @@ export default function HeroButtons({
         asChild
         variant="secondary"
         size="lg"
+        className="h-12 rounded-md px-5 text-sm font-bold"
       >
-        <Link href="tel:+5493512586221" className="flex items-center gap-2">
-          <Phone className="w-5 h-5" />
+        <Link href="tel:+5493512586221" className="flex h-full items-center gap-2">
+          <Phone className="h-4 w-4" />
           Llamar ahora
+          <ArrowRight className="h-4 w-4 shrink-0" />
         </Link>
       </Button>
     </div>

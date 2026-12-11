@@ -39,6 +39,8 @@ export const metadata: Metadata = {
 
 // ANCHO GENERAL DE TODAS LAS SECCIONES
 const containerWidth = "mx-auto w-[90%] md:w-[80%] max-w-7xl";
+const homeButtonClass =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 text-sm font-bold shadow-sm transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
 
 // SERVICIOS DE LAS TARJETAS
 const servicios = [
@@ -149,13 +151,13 @@ export default function Home() {
         {/* FONDO DIVIDIDO */}
         <div className="absolute inset-0 -z-10 flex flex-col">
           {/* AZUL */}
-          <div className="h-[180px] w-full shrink-0 bg- md:hidden bg-primary" />
+          <div className="h-[180px] w-full shrink-0 bg-primary md:hidden" />
 
           {/* GRIS */}
-          <div className="flex-1 bg-[#F3F4F8] md:hidden" />
+          <div className="flex-1 bg-background md:hidden" />
 
           {/* FONDO DESKTOP */}
-          <div className="hidden h-full w-full bg-[linear-gradient(to_bottom,#245FC4_58%,#F3F4F8_58%)] md:block" />
+          <div className="hidden h-full w-full bg-[linear-gradient(to_bottom,hsl(var(--primary))_58%,hsl(var(--background))_58%)] md:block" />
         </div>
 
         {/* CONTENEDOR - MISMO ANCHO QUE HERO Y HEADER */}
@@ -164,7 +166,7 @@ export default function Home() {
         >
           {/* TITULO */}
           <div className="mb-0 text-white md:mb-5">
-            <h2 className="text-2xl font-bold leading-tight md:text-[32px]">
+            <h2 className="text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
               Nuestros servicios
             </h2>
 
@@ -219,7 +221,7 @@ export default function Home() {
       {/* CUIDAMOS CADA DETALLE */}
       {/* ================================================== */}
 
-      <section className="bg-[#F3F4F8] py-16 md:py-20">
+      <section className="bg-background py-16 md:py-20">
         <div className={`${containerWidth}`}>
           {/* TITULO */}
           <div className="mb-10 text-center md:mb-12">
@@ -333,11 +335,11 @@ export default function Home() {
       {/* OPINIONES DE CLIENTES */}
       {/* ================================================== */}
 
-      <section className="w-full bg-[#F3F4F8] py-16 md:py-20">
+      <section className="w-full bg-background py-16 md:py-20">
         <div className={`${containerWidth}`}>
           {/* TITULO */}
           <div className="mb-8 text-center md:mb-10">
-            <h2 className="text-3xl font-black leading-tight text-primary sm:text-4xl md:text-5xl">
+            <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
               Lo que dicen nuestros clientes
             </h2>
           </div>
@@ -392,7 +394,7 @@ export default function Home() {
 
               <div className="mt-4 border-t border-slate-200 pt-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#C2185B] text-sm font-medium text-white">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-medium text-secondary-foreground">
                     P
                   </div>
 
@@ -418,7 +420,7 @@ export default function Home() {
               href="https://www.google.com/search?q=Movibox+mudanzas+y+guardamuebles"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-md border border-primary px-5 py-3 text-xs font-bold text-primary transition-all duration-300 hover:bg-primary hover:text-white"
+              className={`${homeButtonClass} border border-primary bg-white text-primary hover:bg-primary hover:text-white`}
             >
               Ver todas nuestras reseñas en Google
               <ArrowRight className="h-4 w-4" />
@@ -431,7 +433,7 @@ export default function Home() {
       {/* CTA FINAL - PEDÍ TU PRESUPUESTO */}
       {/* ================================================== */}
 
-      <section className="w-full overflow-hidden bg-[#245FC4] py-14 md:py-20">
+      <section className="w-full overflow-hidden bg-primary py-14 md:py-20">
         <div className={`${containerWidth}`}>
           <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
             {/* TEXTO */}
@@ -440,9 +442,9 @@ export default function Home() {
                 MOVIBOX · CÓRDOBA
               </span>
 
-              <h2 className="max-w-xl text-3xl font-bold leading-tight sm:text-4xl md:text-[38px]">
+              <h2 className="max-w-xl text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
                 Tu próxima mudanza,
-                <span className="block font-normal">en buenas manos.</span>
+                <span className="block">en buenas manos.</span>
               </h2>
 
               <p className="mt-4 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
@@ -454,10 +456,10 @@ export default function Home() {
               <div className="mt-6">
                 <WhatsAppConversionLink
                   href="https://wa.me/5493512586221"
-                  className="inline-flex items-center gap-3 rounded-md bg-[#FF6A13] px-5 py-3 text-xs font-bold text-[#0B1F44] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#ff812f] hover:shadow-lg"
+                  className={`${homeButtonClass} bg-secondary text-secondary-foreground hover:bg-secondary/90`}
                 >
-                  <ArrowRight className="h-4 w-4" />
                   Pedí tu presupuesto
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </WhatsAppConversionLink>
               </div>
             </div>
@@ -484,11 +486,11 @@ export default function Home() {
       {/* CONSEJOS PARA MUDARTE */}
       {/* ================================================== */}
 
-      <section className="w-full bg-[#F3F4F8] py-16 md:py-20">
+      <section className="w-full bg-background py-16 md:py-20">
         <div className={`${containerWidth}`}>
           {/* TITULO */}
           <div className="mb-8 text-center md:mb-10">
-            <h2 className="font-serif text-3xl font-bold leading-tight text-primary sm:text-4xl md:text-5xl">
+            <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
               Consejos para mudarte
             </h2>
           </div>
@@ -536,7 +538,7 @@ export default function Home() {
 
                 {/* CONTENIDO */}
                 <div className="flex flex-1 flex-col p-4 md:p-4">
-                  <h3 className="font-serif text-lg font-bold leading-snug text-primary">
+                  <h3 className="text-lg font-bold leading-snug text-primary">
                     {post.title}
                   </h3>
 
@@ -548,10 +550,10 @@ export default function Home() {
                   <div className="mt-auto pt-4">
                     <Link
                       href={post.href}
-                      className="inline-flex items-center gap-2 rounded-md border border-primary px-3.5 py-2 text-[11px] font-bold text-primary transition-all duration-300 hover:bg-primary hover:text-white"
+                      className={`${homeButtonClass} border border-primary bg-white text-primary hover:bg-primary hover:text-white`}
                     >
                       Leer artículo
-                      <ArrowRight className="h-3.5 w-3.5 -rotate-45" />
+                      <ArrowRight className="h-4 w-4 shrink-0" />
                     </Link>
                   </div>
                 </div>
