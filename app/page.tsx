@@ -207,9 +207,11 @@ export default function Home() {
 
         <div className="absolute inset-0 bg-black/60" />
 
-        <div className={`relative z-10 ${containerWidth} pb-24 pt-16`}>
+        <div
+          className={`relative z-10 ${containerWidth} pb-32 pt-16 sm:pb-28 md:pb-24`}
+        >
           <div className="flex flex-col items-start text-left md:items-start md:text-left">
-            <div className="space-y-5 md:max-w-2xl">
+            <div className="w-full space-y-5 md:max-w-2xl">
               <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">
                 Mudanzas y guardamuebles en Córdoba
               </h1>
@@ -219,7 +221,7 @@ export default function Home() {
                 Presupuesto rápido por WhatsApp.
               </p>
 
-              <div className="w-full pt-1">
+              <div className="flex w-full justify-center pt-4 md:justify-start md:pt-2">
                 <HeroButtons />
               </div>
             </div>
@@ -229,7 +231,7 @@ export default function Home() {
         <Link
           href="#servicios"
           aria-label="Bajar a nuestros servicios"
-          className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-6 md:bottom-8"
         >
           <ChevronDown className="h-10 w-10 animate-bounce text-white/80" />
         </Link>

@@ -288,9 +288,11 @@ export default function GuardamueblesPage() {
 
           <div className="absolute inset-0 bg-black/60" />
 
-          <div className={`${containerWidth} relative z-10 pb-24 pt-16`}>
+          <div
+            className={`${containerWidth} relative z-10 pb-32 pt-16 sm:pb-28 md:pb-24`}
+          >
             <div className="flex flex-col items-start text-left md:items-start md:text-left">
-              <div className="space-y-5 md:max-w-2xl">
+              <div className="w-full space-y-5 md:max-w-2xl">
                 <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">
                   Alquiler de guardamuebles
                 </h1>
@@ -300,7 +302,7 @@ export default function GuardamueblesPage() {
                   sectorizado en Córdoba Capital, con contratación mensual.
                 </p>
 
-                <div className="w-full pt-1">
+                <div className="flex w-full justify-center pt-4 md:justify-start md:pt-2">
                   <HeroButtons
                     whatsappMessage="Hola, estoy buscando un guardamuebles en Córdoba. ¿Tienen disponibilidad? Me gustaría recibir información y ayuda para cotizar."
                     whatsappLabel="Presupuesto por WhatsApp"
@@ -313,7 +315,7 @@ export default function GuardamueblesPage() {
           <Link
             href="#espacios"
             aria-label="Bajar a los espacios disponibles"
-            className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-6 md:bottom-8"
           >
             <ChevronDown className="h-10 w-10 animate-bounce text-white/80" />
           </Link>
