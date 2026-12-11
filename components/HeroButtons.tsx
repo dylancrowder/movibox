@@ -12,30 +12,30 @@ interface HeroButtonsProps {
 
 export default function HeroButtons({
   whatsappMessage = "Hola 👋, quería consultar por una mudanza. ¿Me cuentan cómo trabajan y me pasan un presupuesto?",
-  whatsappLabel = "Solicitar presupuesto por WhatsApp",
+  whatsappLabel = "Presupuesto por WhatsApp",
 }: HeroButtonsProps) {
   const whatsappUrl = `https://wa.me/5493512586221?text=${encodeURIComponent(
     whatsappMessage
   )}`;
 
   return (
-    <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+    <div className="mx-0 mt-8 flex w-full max-w-xs flex-col items-start gap-4 sm:max-w-none sm:flex-row sm:justify-start">
       {/* WhatsApp - Verde */}
       <Button
         asChild
         variant="whatsapp"
         size="lg"
-        className="h-12 rounded-md px-5 text-sm font-bold"
+        className="h-auto min-h-12 w-full whitespace-normal rounded-md px-5 py-3 text-center text-sm font-bold sm:w-auto"
       >
         <WhatsAppConversionLink
           href={whatsappUrl}
-          className="flex h-full items-center gap-2"
+          className="flex items-center gap-2"
         >
           <Image
             src={wsp}
             alt="WhatsApp"
-            width={24}
-            height={24}
+            width={20}
+            height={20}
             priority
           />
           {whatsappLabel}
@@ -48,9 +48,9 @@ export default function HeroButtons({
         asChild
         variant="secondary"
         size="lg"
-        className="h-12 rounded-md px-5 text-sm font-bold"
+        className="h-auto min-h-12 w-full whitespace-normal rounded-md px-5 py-3 text-center text-sm font-bold sm:w-auto"
       >
-        <Link href="tel:+5493512586221" className="flex h-full items-center gap-2">
+        <Link href="tel:+5493512586221" className="flex items-center gap-2">
           <Phone className="h-4 w-4" />
           Llamar ahora
           <ArrowRight className="h-4 w-4 shrink-0" />

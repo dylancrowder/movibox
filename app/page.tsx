@@ -128,10 +128,10 @@ export default function Home() {
           <div className="flex flex-col items-center text-center md:items-start md:text-left">
             <div className="space-y-6 md:max-w-2xl">
               <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">
-                Mudanzas y Guardamuebles en Córdoba Capital
+                Mudanzas y guardamuebles en Córdoba
               </h1>
 
-              <div className="flex flex-col items-center gap-4 sm:flex-row md:items-start">
+              <div className="w-full px-3 sm:px-0">
                 <HeroButtons />
               </div>
             </div>
@@ -345,7 +345,7 @@ export default function Home() {
           </div>
 
           {/* RESEÑAS */}
-          <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-3">
             {/* RESEÑA 1 */}
             <article className="flex min-h-[190px] flex-col rounded-lg bg-white p-5 shadow-md md:p-6">
               <span className="mb-2 text-3xl font-black leading-none text-secondary">
