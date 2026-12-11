@@ -41,6 +41,8 @@ export const metadata: Metadata = {
 const containerWidth = "mx-auto w-[90%] md:w-[80%] max-w-7xl";
 const homeButtonClass =
   "inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 text-sm font-bold shadow-sm transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
+const googleReviewsUrl =
+  "https://www.google.com/search?q=Movibox+mudanzas+y+guardamuebles";
 
 // SERVICIOS DE LAS TARJETAS
 const servicios = [
@@ -138,16 +140,20 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 md:block">
-          <ChevronDown className="h-10 w-10 animate-bounce text-white/60" />
-        </div>
+        <Link
+          href="#servicios"
+          aria-label="Bajar a nuestros servicios"
+          className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        >
+          <ChevronDown className="h-10 w-10 animate-bounce text-white/80" />
+        </Link>
       </section>
 
       {/* ================================================== */}
       {/* NUESTROS SERVICIOS */}
       {/* ================================================== */}
 
-      <section className="relative isolate w-full overflow-hidden">
+      <section id="servicios" className="relative isolate w-full overflow-hidden scroll-mt-20">
         {/* FONDO DIVIDIDO */}
         <div className="absolute inset-0 -z-10 flex flex-col">
           {/* AZUL */}
@@ -170,8 +176,8 @@ export default function Home() {
               Nuestros servicios
             </h2>
 
-            <p className="mt-1 text-sm text-white/90">
-              Transporte y espacio para lo que necesitás mover o guardar.
+            <p className="mt-1 text-sm font-medium text-white/90 sm:text-base">
+              Elegí el servicio que necesitás: mudanzas, fletes o guardamuebles.
             </p>
           </div>
 
@@ -181,7 +187,7 @@ export default function Home() {
               <Link
                 key={servicio.titulo}
                 href={servicio.href}
-                className="block w-full"
+                className="block w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
               >
                 <article className="group relative h-[220px] w-full overflow-hidden rounded-lg shadow-md transition-shadow duration-300 hover:shadow-xl md:h-[250px]">
                   {/* IMAGEN */}
@@ -194,17 +200,20 @@ export default function Home() {
                   />
 
                   {/* DEGRADADO */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/25 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 
-                  {/* TEXTO */}
-                  <div className="relative z-10 p-4 text-white md:p-5">
-                    <h3 className="text-xl font-bold leading-tight md:text-2xl">
+                  <div className="absolute inset-x-0 bottom-0 z-10 p-4 text-white md:p-5">
+                    <h3 className="text-2xl font-bold leading-tight md:text-3xl">
                       {servicio.titulo}
                     </h3>
 
-                    <p className="mt-2 max-w-[240px] text-xs leading-relaxed text-white/95 md:text-sm">
+                    <p className="mt-1 max-w-[280px] text-sm font-medium italic leading-relaxed text-white/95 md:text-base">
                       {servicio.descripcion}
                     </p>
+
+                    <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-white/90">
+                      Ver servicio <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
                   </div>
                 </article>
               </Link>
@@ -345,9 +354,15 @@ export default function Home() {
           </div>
 
           {/* RESEÑAS */}
-          <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid w-full auto-rows-fr grid-cols-1 gap-5 md:grid-cols-3">
             {/* RESEÑA 1 */}
-            <article className="flex min-h-[190px] flex-col rounded-lg bg-white p-5 shadow-md md:p-6">
+            <Link
+              href={googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+            >
+              <article className="flex h-full min-h-[190px] w-full flex-col rounded-lg bg-white p-5 shadow-md transition-shadow group-hover:shadow-lg md:p-6">
               <span className="mb-2 text-3xl font-black leading-none text-secondary">
                 “
               </span>
@@ -379,10 +394,17 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </article>
+              </article>
+            </Link>
 
             {/* RESEÑA 2 */}
-            <article className="flex min-h-[190px] flex-col rounded-lg bg-white p-5 shadow-md md:p-6">
+            <Link
+              href={googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+            >
+              <article className="flex h-full min-h-[190px] w-full flex-col rounded-lg bg-white p-5 shadow-md transition-shadow group-hover:shadow-lg md:p-6">
               <span className="mb-2 text-3xl font-black leading-none text-secondary">
                 “
               </span>
@@ -411,9 +433,16 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </article>
+              </article>
+            </Link>
 
-            <article className="flex min-h-[190px] flex-col rounded-lg bg-white p-5 shadow-md md:p-6">
+            <Link
+              href={googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex h-full cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+            >
+              <article className="flex h-full min-h-[190px] w-full flex-col rounded-lg bg-white p-5 shadow-md transition-shadow group-hover:shadow-lg md:p-6">
               <span className="mb-2 text-3xl font-black leading-none text-secondary">
                 “
               </span>
@@ -440,13 +469,14 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </article>
+              </article>
+            </Link>
           </div>
 
           {/* BOTON GOOGLE */}
           <div className="mt-8 flex justify-center md:mt-9">
             <Link
-              href="https://www.google.com/search?q=Movibox+mudanzas+y+guardamuebles"
+              href={googleReviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={`${homeButtonClass} border border-primary bg-white text-primary hover:bg-primary hover:text-white`}
