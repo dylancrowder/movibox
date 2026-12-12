@@ -8,7 +8,7 @@ Empresa: Movibox
 - [Mudanzas en Córdoba](https://www.movibox.com.ar/mudanzas): Mudanzas de viviendas, departamentos, oficinas y locales en Córdoba Capital y provincia.
 - [Guardamuebles en Córdoba](https://www.movibox.com.ar/guardamuebles): Espacios cerrados en galpón sectorizado, con contratación mensual.
 - [Precios de mudanzas](https://www.movibox.com.ar/precios-mudanzas): Tarifa por hora para mudanzas dentro de Córdoba Capital.
-- [Mudanzas de larga distancia](https://www.movibox.com.ar/mudanzas-larga-distancia): Consultas para traslados fuera de Córdoba Capital.
+- [Mudanzas de larga distancia](https://www.movibox.com.ar/contacto): Consultas para traslados fuera de Córdoba Capital.
 - [Fletes](https://www.movibox.com.ar/fletes): Transporte de objetos y cargas puntuales.
 
 ## Información

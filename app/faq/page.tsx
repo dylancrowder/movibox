@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.movibox.com.ar/faq" },
   openGraph: {
     type: "website",
+    locale: "es_AR",
+    siteName: "Movibox Mudanzas",
     title: "Preguntas Frecuentes | Mudanzas en Córdoba",
     description:
       "Preguntas y respuestas sobre mudanzas, guardamuebles, fletes y almacenamiento en Córdoba Capital y provincia.",
@@ -29,6 +31,14 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Preguntas Frecuentes | Mudanzas en Córdoba",
+    description:
+      "Respuestas sobre mudanzas, guardamuebles y fletes en Córdoba Capital y provincia.",
+    images: ["https://cdn.builder.io/api/v1/image/assets%2F1d05692a989447279efcc4793855eda2%2Fa9eaffe9e866466ba711000ec1f0ae5e?format=webp&width=1200&height=630"],
+  },
+  robots: { index: true, follow: true },
 };
 
 const faqs = {
@@ -177,14 +187,14 @@ export default function FAQPage() {
               inverted
             />
           </div>
-          <ScrollAnimation animation="fade-up" className="space-y-6 text-center">
+          <div className="space-y-6 text-center">
             <h1 className="text-5xl font-black text-white sm:text-6xl leading-tight">
               Preguntas Frecuentes
             </h1>
             <p className="mx-auto max-w-2xl text-lg text-white/90 leading-relaxed">
               Resolvemos tus dudas sobre mudanzas, guardamuebles y fletes en Córdoba Capital y provincia.
             </p>
-          </ScrollAnimation>
+          </div>
         </div>
       </section>
 

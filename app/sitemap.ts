@@ -6,7 +6,7 @@ const publicPaths = [
   "/mudanzas",
   "/guardamuebles",
   "/precios-mudanzas",
-  "/mudanzas-larga-distancia",
+
   "/fletes",
   "/contacto",
   "/faq",

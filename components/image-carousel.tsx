@@ -35,6 +35,7 @@ export function ImageCarousel({ images }: ImageCarouselProps) {
           src={images[currentIndex].src}
           alt={images[currentIndex].alt}
           fill
+          sizes="(max-width: 768px) 90vw, 40vw"
           className="object-cover"
           quality={70}
         />

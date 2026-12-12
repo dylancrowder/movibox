@@ -47,6 +47,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "es_AR",
+    siteName: "Movibox Mudanzas",
     url: "https://www.movibox.com.ar/guardamuebles",
     title: "Alquiler de guardamuebles en Córdoba | Movibox",
     description:

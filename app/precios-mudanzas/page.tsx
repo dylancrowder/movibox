@@ -36,13 +36,24 @@ export const metadata: Metadata = {
     title: "Precios de Mudanzas en Córdoba | Movibox",
     description:
       `Mudanzas dentro de Córdoba Capital por ${formatARS(MOVING_HOURLY_PRICE_ARS)} la hora. Consultá por otros recorridos.`,
+    images: ["https://www.movibox.com.ar/images/header/flota.webp"],
   },
   openGraph: {
     type: "website",
+    locale: "es_AR",
+    siteName: "Movibox Mudanzas",
     title: "Precios de mudanzas en Córdoba | Movibox",
     description:
       `Mudanzas dentro de Córdoba Capital por ${formatARS(MOVING_HOURLY_PRICE_ARS)} la hora. Consultá por otros recorridos.`,
     url: "https://www.movibox.com.ar/precios-mudanzas",
+    images: [
+      {
+        url: "https://www.movibox.com.ar/images/header/flota.webp",
+        width: 1200,
+        height: 630,
+        alt: "Mudanzas de Movibox en Córdoba",
+      },
+    ],
   },
 };
 
@@ -110,7 +121,7 @@ export default function PreciosMudanzasPage() {
               inverted
             />
           </div>
-          <ScrollAnimation animation="fade-up" className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto max-w-3xl text-center">
             <span className="inline-block rounded-full border border-white/20 bg-white/15 px-3 py-1.5 text-sm font-bold uppercase tracking-widest text-white/90">
               Precios transparentes
             </span>
@@ -120,7 +131,7 @@ export default function PreciosMudanzasPage() {
             <p className="mt-6 text-xl leading-relaxed text-white/90 sm:text-2xl">
               Un precio claro, sin sorpresas.
             </p>
-          </ScrollAnimation>
+          </div>
         </div>
       </section>
 
@@ -190,7 +201,6 @@ export default function PreciosMudanzasPage() {
       width={1200}
       height={900}
       className="h-auto w-full object-cover"
-      priority
     />
 
     <span className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-primary-800 px-4 py-2 text-center text-xs font-bold uppercase tracking-widest text-white sm:bottom-8 sm:text-sm">
@@ -230,8 +240,8 @@ export default function PreciosMudanzasPage() {
                     size="lg"
                     className="w-full sm:w-auto"
                   >
-                    <Link href="/mudanzas-larga-distancia">
-                      Ver mudanzas de larga distancia
+                    <Link href="/contacto">
+                      Consultar por mudanzas de larga distancia
                     </Link>
                   </Button>
                 </div>

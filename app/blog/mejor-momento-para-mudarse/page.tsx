@@ -4,6 +4,7 @@ import { ArrowRight, Calendar, TrendingDown, Users, Lightbulb } from "lucide-rea
 import { ScrollAnimation } from "@/components/scroll-animation";
 import { Button } from "@/components/ui/button";
 import { blogArticleMetadata, blogPostJsonLd } from "@/lib/seo";
+import { Breadcrumb } from "@/components/Breadcrumb";
 
 const SLUG = "mejor-momento-para-mudarse";
 
@@ -43,20 +44,26 @@ export default function MejorMomentoPage() {
       {/* Hero */}
       <section className="bg-gradient-to-br from-primary/95 to-primary/80 py-20">
         <div className="container px-4 md:px-6">
-          <ScrollAnimation animation="fade-up" className="space-y-6">
+          <div className="space-y-6">
             <h1 className="text-5xl font-black text-white sm:text-6xl leading-tight">
               ¿Cuál es el Mejor Momento para Mudarse?
             </h1>
             <p className="text-xl text-white/90 max-w-2xl leading-relaxed">
               Análisis detallado de épocas, temporadas y factores clave para elegir el momento ideal de tu mudanza.
             </p>
-          </ScrollAnimation>
+          </div>
         </div>
       </section>
 
       {/* Content */}
       <section className="bg-white py-20">
         <div className="container px-4 md:px-6 max-w-3xl mx-auto">
+          <div className="mb-10">
+            <Breadcrumb
+              items={[{ label: "Blog", href: "/blog" }]}
+              currentPage="Mejor momento para mudarse"
+            />
+          </div>
           <article className="prose prose-lg max-w-none">
             <ScrollAnimation animation="fade-up" className="space-y-12">
               {/* Intro */}

@@ -87,8 +87,8 @@ export default function MovingOrFreightArticle() {
           <p>
             Movibox realiza{" "}
             <Link href="/mudanzas">mudanzas en Córdoba Capital y provincia</Link>.
-            Para traslados entre localidades o provincias, consultá también la página de{" "}
-            <Link href="/mudanzas-larga-distancia">mudanzas de larga distancia</Link>.
+            Para traslados entre localidades o provincias, consultanos por{" "}
+            <Link href="/contacto">mudanzas de larga distancia</Link>.
           </p>
 
           <h2>Qué información tener lista</h2>

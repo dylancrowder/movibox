@@ -32,6 +32,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "es_AR",
+    siteName: "Movibox Mudanzas",
     title: "Blog de Mudanzas y Guardamuebles | Movibox",
     description:
       "Guías y consejos sobre mudanzas en Córdoba, guardamuebles y almacenamiento seguro. Tips de expertos en logística local.",

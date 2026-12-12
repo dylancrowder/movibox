@@ -111,11 +111,11 @@ export default function BlogArticle() {
                     </li>
                     <li className="flex gap-3">
                       <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-1" />
-                      <span className="text-muted-foreground"><strong>Compara apples with apples:</strong> Asegúrate que todos incluyan lo mismo (embalaje, desmontaje, montaje, seguros).</span>
+                      <span className="text-muted-foreground"><strong>Compará servicios equivalentes:</strong> Asegúrate que todos incluyan lo mismo (embalaje, desmontaje, montaje, seguros).</span>
                     </li>
                     <li className="flex gap-3">
                       <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-1" />
-                      <span className="text-muted-foreground"><strong>En Transporte Rojo:</strong> Ofrecemos presupuestos sin cargo en 24 horas con detalles completos.</span>
+                      <span className="text-muted-foreground"><strong>En Movibox:</strong> Ofrecemos presupuestos sin cargo en 24 horas con detalles completos.</span>
                     </li>
                   </ul>
                 </div>

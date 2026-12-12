@@ -50,6 +50,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.movibox.com.ar/contacto" },
   openGraph: {
     type: "website",
+    locale: "es_AR",
+    siteName: "Movibox Mudanzas",
     title: "Contacto Movibox Mudanzas | Presupuesto Mudanzas Córdoba",
     description:
       "Contactá a Movibox Mudanzas para solicitar presupuesto de mudanzas y guardamuebles en Córdoba. Respuesta inmediata por WhatsApp.",
@@ -270,7 +272,7 @@ export default function ContactoPage() {
                   <div className="relative w-full" style={{ paddingTop: "56.25%" }}>
                     <iframe
                       title="Ubicación de Movibox Mudanzas en Córdoba Capital"
-                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3405.386001258131!2d-64.13761962363223!3d-31.40348947426776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432bdb06350fce1%3A0xfb8e2b8b3f0115a7!2sTransporte%20Rojo!5e0!3m2!1ses!2sar!4v1764611451965!5m2!1ses!2sar"
+                   src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d108977.01611261496!2d-64.1896443!3d-31.3994723!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432bdd7b0e45ee3%3A0x9ead673f81a48c44!2sMovibox%20mudanzas%20y%20guardamuebles!5e0!3m2!1ses!2sar!4v1787425038224!5m2!1ses!2sar"
                       className="absolute inset-0 h-full w-full"
                       style={{ border: 0 }}
                       loading="lazy"

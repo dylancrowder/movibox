@@ -43,7 +43,7 @@ const Footer = () => {
           {/* BRAND */}
           <div className="space-y-8">
             <Image
-              src="https://cdn.builder.io/api/v1/image/assets%2F8b62ca2d48894c09820e34e091dc7d21%2F8820e1eb1eec4260809fb46e01336d8d?format=webp&amp;width=800&amp;height=1200"
+              src="https://cdn.builder.io/api/v1/image/assets%2F8b62ca2d48894c09820e34e091dc7d21%2F8820e1eb1eec4260809fb46e01336d8d?format=webp&width=800&height=1200"
               alt="Movibox Mudanzas"
               width={220}
               height={60}

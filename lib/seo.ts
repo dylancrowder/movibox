@@ -57,6 +57,10 @@ export function blogPostJsonLd(options: BlogPostJsonLdOptions) {
         publisher: {
           "@type": "Organization",
           name: "Movibox Mudanzas",
+          logo: {
+            "@type": "ImageObject",
+            url: absoluteUrl("/images/iconos/logo-movibox.svg"),
+          },
         },
         ...(options.datePublished ? { datePublished: options.datePublished } : {}),
         ...(options.dateModified ? { dateModified: options.dateModified } : {}),
@@ -93,6 +97,8 @@ export function blogArticleMetadata(
     robots: { index: true, follow: true },
     openGraph: {
       type: "article",
+      locale: "es_AR",
+      siteName: "Movibox Mudanzas",
       title: options.title,
       description: options.description,
       url,

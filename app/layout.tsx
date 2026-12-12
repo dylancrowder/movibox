@@ -89,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         email: 'movibox.cba@gmail.com',
         description:
           'Servicios de mudanzas, fletes y guardamuebles en Córdoba Capital y la provincia.',
+        image: 'https://www.movibox.com.ar/images/header/flota.webp',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Camino Chacra de la Merced Km 1/2',

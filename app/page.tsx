@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.movibox.com.ar/" },
   openGraph: {
     type: "website",
+    locale: "es_AR",
+    siteName: "Movibox Mudanzas",
     title: "Mudanzas y guardamuebles en Córdoba | Movibox",
     description:
       "Conocé los servicios de mudanza y guardamuebles de Movibox en Córdoba Capital y provincia.",

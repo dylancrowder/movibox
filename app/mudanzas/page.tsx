@@ -41,6 +41,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "es_AR",
+    siteName: "Movibox Mudanzas",
     title: "Mudanzas en Córdoba Capital y Provincia | Movibox",
     description:
       "Mudanzas de casas, departamentos y oficinas en Córdoba Capital y provincia. Camión, ayudantes para carga y descarga y cotizaciones por WhatsApp.",

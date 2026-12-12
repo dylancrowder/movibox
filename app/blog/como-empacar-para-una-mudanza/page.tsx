@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, AlertCircle, Lightbulb } from "lucide-react";
 import { ScrollAnimation } from "@/components/scroll-animation";
 import { Button } from "@/components/ui/button";
 import { blogArticleMetadata, blogPostJsonLd } from "@/lib/seo";
+import { Breadcrumb } from "@/components/Breadcrumb";
 
 const SLUG = "como-empacar-para-una-mudanza";
 
@@ -46,20 +47,26 @@ export default function EmpacarMudanzaPage() {
       {/* Hero */}
       <section className="bg-gradient-to-br from-primary/95 to-primary/80 py-20">
         <div className="container px-4 md:px-6">
-          <ScrollAnimation animation="fade-up" className="space-y-6">
+          <div className="space-y-6">
             <h1 className="text-5xl font-black text-white sm:text-6xl leading-tight">
               Cómo Empacar para una Mudanza
             </h1>
             <p className="text-xl text-white/90 max-w-2xl leading-relaxed">
               Guía completa con técnicas profesionales, materiales necesarios y recomendaciones de expertos para proteger tus pertenencias.
             </p>
-          </ScrollAnimation>
+          </div>
         </div>
       </section>
 
       {/* Content */}
       <section className="bg-white py-20">
         <div className="container px-4 md:px-6 max-w-3xl mx-auto">
+          <div className="mb-10">
+            <Breadcrumb
+              items={[{ label: "Blog", href: "/blog" }]}
+              currentPage="Cómo empacar para una mudanza"
+            />
+          </div>
           <article className="prose prose-lg max-w-none">
             <ScrollAnimation animation="fade-up" className="space-y-12">
               {/* Intro */}

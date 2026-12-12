@@ -38,6 +38,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "es_AR",
+    siteName: "Movibox Mudanzas",
     title: "Fletes y Minifletes en Córdoba | Movibox",
     description:
       "Coordinamos traslados en Córdoba para cargas chicas o voluminosas. También podés sumar un ayudante para carga y descarga.",
@@ -134,9 +136,8 @@ const loads = [
   {
     title: "Muebles",
     description: "Sillones, camas, mesas y placares.",
-    image:
-      "/images/fletes/muebles.webp",
-    alt: "Traslado de un sillón",
+    image: "/images/webimages/hombre_subiendo_caja.webp",
+    alt: "Carga de muebles y cajas para un traslado",
   },
   {
     title: "Compras",
@@ -187,8 +188,19 @@ const faqs = [
   },
   {
     question: "¿Cómo se cotiza por traslado?",
-    answer:
-      "Cotizamos según el origen, el destino y el volumen de la carga. Para mudanzas completas, conocé nuestro <Link href=\"/mudanzas\" className=\"font-bold underline underline-offset-4\">servicio de mudanzas</Link>. Si necesitás guardar muebles temporalmente, consultá por <Link href=\"/guardamuebles\" className=\"font-bold underline underline-offset-4\">guardamuebles</Link>.",
+    answer: (
+      <>
+        Cotizamos según el origen, el destino y el volumen de la carga. Para mudanzas completas, conocé nuestro{" "}
+        <Link href="/mudanzas" className="font-bold underline underline-offset-4">
+          servicio de mudanzas
+        </Link>
+        . Si necesitás guardar muebles temporalmente, consultá por{" "}
+        <Link href="/guardamuebles" className="font-bold underline underline-offset-4">
+          guardamuebles
+        </Link>
+        .
+      </>
+    ),
   },
   {
     question: "¿Puedo contratar ayudantes?",
