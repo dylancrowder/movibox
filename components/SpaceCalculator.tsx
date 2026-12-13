@@ -95,7 +95,7 @@ export function SpaceCalculator() {
     <section
       id="calcula-tu-espacio"
       aria-label="Calculá tu espacio de guardamuebles"
-      className="relative w-full scroll-mt-20 overflow-hidden bg-[#1D63DC] py-14 text-white md:py-20"
+      className="relative w-full scroll-mt-20 overflow-x-clip bg-[#1D63DC] py-14 text-white md:py-20"
     >
       {/* Flechas laterales en escritorio */}
       <button
@@ -145,86 +145,82 @@ export function SpaceCalculator() {
             {renderSizeSelector("mt-5 hidden lg:flex")}
           </div>
 
-          {/* Card de altura estable sin saltos al cambiar de volumen */}
-          <div className="mx-auto flex min-h-[380px] w-full max-w-xl flex-col justify-between rounded-2xl border border-white/60 bg-[#0A225A] p-6 text-left shadow-2xl sm:min-h-[400px] sm:p-8 lg:col-span-6 lg:p-9">
-            <div>
-              <h3 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
-                {current.volumeM3} m³
-              </h3>
+          {/* Wrapper relativo en móvil para posicionar las flechas a la altura de la línea separadora */}
+          <div className="relative mx-auto w-full max-w-xl lg:col-span-6">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Ver volumen anterior"
+              className="absolute top-[52%] -left-3.5 z-20 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg bg-white text-[#0B1F44] shadow-lg transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:-left-4 sm:h-10 sm:w-10 lg:hidden"
+            >
+              <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
+            </button>
 
-              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/75">
-                    PRECIO MENSUAL
-                  </p>
-                  <p className="mt-1 text-2xl font-black text-[#FF6A13] sm:text-3xl">
-                    {formatARS(current.monthlyPriceARS)}
-                  </p>
-                </div>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Ver volumen siguiente"
+              className="absolute top-[52%] -right-3.5 z-20 inline-flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg bg-white text-[#0B1F44] shadow-lg transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:-right-4 sm:h-10 sm:w-10 lg:hidden"
+            >
+              <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
+            </button>
 
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/75">
-                    MEDIDAS DEL BOX
-                  </p>
-                  <p className="mt-1 text-lg font-bold text-white sm:text-xl">
-                    {current.dimensions}
-                  </p>
-                  <p className="mt-0.5 text-xs text-white/75">
-                    Largo × Ancho × Alto
-                  </p>
-                </div>
-              </div>
-
-              <div className="my-6 h-px w-full bg-white/20" />
-
+            {/* Card de altura estable */}
+            <div className="flex min-h-[380px] w-full flex-col justify-between rounded-2xl border border-white/60 bg-[#0A225A] p-6 text-left shadow-2xl sm:min-h-[400px] sm:p-8 lg:p-9">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/75">
-                  IDEAL PARA
-                </p>
-                <p className="mt-2 min-h-[4.5rem] text-sm leading-relaxed text-white/95 sm:text-base">
-                  {detail.capacityText}
-                </p>
-              </div>
-            </div>
+                <h3 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+                  {current.volumeM3} m³
+                </h3>
 
-            <div className="mt-6 flex flex-col items-center gap-2.5">
-              <WhatsAppConversionLink
-                href={whatsappHref}
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#FF6A13] px-6 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e85d0b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:w-auto"
-              >
-                <ArrowUpRight className="h-4 w-4 shrink-0" />
-                Pedí tu presupuesto
-              </WhatsAppConversionLink>
-              <span className="text-center text-xs text-white/75">
-                Consultá disponibilidad y coordiná en minutos por WhatsApp.
-              </span>
+                <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/75">
+                      PRECIO MENSUAL
+                    </p>
+                    <p className="mt-1 text-2xl font-black text-[#FF6A13] sm:text-3xl">
+                      {formatARS(current.monthlyPriceARS)}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/75">
+                      MEDIDAS DEL BOX
+                    </p>
+                    <p className="mt-1 text-lg font-bold text-white sm:text-xl">
+                      {current.dimensions}
+                    </p>
+                    <p className="mt-0.5 text-xs text-white/75">
+                      Largo × Ancho × Alto
+                    </p>
+                  </div>
+                </div>
+
+                <div className="my-6 h-px w-full bg-white/20" />
+
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/75">
+                    IDEAL PARA
+                  </p>
+                  <p className="mt-2 min-h-[4.5rem] text-sm leading-relaxed text-white/95 sm:text-base">
+                    {detail.capacityText}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-col items-center gap-2.5">
+                <WhatsAppConversionLink
+                  href={whatsappHref}
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#FF6A13] px-6 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e85d0b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:w-auto"
+                >
+                  <ArrowUpRight className="h-4 w-4 shrink-0" />
+                  Pedí tu presupuesto
+                </WhatsAppConversionLink>
+                <span className="text-center text-xs text-white/75">
+                  Consultá disponibilidad y coordiná en minutos por WhatsApp.
+                </span>
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Controles de desplazamiento en fila debajo en versión móvil */}
-        <div className="mt-7 flex items-center justify-center gap-4 lg:hidden">
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Ver volumen anterior"
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg bg-white text-[#0B1F44] shadow-md transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-
-          <span className="text-xs font-bold uppercase tracking-[0.16em] text-white/90">
-            {current.volumeM3} m³ ({activeIndex + 1} de {plans.length})
-          </span>
-
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Ver volumen siguiente"
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg bg-white text-[#0B1F44] shadow-md transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
         </div>
       </div>
     </section>
