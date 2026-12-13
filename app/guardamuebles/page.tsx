@@ -27,6 +27,7 @@ import {
 import FAQ from "@/components/FAQ";
 import HeroButtons from "@/components/HeroButtons";
 import { ImageCarousel } from "@/components/image-carousel";
+import { SpaceCalculator } from "@/components/SpaceCalculator";
 import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
 import { STORAGE_MONTHLY_PLANS, formatARS } from "@/lib/commercial-data";
 import image_header from "@/public/galpon.webp";
@@ -271,8 +272,8 @@ const jsonLd = {
   ],
 };
 
-const googleReviewsUrl = "https://share.google/HgF8uA5kwawwJXYdq";
-const combinedWhatsAppMessage = "Hola, necesito contratar juntos mudanza y guardamuebles en Córdoba. ¿Me pasan un presupuesto?";
+const combinedWhatsAppMessage =
+  "Hola, necesito contratar juntos mudanza y guardamuebles en Córdoba. ¿Me pasan un presupuesto?";
 
 export default function GuardamueblesPage() {
   return (
@@ -326,8 +327,8 @@ export default function GuardamueblesPage() {
           </div>
 
           <Link
-            href="#espacios"
-            aria-label="Bajar a los espacios disponibles"
+            href="#calcula-tu-espacio"
+            aria-label="Bajar a calcular tu espacio"
             className="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:bottom-6 md:bottom-8"
           >
             <ChevronDown className="h-10 w-10 animate-bounce text-white/80" />
@@ -335,114 +336,11 @@ export default function GuardamueblesPage() {
         </section>
 
         {/* =====================================================
-            ESPACIOS DE 5, 10 Y 15 M³
+            CALCULÁ TU ESPACIO (INTERACTIVO)
         ====================================================== */}
-        <section
-          id="espacios"
-          className="scroll-mt-20 bg-background py-16 md:py-20"
-        >
-          <div className={`${containerWidth}`}>
-            <div className="mb-10 text-center md:mb-12">
-              <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
-                Guardamuebles de 5 m³, 10 m³ y 15 m³
-              </h2>
-              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                Elegí entre espacios de 5, 10 y 15 m³. Los precios indicados
-                son mensuales; escribinos para consultar disponibilidad y
-                condiciones.
-              </p>
-            </div>
+        <SpaceCalculator />
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-              {STORAGE_MONTHLY_PLANS.map((space, index) => {
-                const SpaceIcon = [Package, Warehouse, Truck][index] ?? Package;
-                return (
-                  <article
-                    key={space.volumeM3}
-                    className="flex h-full flex-col justify-between rounded-lg bg-white p-6 text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-                  >
-                    <div className="space-y-5">
-                      <div className="flex items-start gap-4">
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary/15 text-secondary">
-                          <SpaceIcon className="h-6 w-6" />
-                        </div>
-                        <div>
-                          <h3 className="text-2xl font-black text-primary">
-                            {space.volumeM3} m³
-                          </h3>
-                          <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                            {space.description}
-                          </p>
-                        </div>
-                      </div>
-
-                      <span className="inline-flex items-center rounded-full bg-background px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary">
-                        {space.badge}
-                      </span>
-
-                      <div className="rounded-lg bg-background p-4">
-                        <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
-                          Medidas del box
-                        </p>
-                        <p className="mt-1 flex items-center gap-2 text-sm font-bold text-primary">
-                          <Ruler className="h-4 w-4 text-secondary" />
-                          {space.dimensions}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-500">
-                          Largo × Ancho × Alto
-                        </p>
-                      </div>
-
-                      <div className="rounded-lg bg-background p-4">
-                        <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
-                          Precio mensual
-                        </p>
-                        <p className="mt-1 text-2xl font-black text-secondary">
-                          {formatARS(space.monthlyPriceARS)}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-500">Por mes</p>
-                      </div>
-
-                      <div>
-                        <p className="mb-2.5 text-xs font-bold uppercase tracking-wide text-slate-500">
-                          Elementos que caben
-                        </p>
-                        <ul className="space-y-2 text-sm text-slate-700">
-                          {space.items.map((item) => (
-                            <li key={item} className="flex items-start gap-2">
-                              <span className="mt-0.5 font-bold text-secondary">
-                                ✓
-                              </span>
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div className="mt-6">
-                      <WhatsAppConversionLink
-                        href={`https://wa.me/5493512586221?text=${encodeURIComponent(`Hola, quiero consultar por un espacio de ${space.volumeM3} m³.`)}`}
-                        className={`${primaryButtonClass} w-full`}
-                      >
-                        <Image
-                          src={wsp}
-                          alt="WhatsApp"
-                          width={24}
-                          height={24}
-                          className="h-5 w-5 object-contain"
-                        />
-                        Presupuesto por WhatsApp
-                        <ArrowRight className="h-4 w-4 shrink-0" />
-                      </WhatsAppConversionLink>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
+    
         {/* =====================================================
             LO QUE NOS DIFERENCIA
         ====================================================== */}
@@ -746,7 +644,8 @@ export default function GuardamueblesPage() {
                 ¿Mudanza y guardamuebles juntos?
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/90 md:text-base">
-                Coordinamos el traslado y el almacenamiento temporal en Córdoba para que tu mudanza tenga una solución completa.
+                Coordinamos el traslado y el almacenamiento temporal en Córdoba
+                para que tu mudanza tenga una solución completa.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Link href="/mudanzas" className={secondaryButtonClass}>
@@ -757,8 +656,7 @@ export default function GuardamueblesPage() {
                   href={`https://wa.me/5493512586221?text=${encodeURIComponent(combinedWhatsAppMessage)}`}
                   className={outlineButtonClass}
                 >
-                  <Image src={wsp} alt="" width={24} height={24} className="h-5 w-5 object-contain" />
-                  Consultar mudanza + guardamuebles
+                  Consultar combo por WhatsApp
                 </WhatsAppConversionLink>
               </div>
             </div>
