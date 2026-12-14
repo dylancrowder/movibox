@@ -63,8 +63,7 @@ const secondaryButtonClass =
   "inline-flex h-12 items-center justify-center gap-2 rounded-md bg-secondary px-5 text-sm font-bold text-secondary-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
 const outlineButtonClass =
   "inline-flex h-12 items-center justify-center gap-2 rounded-md border border-primary bg-white px-5 text-sm font-bold text-primary shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
-const googleReviewsUrl =
-  "https://share.google/HgF8uA5kwawwJXYdq";
+const googleReviewsUrl = "https://share.google/HgF8uA5kwawwJXYdq";
 
 const reviews = [
   {
@@ -136,8 +135,7 @@ const pasos = [
   {
     step: "2",
     title: "Nos contás los detalles",
-    description:
-      "Compartinos qué trasladás, el origen, el destino y la fecha.",
+    description: "Compartinos qué trasladás, el origen, el destino y la fecha.",
     icon: PackageCheck,
   },
   {
@@ -448,32 +446,176 @@ export default function MudanzasPage() {
         {/* =====================================================
             ASÍ TRABAJAMOS TU MUDANZA
         ====================================================== */}
+
         <section className="bg-background py-16 md:py-20">
-          <div className={`${containerWidth}`}>
-            <div className="mb-10 text-center md:mb-12">
+          <div className={containerWidth}>
+            {/* TÍTULO */}
+            <div className="mb-12 text-center md:mb-14">
               <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
-                Así trabajamos tu mudanza
+                ¿Cómo agendar tu mudanza?
               </h2>
+
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Organizamos tu mudanza en tres simples pasos para que no tengas
+                que preocuparte por nada.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {pasos.map((item) => (
-                <article
-                  key={item.step}
-                  className="flex h-full flex-col items-center rounded-lg bg-white p-6 text-center shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            <div className="mx-auto max-w-5xl">
+              {/* CONTENEDOR DE TARJETAS Y CONECTORES */}
+              <div className="relative">
+                {/* LÍNEAS DESKTOP */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 1000 544"
+                  preserveAspectRatio="none"
+                  className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full overflow-visible lg:block"
                 >
-                  <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-base font-black text-secondary-foreground">
-                    {item.step}
+                  {/* PASO 1 → PASO 2 */}
+                  <path
+                    d="M396 80 H668 Q748 80 748 160 V192"
+                    fill="none"
+                    stroke="#2563EB"
+                    strokeWidth="2"
+                    strokeDasharray="4 5"
+                    strokeLinecap="round"
+                    opacity="0.55"
+                  />
+
+                  {/* PASO 2 → PASO 3 */}
+                  <path
+                    d="M748 352 V384 Q748 464 668 464 H396"
+                    fill="none"
+                    stroke="#2563EB"
+                    strokeWidth="2"
+                    strokeDasharray="4 5"
+                    strokeLinecap="round"
+                    opacity="0.55"
+                  />
+
+                  {/* PUNTOS DE CONEXIÓN */}
+                  <circle cx="396" cy="80" r="4" fill="#FF6A13" />
+                  <circle cx="748" cy="192" r="4" fill="#FF6A13" />
+                  <circle cx="748" cy="352" r="4" fill="#FF6A13" />
+                  <circle cx="396" cy="464" r="4" fill="#FF6A13" />
+                </svg>
+
+                {/* TARJETAS */}
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[44%_56%] lg:grid-rows-[160px_160px_160px] lg:gap-y-8">
+                  {/* PASO 1 */}
+                  <article className="flex min-h-[160px] w-full flex-col justify-center rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:col-start-1 lg:row-start-1 lg:w-[90%]">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xl font-black tracking-tight text-primary">
+                        01
+                      </span>
+
+                      <span className="rounded border border-primary/20 bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+                        CONTACTO
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 text-xl font-black text-primary sm:text-2xl">
+                      Contactanos
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      Llamanos o escribinos por WhatsApp para contarnos qué tipo
+                      de mudanza necesitás.
+                    </p>
+                  </article>
+
+                  {/* CONECTOR MÓVIL */}
+                  <div
+                    aria-hidden="true"
+                    className="flex flex-col items-center py-1.5 lg:hidden"
+                  >
+                    <div className="h-2 w-2 rounded-full bg-secondary" />
+                    <div className="h-7 w-0 border-l-2 border-dashed border-primary/35" />
+                    <div className="h-1.5 w-1.5 rounded-full bg-primary/45" />
                   </div>
-                  <item.icon className="mb-3 h-6 w-6 text-primary" />
-                  <h3 className="text-lg font-bold text-primary">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                    {item.description}
-                  </p>
-                </article>
-              ))}
+
+                  {/* PASO 2 */}
+                  <article className="flex min-h-[160px] w-full flex-col justify-center rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:col-start-2 lg:row-start-2 lg:w-[90%] lg:justify-self-end">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xl font-black tracking-tight text-primary">
+                        02
+                      </span>
+
+                      <span className="rounded border border-primary/20 bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+                        COORDINACIÓN
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 text-xl font-black text-primary sm:text-2xl">
+                      Contanos qué necesitás
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      Coordinamos el origen, el destino, qué necesitás trasladar
+                      y la fecha de tu mudanza.
+                    </p>
+                  </article>
+
+                  {/* CONECTOR MÓVIL */}
+                  <div
+                    aria-hidden="true"
+                    className="flex flex-col items-center py-1.5 lg:hidden"
+                  >
+                    <div className="h-2 w-2 rounded-full bg-secondary" />
+                    <div className="h-7 w-0 border-l-2 border-dashed border-primary/35" />
+                    <div className="h-1.5 w-1.5 rounded-full bg-primary/45" />
+                  </div>
+
+                  {/* PASO 3 */}
+                  <article className="flex min-h-[160px] w-full flex-col justify-center rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:col-start-1 lg:row-start-3 lg:w-[90%]">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xl font-black tracking-tight text-primary">
+                        03
+                      </span>
+
+                      <span className="rounded border border-primary/20 bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+                        MUDANZA
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 text-xl font-black text-primary sm:text-2xl">
+                      Confirmamos tu turno
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      Acordamos el día y la hora. Nuestro equipo va a tu
+                      domicilio para realizar la mudanza.
+                    </p>
+                  </article>
+                </div>
+              </div>
+
+              {/* CONECTOR FINAL MÓVIL */}
+              <div
+                aria-hidden="true"
+                className="flex flex-col items-center pb-1 pt-1.5 lg:hidden"
+              >
+                <div className="h-1.5 w-1.5 rounded-full bg-secondary/80" />
+                <div className="h-5 w-0 border-l-2 border-dashed border-primary/30" />
+              </div>
+
+              {/* BOTÓN WHATSAPP */}
+              <div className="mt-3 flex justify-center lg:mt-10">
+                <WhatsAppConversionLink
+                  href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20consultar%20por%20una%20mudanza.%20Necesito%20un%20presupuesto."
+                  className={primaryButtonClass}
+                >
+                  <Image
+                    src={wsp}
+                    alt="WhatsApp"
+                    width={22}
+                    height={22}
+                    className="h-5 w-5 object-contain"
+                  />
+                  Consultar por mi mudanza
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </WhatsAppConversionLink>
+              </div>
             </div>
           </div>
         </section>
@@ -504,12 +646,14 @@ export default function MudanzasPage() {
                 >
                   <article className="flex h-full min-h-[190px] w-full flex-col rounded-lg bg-background p-5 shadow-md transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg md:p-6">
                     <div className="mb-3 flex items-center gap-1">
-                      {Array.from({ length: review.rating }).map((_, starIndex) => (
-                        <Star
-                          key={starIndex}
-                          className="h-4 w-4 fill-secondary text-secondary"
-                        />
-                      ))}
+                      {Array.from({ length: review.rating }).map(
+                        (_, starIndex) => (
+                          <Star
+                            key={starIndex}
+                            className="h-4 w-4 fill-secondary text-secondary"
+                          />
+                        ),
+                      )}
                     </div>
 
                     <p className="flex-1 whitespace-pre-line text-sm leading-relaxed text-slate-600">
@@ -561,14 +705,22 @@ export default function MudanzasPage() {
                 Precios y presupuestos claros
               </h2>
               <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                El costo se define según el recorrido y las características de la mudanza. Consultá{" "}
-                <Link href="/precios-mudanzas" className="font-bold underline underline-offset-4">
+                El costo se define según el recorrido y las características de
+                la mudanza. Consultá{" "}
+                <Link
+                  href="/precios-mudanzas"
+                  className="font-bold underline underline-offset-4"
+                >
                   los precios de mudanzas
                 </Link>{" "}
                 o si necesitás guardar muebles entre dos fechas, conocé el{" "}
-                <Link href="/guardamuebles" className="font-bold underline underline-offset-4">
+                <Link
+                  href="/guardamuebles"
+                  className="font-bold underline underline-offset-4"
+                >
                   guardamuebles de Movibox
-                </Link>.
+                </Link>
+                .
               </p>
             </div>
 

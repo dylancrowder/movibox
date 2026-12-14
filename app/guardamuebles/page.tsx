@@ -256,151 +256,191 @@ export default function GuardamueblesPage() {
         <SpaceCalculator />
 
         {/* SERVICIO DE RETIRO, ALMACENAMIENTO Y DEVOLUCIÓN */}
-        <section className="bg-background py-16 md:py-20">
-          <div className={containerWidth}>
-            <div className="mb-12 text-center md:mb-14">
-              <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
-                ¿Tenés que dejar tu casa antes de entrar a la nueva?
-              </h2>
+       
+<section className="bg-background py-16 md:py-20">
+  <div className={containerWidth}>
+    {/* TÍTULO */}
+    <div className="mb-12 text-center md:mb-14">
+      <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
+        ¿Tenés que dejar tu casa antes de entrar a la nueva?
+      </h2>
 
-              <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                Si las fechas de tu mudanza no coinciden, podés retirar tus
-                pertenencias, guardarlas en un espacio separado y coordinar la
-                devolución cuando estés listo.
-              </p>
+      <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        Si las fechas de tu mudanza no coinciden, podés retirar tus
+        pertenencias, guardarlas en un espacio separado y coordinar la
+        devolución cuando estés listo.
+      </p>
+    </div>
+
+    <div className="mx-auto max-w-5xl">
+
+      {/* CONTENEDOR DE TARJETAS Y CONECTORES */}
+      <div className="relative">
+
+        {/* LÍNEAS DESKTOP */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1000 544"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full overflow-visible lg:block"
+        >
+          {/* PASO 1 → PASO 2 */}
+          <path
+            d="M396 80 H668 Q748 80 748 160 V192"
+            fill="none"
+            stroke="#2563EB"
+            strokeWidth="2"
+            strokeDasharray="4 5"
+            strokeLinecap="round"
+            opacity="0.55"
+          />
+
+          {/* PASO 2 → PASO 3 */}
+          <path
+            d="M748 352 V384 Q748 464 668 464 H396"
+            fill="none"
+            stroke="#2563EB"
+            strokeWidth="2"
+            strokeDasharray="4 5"
+            strokeLinecap="round"
+            opacity="0.55"
+          />
+
+          {/* PUNTOS DE CONEXIÓN */}
+          <circle cx="396" cy="80" r="4" fill="#FF6A13" />
+          <circle cx="748" cy="192" r="4" fill="#FF6A13" />
+          <circle cx="748" cy="352" r="4" fill="#FF6A13" />
+          <circle cx="396" cy="464" r="4" fill="#FF6A13" />
+        </svg>
+
+        {/* TARJETAS */}
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[44%_56%] lg:grid-rows-[160px_160px_160px] lg:gap-y-8">
+
+          {/* PASO 1 */}
+          <article className="flex min-h-[160px] w-full flex-col justify-center rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:col-start-1 lg:row-start-1 lg:w-[90%]">
+
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xl font-black tracking-tight text-primary">
+                01
+              </span>
+
+              <span className="rounded border border-primary/20 bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+                RETIRO
+              </span>
             </div>
 
-            <div className="mx-auto max-w-5xl lg:space-y-8">
-              {/* PASO 1 */}
-              <div className="flex flex-col lg:flex-row lg:items-center">
-                <article className="w-full rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:w-[44%]">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xl font-black tracking-tight text-primary">
-                      01
-                    </span>
-                    <span className="rounded border border-primary/20 bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
-                      RETIRO
-                    </span>
-                  </div>
+            <h3 className="mt-4 text-xl font-black text-primary sm:text-2xl">
+              Retiramos tus cosas
+            </h3>
 
-                  <h3 className="mt-4 text-xl font-black text-primary sm:text-2xl">
-                    Retiramos tus cosas
-                  </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Coordinamos la búsqueda de tus muebles, cajas y pertenencias,
+              según disponibilidad y presupuesto.
+            </p>
+          </article>
 
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    Coordinamos la búsqueda de tus muebles, cajas y
-                    pertenencias, según disponibilidad y presupuesto.
-                  </p>
-                </article>
-
-                <div
-                  aria-hidden="true"
-                  className="flex flex-col items-center py-1.5 lg:hidden"
-                >
-                  <div className="h-2 w-2 rounded-full bg-secondary" />
-                  <div className="h-7 w-0 border-l-2 border-dashed border-primary/35" />
-                  <div className="h-1.5 w-1.5 rounded-full bg-primary/45" />
-                </div>
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none relative hidden lg:block lg:w-[56%] lg:self-stretch"
-                >
-                  <div className="absolute left-0 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary" />
-                  <div className="absolute bottom-8 left-0 right-[39%] top-1/2 rounded-tr-2xl border-r-2 border-t-2 border-dashed border-primary/50" />
-                </div>
-              </div>
-
-              {/* PASO 2 */}
-              <div className="flex flex-col lg:flex-row lg:justify-end">
-                <article className="w-full rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:w-[44%]">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xl font-black tracking-tight text-primary">
-                      02
-                    </span>
-                    <span className="rounded border border-primary/20 bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
-                      ALMACENAMIENTO
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 text-xl font-black text-primary sm:text-2xl">
-                    Guardamos tus cosas
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    Tus pertenencias quedan en un espacio separado, con
-                    contratación mensual y registro mediante contrato.
-                  </p>
-                </article>
-              </div>
-
-              <div
-                aria-hidden="true"
-                className="flex flex-col items-center py-1.5 lg:hidden"
-              >
-                <div className="h-2 w-2 rounded-full bg-secondary" />
-                <div className="h-7 w-0 border-l-2 border-dashed border-primary/35" />
-                <div className="h-1.5 w-1.5 rounded-full bg-primary/45" />
-              </div>
-
-              {/* PASO 3 */}
-              <div className="flex flex-col lg:flex-row lg:items-center">
-                <article className="w-full rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:w-[44%]">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xl font-black tracking-tight text-primary">
-                      03
-                    </span>
-                    <span className="rounded border border-primary/20 bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
-                      DEVOLUCIÓN
-                    </span>
-                  </div>
-
-                  <h3 className="mt-4 text-xl font-black text-primary sm:text-2xl">
-                    Te las devolvemos
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    Cuando tengas tu nueva vivienda lista, coordinamos la
-                    devolución de tus pertenencias a tu domicilio.
-                  </p>
-                </article>
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none relative hidden lg:block lg:w-[56%] lg:self-stretch"
-                >
-                  <div className="absolute -top-8 right-[39%] h-2.5 w-2.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary" />
-                  <div className="absolute -top-8 bottom-1/2 left-0 right-[39%] rounded-br-2xl border-b-2 border-r-2 border-dashed border-primary/50" />
-                </div>
-              </div>
-
-              <div
-                aria-hidden="true"
-                className="flex flex-col items-center pb-1 pt-1.5 lg:hidden"
-              >
-                <div className="h-1.5 w-1.5 rounded-full bg-secondary/80" />
-                <div className="h-5 w-0 border-l-2 border-dashed border-primary/30" />
-              </div>
-
-              <div className="mt-3 flex justify-center lg:mt-10">
-                <WhatsAppConversionLink
-                  href="https://wa.me/5493512586221?text=Hola%2C%20necesito%20dejar%20mi%20casa%20antes%20de%20entrar%20a%20la%20nueva%20y%20quiero%20consultar%20por%20retiro%2C%20guardado%20y%20devoluci%C3%B3n."
-                  className={primaryButtonClass}
-                >
-                  <Image
-                    src={wsp}
-                    alt="WhatsApp"
-                    width={22}
-                    height={22}
-                    className="h-5 w-5 object-contain"
-                  />
-                  Consultar por este servicio
-                  <ArrowRight className="h-4 w-4 shrink-0" />
-                </WhatsAppConversionLink>
-              </div>
-            </div>
+          {/* CONECTOR MÓVIL */}
+          <div
+            aria-hidden="true"
+            className="flex flex-col items-center py-1.5 lg:hidden"
+          >
+            <div className="h-2 w-2 rounded-full bg-secondary" />
+            <div className="h-7 w-0 border-l-2 border-dashed border-primary/35" />
+            <div className="h-1.5 w-1.5 rounded-full bg-primary/45" />
           </div>
-        </section>
+
+          {/* PASO 2 */}
+          <article className="flex min-h-[160px] w-full flex-col justify-center rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:col-start-2 lg:row-start-2 lg:w-[90%] lg:justify-self-end">
+
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xl font-black tracking-tight text-primary">
+                02
+              </span>
+
+              <span className="rounded border border-primary/20 bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+                ALMACENAMIENTO
+              </span>
+            </div>
+
+            <h3 className="mt-4 text-xl font-black text-primary sm:text-2xl">
+              Guardamos tus cosas
+            </h3>
+
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Tus pertenencias quedan en un espacio separado, con
+              contratación mensual y registro mediante contrato.
+            </p>
+          </article>
+
+          {/* CONECTOR MÓVIL */}
+          <div
+            aria-hidden="true"
+            className="flex flex-col items-center py-1.5 lg:hidden"
+          >
+            <div className="h-2 w-2 rounded-full bg-secondary" />
+            <div className="h-7 w-0 border-l-2 border-dashed border-primary/35" />
+            <div className="h-1.5 w-1.5 rounded-full bg-primary/45" />
+          </div>
+
+          {/* PASO 3 */}
+          <article className="flex min-h-[160px] w-full flex-col justify-center rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:col-start-1 lg:row-start-3 lg:w-[90%]">
+
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xl font-black tracking-tight text-primary">
+                03
+              </span>
+
+              <span className="rounded border border-primary/20 bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+                DEVOLUCIÓN
+              </span>
+            </div>
+
+            <h3 className="mt-4 text-xl font-black text-primary sm:text-2xl">
+              Te las devolvemos
+            </h3>
+
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Cuando tengas tu nueva vivienda lista, coordinamos la
+              devolución de tus pertenencias a tu domicilio.
+            </p>
+          </article>
+
+        </div>
+      </div>
+
+      {/* CONECTOR FINAL MÓVIL */}
+      <div
+        aria-hidden="true"
+        className="flex flex-col items-center pb-1 pt-1.5 lg:hidden"
+      >
+        <div className="h-1.5 w-1.5 rounded-full bg-secondary/80" />
+        <div className="h-5 w-0 border-l-2 border-dashed border-primary/30" />
+      </div>
+
+      {/* BOTÓN */}
+      <div className="mt-3 flex justify-center lg:mt-10">
+        <WhatsAppConversionLink
+          href="https://wa.me/5493512586221?text=Hola%2C%20necesito%20dejar%20mi%20casa%20antes%20de%20entrar%20a%20la%20nueva%20y%20quiero%20consultar%20por%20retiro%2C%20guardado%20y%20devoluci%C3%B3n."
+          className={primaryButtonClass}
+        >
+          <Image
+            src={wsp}
+            alt="WhatsApp"
+            width={22}
+            height={22}
+            className="h-5 w-5 object-contain"
+          />
+
+          Consultar por este servicio
+
+          <ArrowRight className="h-4 w-4 shrink-0" />
+        </WhatsAppConversionLink>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 
         {/* NUESTROS BOX */}
         <section className="bg-white py-16 md:py-20">
