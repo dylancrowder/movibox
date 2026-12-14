@@ -471,7 +471,7 @@ export default function Home() {
             {/* IMAGEN */}
             <div className="relative mx-auto aspect-[4/3] w-full max-w-[480px] overflow-hidden rounded-xl shadow-xl md:ml-auto">
               <Image
-                src="/images/header/flota.webp"
+                src="/images/personal/team.jpg"
                 alt="Vehículo de Movibox preparado para transportar muebles y pertenencias"
                 fill
                 sizes="(max-width: 768px) 90vw, 40vw"
