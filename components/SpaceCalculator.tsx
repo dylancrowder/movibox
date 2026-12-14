@@ -39,8 +39,9 @@ const boxDetailsByVolume: Record<
 
 export function SpaceCalculator() {
   const plans = STORAGE_MONTHLY_PLANS;
+  const defaultFiveIndex = plans.findIndex((plan) => plan.volumeM3 === 5);
   const [activeIndex, setActiveIndex] = useState(
-    plans.length >= 3 ? 2 : 0
+    defaultFiveIndex >= 0 ? defaultFiveIndex : 0
   );
 
   if (!plans.length) return null;
@@ -127,12 +128,9 @@ export function SpaceCalculator() {
           </p>
         </div>
 
-        {/* Selectores arriba en versión móvil */}
-        {renderSizeSelector("mt-6 lg:hidden")}
-
         {/* Contenido principal: Box a la izquierda + Card a la derecha */}
         <div className="mt-7 grid items-center gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-10">
-          {/* Ilustración + selectores en escritorio */}
+          {/* Ilustración + selectores debajo en móvil y escritorio */}
           <div className="flex flex-col items-center lg:col-span-6">
             <div className="relative flex h-80 w-full max-w-lg items-center justify-center sm:h-96 lg:h-[430px]">
               <img
@@ -142,6 +140,7 @@ export function SpaceCalculator() {
               />
             </div>
 
+            {renderSizeSelector("mt-5 flex lg:hidden")}
             {renderSizeSelector("mt-5 hidden lg:flex")}
           </div>
 
