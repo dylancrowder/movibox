@@ -95,36 +95,29 @@ const reviews = [
 const benefits = [
   {
     icon: Truck,
-    title: "Camión para el traslado",
+    title: "Camión y ayudantes para tu mudanza",
     description:
-      "Un vehículo de Movibox destinado a realizar la mudanza acordada.",
-  },
-  {
-    icon: UsersRound,
-    title: "Carga y descarga",
-    description:
-      "Personal para acompañar las tareas de carga y descarga de tus pertenencias.",
+      "Vamos con camión propio y ayudantes para cargar y descargar tus cosas en Córdoba Capital y provincia, coordinando día, horario y recorrido.",
   },
   {
     icon: ShieldCheck,
-    title: "Protección de muebles",
+    title: "Protección para tus muebles",
     description:
-      "Mantas, film, fajas y herramientas para proteger y sujetar los muebles durante el traslado.",
+      "Cuidamos tus muebles con mantas, film, fajas, carro y herramientas para evitar golpes o rayones desde que salen hasta que llegan.",
   },
   {
     icon: PackageCheck,
-    title: "Organización del servicio",
+    title: "Carga segura y cuidado en cada detalle",
     description:
-      "Coordinamos origen, destino, fecha y detalles del traslado antes de comenzar.",
+      "Acomodamos todo con firmeza para que viaje seguro y prestamos atención a cada rincón de tu casa, depto u oficina.",
   },
   {
     icon: MessageCircle,
-    title: "Coordinación directa",
+    title: "Servicio de embalaje opcional",
     description:
-      "Podés consultar y coordinar los detalles de tu mudanza por WhatsApp.",
+      "Si querés ganar tiempo o tenés cosas delicadas, podés sumarle embalaje opcional y hablar directo con nosotros por WhatsApp.",
   },
 ];
-
 const pasos = [
   {
     step: "1",
@@ -341,6 +334,9 @@ export default function MudanzasPage() {
         {/* =====================================================
             QUÉ INCLUYE TU MUDANZA
         ====================================================== */}
+    {/* =====================================================
+            QUÉ INCLUYE TU MUDANZA
+        ====================================================== */}
         <section
           id="que-incluye"
           className="scroll-mt-20 bg-background py-16 md:py-20"
@@ -351,12 +347,14 @@ export default function MudanzasPage() {
                 Qué incluye tu mudanza
               </h2>
               <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                Organizamos el traslado para que sepas qué esperar desde el
-                primer contacto hasta la descarga.
+                Hacemos mudanzas en Córdoba con camión, ayudantes, herramientas,
+                carro y mantas, más servicio de embalaje opcional. Tomamos
+                recaudos para proteger tus muebles y cuidar cada detalle de
+                principio a fin.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {benefits.map((benefit) => (
                 <article
                   key={benefit.title}
@@ -369,7 +367,9 @@ export default function MudanzasPage() {
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                     {benefit.description}
                   </p>
-                  <div className="mt-5 h-[3px] w-9 rounded-full bg-secondary" />
+                  <div className="mt-auto pt-5">
+                    <div className="h-[3px] w-9 rounded-full bg-secondary" />
+                  </div>
                 </article>
               ))}
             </div>
