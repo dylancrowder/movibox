@@ -1,4 +1,4 @@
-import React from "react";
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +10,6 @@ import {
   Home,
   PackageCheck,
   Sofa,
-  Truck,
 } from "lucide-react";
 
 import FAQ from "@/components/FAQ";
@@ -19,6 +18,7 @@ import { ImageCarousel } from "@/components/image-carousel";
 import { SpaceCalculator } from "@/components/SpaceCalculator";
 import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
 import { STORAGE_MONTHLY_PLANS } from "@/lib/commercial-data";
+
 import image_header from "@/public/galpon.webp";
 import headerchacra from "@/public/images/header/headerchacra.webp";
 import wsp from "@/public/images/iconos/whatsapp.webp";
@@ -26,9 +26,9 @@ import box from "@/public/images/guardamuebles/box.jpg";
 import box2 from "@/public/images/guardamuebles/box2.jpeg";
 
 export const metadata: Metadata = {
-  title: "Alquiler de guardamuebles en Córdoba | Movibox",
+  title: "Guardamuebles en Córdoba | Alquiler mensual | Movibox",
   description:
-    "Alquiler mensual de guardamuebles en Córdoba, en espacios separados para cada cliente. Opciones de 5, 10 y 15 m³ para muebles y pertenencias.",
+    "Guardamuebles en Córdoba con espacios individuales de 5, 10 y 15 m³. Alquiler mensual para guardar muebles y pertenencias. Consultá disponibilidad.",
   alternates: {
     canonical: "https://www.movibox.com.ar/guardamuebles",
   },
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
     locale: "es_AR",
     siteName: "Movibox Mudanzas",
     url: "https://www.movibox.com.ar/guardamuebles",
-    title: "Alquiler de guardamuebles en Córdoba | Movibox",
+    title: "Guardamuebles en Córdoba | Alquiler mensual | Movibox",
     description:
-      "Espacios separados para cada cliente, con acceso restringido y controlado y contratación mensual en Córdoba.",
+      "Encontrá el espacio que necesitás para guardar tus muebles y pertenencias. Opciones de 5, 10 y 15 m³ con contratación mensual.",
     images: [
       {
         url: "https://www.movibox.com.ar/images/guardamuebles/box2.jpeg",
@@ -53,88 +53,78 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alquiler de guardamuebles en Córdoba | Movibox",
+    title: "Guardamuebles en Córdoba | Movibox",
     description:
-      "Espacios separados para cada cliente, con contratación mensual en Córdoba.",
+      "Espacios individuales de 5, 10 y 15 m³ con contratación mensual.",
     images: ["https://www.movibox.com.ar/images/guardamuebles/box2.jpeg"],
   },
 };
 
 const containerWidth = "mx-auto w-[90%] md:w-[80%] max-w-7xl";
-const secondaryButtonClass =
+
+const primaryButtonClass =
   "inline-flex h-12 items-center justify-center gap-2 rounded-md bg-secondary px-5 text-sm font-bold text-secondary-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
+
 const outlineButtonClass =
   "inline-flex h-12 items-center justify-center gap-2 rounded-md border border-primary bg-white px-5 text-sm font-bold text-primary shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
 
 const casosUso = [
   {
     icon: Hammer,
-    title: "Guardar muebles por refacción",
+    title: "Durante una refacción",
     description:
-      "Durante una refacción, podés consultar por un espacio mensual para guardar muebles y liberar ambientes de trabajo.",
-  },
-  {
-    icon: Clock3,
-    title: "Almacenamiento temporal",
-    description:
-      "Si las fechas de salida y entrada a una vivienda no coinciden, consultá disponibilidad para guardar tus pertenencias por mes.",
-  },
-  {
-    icon: PackageCheck,
-    title: "Almacenamiento de largo plazo",
-    description:
-      "Para guardar muebles durante más de un mes, consultá las condiciones de renovación y el volumen que necesitás.",
+      "Liberá ambientes y guardá tus muebles mientras trabajás en la renovación de tu casa.",
   },
   {
     icon: Home,
-    title: "Cambio de vivienda",
+    title: "Entre dos viviendas",
     description:
-      "Si todavía no podés ingresar a tu nueva vivienda, un espacio de guardamuebles puede servirte durante la transición.",
+      "Si tenés que dejar tu casa antes de ingresar a la nueva, podés guardar tus pertenencias durante ese período.",
   },
   {
     icon: Sofa,
-    title: "Muebles y pertenencias",
+    title: "Cuando te falta espacio",
     description:
-      "Consultá por el volumen disponible para guardar muebles, electrodomésticos, herramientas y cajas.",
+      "Guardá muebles, electrodomésticos, cajas y otras pertenencias que hoy ocupan lugar en tu casa.",
   },
   {
-    icon: Truck,
-    title: "Almacenamiento durante una mudanza",
+    icon: Clock3,
+    title: "Por períodos prolongados",
     description:
-      "Si necesitás guardar tus cosas mientras coordinás un traslado, consultá los espacios y la contratación mensual.",
+      "Si necesitás liberar espacio durante varios meses, consultá por las opciones de contratación mensual.",
   },
 ];
 
 const faqItems = [
   {
+    question: "¿Qué tamaños de espacios tienen?",
+    answer:
+      "Contamos con opciones de 5, 10 y 15 m³. Podés consultar el calculador de espacios para conocer las dimensiones y elegir la alternativa que mejor se adapte a tus pertenencias.",
+  },
+  {
     question: "¿Cómo se organizan los espacios?",
     answer:
-      "Cada cliente cuenta con un espacio separado. El lugar tiene acceso restringido y controlado, donde solamente el cliente puede ingresar.",
+      "Cada cliente cuenta con un espacio separado para guardar sus pertenencias. El acceso es restringido y controlado, y solamente el cliente puede ingresar a su espacio.",
   },
   {
     question: "¿Cómo queda registrado lo que dejo guardado?",
     answer:
-      "Las cosas que dejás en nuestro depósito quedan registradas en un contrato donde declarás las pertenencias que vas a guardar.",
+      "Las pertenencias que ingresan al depósito quedan declaradas en un contrato. De esta manera, se registra qué cosas estás dejando almacenadas.",
   },
   {
-    question: "¿Qué se puede guardar?",
+    question: "¿Qué puedo guardar?",
     answer:
-      "Se pueden consultar espacios para guardar muebles, electrodomésticos, herramientas, cajas y otras pertenencias, siempre declaradas en el contrato.",
+      "Podés consultar por el almacenamiento de muebles, electrodomésticos, herramientas, cajas y otras pertenencias. Los elementos deben quedar declarados en el contrato.",
   },
   {
     question: "¿Cuánto cuesta el guardamuebles?",
     answer:
-      "Los precios mensuales publicados corresponden a espacios de 5, 10 y 15 m³. Escribinos para confirmar disponibilidad y las condiciones de contratación.",
+      "El alquiler es mensual y el precio depende del volumen del espacio que necesites: 5, 10 o 15 m³. Consultanos para confirmar disponibilidad y condiciones de contratación.",
   },
   {
-    question: "¿Cómo es la contratación?",
+    question: "¿Puedo guardar mis cosas entre dos alquileres?",
     answer:
-      "La contratación es mensual y se formaliza mediante un contrato con declaración de pertenencias. Para cotizar, contanos qué necesitás guardar y durante cuánto tiempo.",
-  },
-  {
-    question: "¿Sirve para guardar muebles entre dos alquileres?",
-    answer:
-      "Sí. Es una solución práctica si tenés que dejar tu casa antes de entrar a la nueva, mientras esperás un nuevo contrato o coordinás una mudanza.",
+      "Sí. Podés utilizar el guardamuebles si tenés que entregar tu vivienda actual antes de poder ingresar a la nueva. Consultanos para coordinar el almacenamiento.",
   },
 ];
 
@@ -144,9 +134,9 @@ const jsonLd = {
     {
       "@type": "WebPage",
       "@id": "https://www.movibox.com.ar/guardamuebles#webpage",
-      name: "Alquiler de guardamuebles en Córdoba Capital",
+      name: "Guardamuebles en Córdoba",
       description:
-        "Alquiler mensual de guardamuebles en Córdoba Capital y Provincia de Córdoba, en espacios separados para cada cliente.",
+        "Alquiler mensual de guardamuebles en Córdoba Capital y Provincia de Córdoba, con espacios separados para cada cliente.",
       url: "https://www.movibox.com.ar/guardamuebles",
       primaryImageOfPage:
         "https://www.movibox.com.ar/images/guardamuebles/box2.jpeg",
@@ -155,9 +145,9 @@ const jsonLd = {
       "@type": "Service",
       "@id": "https://www.movibox.com.ar/guardamuebles#service",
       name: "Alquiler mensual de guardamuebles",
-      serviceType: "Almacenamiento temporal de muebles y pertenencias",
+      serviceType: "Almacenamiento de muebles y pertenencias",
       description:
-        "Espacios separados para cada cliente con acceso restringido y controlado en Córdoba.",
+        "Espacios individuales de guardamuebles con contratación mensual en Córdoba.",
       provider: {
         "@id": "https://www.movibox.com.ar/#movingcompany",
       },
@@ -198,14 +188,14 @@ const jsonLd = {
       mainEntity: faqItems.map((item) => ({
         "@type": "Question",
         name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
       })),
     },
   ],
 };
-
-const combinedWhatsAppMessage =
-  "Hola, necesito contratar juntos mudanza y guardamuebles en Córdoba. ¿Me pasan un presupuesto?";
 
 export default function GuardamueblesPage() {
   return (
@@ -216,18 +206,14 @@ export default function GuardamueblesPage() {
       />
 
       <main className="flex min-h-screen flex-col overflow-x-hidden bg-background">
-        {/* =====================================================
-            HERO
-        ====================================================== */}
+        {/* HERO */}
         <section className="relative flex min-h-[95svh] items-center overflow-hidden bg-primary pt-24">
           <Image
             src={image_header}
-            alt="Espacios de guardamuebles de Movibox en Córdoba"
+            alt="Instalaciones de guardamuebles de Movibox en Córdoba"
             fill
             className="object-cover"
             priority
-            fetchPriority="high"
-            loading="eager"
             sizes="100vw"
             quality={60}
           />
@@ -237,19 +223,21 @@ export default function GuardamueblesPage() {
           <div
             className={`${containerWidth} relative z-10 pb-32 pt-16 sm:pb-28 md:pb-24`}
           >
-            <div className="flex flex-col items-start text-left md:items-start md:text-left">
+            <div className="flex flex-col items-start text-left">
               <div className="w-full space-y-5 md:max-w-2xl">
                 <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">
                   Guardamuebles en Córdoba
                 </h1>
 
                 <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 sm:text-lg">
-                  Espacios de 5, 10 y 15 m³ con contratación mensual.
+                  Guardá tus muebles y pertenencias en un espacio propio.
+                  Elegí entre opciones de 5, 10 y 15 m³ con contratación
+                  mensual.
                 </p>
 
                 <div className="flex w-full justify-center pt-4 md:justify-start md:pt-2">
                   <HeroButtons
-                    whatsappMessage="Hola, quiero consultar por un guardamuebles en Córdoba. ¿Me pasan un presupuesto?"
+                    whatsappMessage="Hola, quiero consultar por un guardamuebles en Córdoba. ¿Me pasan información y disponibilidad?"
                     whatsappLabel="Consultar disponibilidad"
                   />
                 </div>
@@ -266,29 +254,26 @@ export default function GuardamueblesPage() {
           </Link>
         </section>
 
-        {/* =====================================================
-            CALCULÁ TU ESPACIO (INTERACTIVO)
-        ====================================================== */}
+        {/* CALCULADOR DE ESPACIO */}
         <SpaceCalculator />
 
-        {/* =====================================================
-            TRANSICIÓN DE VIVIENDA / CONTRATO (RETIRO, GUARDADO Y DEVOLUCIÓN)
-        ====================================================== */}
+        {/* SERVICIO DE RETIRO, ALMACENAMIENTO Y DEVOLUCIÓN */}
         <section className="bg-background py-16 md:py-20">
-          <div className={`${containerWidth}`}>
+          <div className={containerWidth}>
             <div className="mb-12 text-center md:mb-14">
               <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
                 ¿Tenés que dejar tu casa antes de entrar a la nueva?
               </h2>
-              <p className="mx-auto mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                Si esperás un nuevo contrato o tenés desfasadas las fechas de
-                mudanza, retiramos tus pertenencias, las guardamos en un espacio
-                separado por mes y te las llevamos cuando estés listo.
+
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Si las fechas de tu mudanza no coinciden, podés retirar tus
+                pertenencias, guardarlas en un espacio separado y coordinar la
+                devolución cuando estés listo.
               </p>
             </div>
 
             <div className="mx-auto max-w-5xl lg:space-y-8">
-              {/* Paso 01 - Izquierda */}
+              {/* PASO 1 */}
               <div className="flex flex-col lg:flex-row lg:items-center">
                 <article className="w-full rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:w-[44%]">
                   <div className="flex items-center justify-between gap-3">
@@ -299,16 +284,17 @@ export default function GuardamueblesPage() {
                       RETIRO
                     </span>
                   </div>
+
                   <h3 className="mt-4 text-xl font-black text-primary sm:text-2xl">
                     Retiramos tus cosas
                   </h3>
+
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    Pasamos a buscar tus muebles, cajas y pertenencias cuando
-                    entregás la vivienda actual, según disponibilidad.
+                    Coordinamos la búsqueda de tus muebles, cajas y
+                    pertenencias, según disponibilidad y presupuesto.
                   </p>
                 </article>
 
-                {/* Conector móvil sutil 01 -> 02 */}
                 <div
                   aria-hidden="true"
                   className="flex flex-col items-center py-1.5 lg:hidden"
@@ -318,17 +304,16 @@ export default function GuardamueblesPage() {
                   <div className="h-1.5 w-1.5 rounded-full bg-primary/45" />
                 </div>
 
-                {/* Conector punteado 01 -> 02 (desktop) */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none relative hidden lg:block lg:w-[56%] lg:self-stretch"
                 >
-                  <div className="absolute top-1/2 left-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary" />
-                  <div className="absolute top-1/2 left-0 right-[39%] -bottom-8 rounded-tr-2xl border-t-2 border-r-2 border-dashed border-primary/50" />
+                  <div className="absolute left-0 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary" />
+                  <div className="absolute bottom-8 left-0 right-[39%] top-1/2 rounded-tr-2xl border-r-2 border-t-2 border-dashed border-primary/50" />
                 </div>
               </div>
 
-              {/* Paso 02 - Derecha */}
+              {/* PASO 2 */}
               <div className="flex flex-col lg:flex-row lg:justify-end">
                 <article className="w-full rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:w-[44%]">
                   <div className="flex items-center justify-between gap-3">
@@ -339,18 +324,18 @@ export default function GuardamueblesPage() {
                       ALMACENAMIENTO
                     </span>
                   </div>
+
                   <h3 className="mt-4 text-xl font-black text-primary sm:text-2xl">
                     Guardamos tus cosas
                   </h3>
+
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    Quedan guardadas en un espacio separado con contratación
-                    mensual y registro bajo contrato, mientras esperás tu nueva
-                    entrada.
+                    Tus pertenencias quedan en un espacio separado, con
+                    contratación mensual y registro mediante contrato.
                   </p>
                 </article>
               </div>
 
-              {/* Conector móvil sutil 02 -> 03 */}
               <div
                 aria-hidden="true"
                 className="flex flex-col items-center py-1.5 lg:hidden"
@@ -360,7 +345,7 @@ export default function GuardamueblesPage() {
                 <div className="h-1.5 w-1.5 rounded-full bg-primary/45" />
               </div>
 
-              {/* Paso 03 - Izquierda + Conector 02 -> 03 */}
+              {/* PASO 3 */}
               <div className="flex flex-col lg:flex-row lg:items-center">
                 <article className="w-full rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:w-[44%]">
                   <div className="flex items-center justify-between gap-3">
@@ -371,39 +356,38 @@ export default function GuardamueblesPage() {
                       DEVOLUCIÓN
                     </span>
                   </div>
+
                   <h3 className="mt-4 text-xl font-black text-primary sm:text-2xl">
                     Te las devolvemos
                   </h3>
+
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    Cuando tengas fecha o contrato listo, avisános y coordinamos
-                    el traslado de vuelta a tu nuevo domicilio.
+                    Cuando tengas tu nueva vivienda lista, coordinamos la
+                    devolución de tus pertenencias a tu domicilio.
                   </p>
                 </article>
 
-                {/* Conector punteado 02 -> 03 (desktop) */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none relative hidden lg:block lg:w-[56%] lg:self-stretch"
                 >
                   <div className="absolute -top-8 right-[39%] h-2.5 w-2.5 translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary" />
-                  <div className="absolute -top-8 left-0 right-[39%] bottom-1/2 rounded-br-2xl border-r-2 border-b-2 border-dashed border-primary/50" />
+                  <div className="absolute -top-8 bottom-1/2 left-0 right-[39%] rounded-br-2xl border-b-2 border-r-2 border-dashed border-primary/50" />
                 </div>
               </div>
 
-              {/* Conector móvil sutil 03 -> botón inferior */}
               <div
                 aria-hidden="true"
-                className="flex flex-col items-center pt-1.5 pb-1 lg:hidden"
+                className="flex flex-col items-center pb-1 pt-1.5 lg:hidden"
               >
                 <div className="h-1.5 w-1.5 rounded-full bg-secondary/80" />
                 <div className="h-5 w-0 border-l-2 border-dashed border-primary/30" />
               </div>
 
-              {/* Botón abajo de todo en la sección */}
               <div className="mt-3 flex justify-center lg:mt-10">
                 <WhatsAppConversionLink
-                  href="https://wa.me/5493512586221?text=Hola%2C%20necesito%20dejar%20mi%20casa%20antes%20de%20entrar%20a%20la%20nueva%20y%20quiero%20consultar%20por%20retiro%2C%20espacio%20separado%20y%20devoluci%C3%B3n."
-                  className={secondaryButtonClass}
+                  href="https://wa.me/5493512586221?text=Hola%2C%20necesito%20dejar%20mi%20casa%20antes%20de%20entrar%20a%20la%20nueva%20y%20quiero%20consultar%20por%20retiro%2C%20guardado%20y%20devoluci%C3%B3n."
+                  className={primaryButtonClass}
                 >
                   <Image
                     src={wsp}
@@ -420,22 +404,24 @@ export default function GuardamueblesPage() {
           </div>
         </section>
 
-        {/* =====================================================
-            NUESTROS BOX
-        ====================================================== */}
+        {/* NUESTROS BOX */}
         <section className="bg-white py-16 md:py-20">
-          <div className={`${containerWidth}`}>
+          <div className={containerWidth}>
             <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="space-y-4 text-left lg:col-span-5">
                 <h2 className="text-3xl font-black leading-tight text-primary sm:text-4xl">
-                  Nuestros box
+                  Un espacio propio para tus pertenencias
                 </h2>
+
                 <p className="max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
-                  Cada cliente tiene un espacio separado para guardar sus
-                  pertenencias. El lugar cuenta con acceso restringido y
-                  controlado, donde solamente el cliente puede ingresar, y las
-                  cosas que dejás quedan registradas en un contrato donde
-                  declarás lo que vas a guardar.
+                  Cada cliente cuenta con un espacio separado para guardar sus
+                  cosas. El acceso es restringido y controlado, y las
+                  pertenencias quedan declaradas en un contrato.
+                </p>
+
+                <p className="max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
+                  Elegí el volumen que necesitás y consultanos para encontrar
+                  la opción adecuada para tus muebles y pertenencias.
                 </p>
               </div>
 
@@ -444,11 +430,11 @@ export default function GuardamueblesPage() {
                   images={[
                     {
                       src: box2.src,
-                      alt: "Espacio separado de guardamuebles para muebles y pertenencias en Córdoba",
+                      alt: "Espacio de guardamuebles de Movibox",
                     },
                     {
                       src: box.src,
-                      alt: "Espacios separados con acceso restringido y controlado en Movibox",
+                      alt: "Instalaciones de guardamuebles de Movibox en Córdoba",
                     },
                   ]}
                 />
@@ -457,31 +443,25 @@ export default function GuardamueblesPage() {
           </div>
         </section>
 
-        {/* =====================================================
-            DÓNDE ESTAMOS UBICADOS
-        ====================================================== */}
-
+        {/* UBICACIÓN */}
         <section className="bg-background py-16 md:py-20">
-          <div className={`${containerWidth}`}>
-            {/* TITULO */}
+          <div className={containerWidth}>
             <div className="mb-8 text-center">
               <h2 className="text-3xl font-black leading-tight text-primary sm:text-4xl">
                 Conocé nuestras instalaciones
               </h2>
 
-              <p className="mt-1.5 text-sm font-medium text-slate-600 sm:text-base">
-                Córdoba Capital
+              <p className="mt-2 text-sm font-medium text-slate-600 sm:text-base">
+                Estamos en Córdoba Capital
               </p>
             </div>
 
-            {/* IMAGEN Y MAPA */}
             <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
-              {/* FOTO */}
               <div className="overflow-hidden rounded-xl shadow-md">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
                     src={headerchacra}
-                    alt="Ubicación del depósito de guardamuebles de Movibox en Córdoba Capital"
+                    alt="Instalaciones de Movibox en Córdoba Capital"
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -489,7 +469,6 @@ export default function GuardamueblesPage() {
                 </div>
               </div>
 
-              {/* MAPA */}
               <div className="min-h-[300px] overflow-hidden rounded-xl shadow-md lg:min-h-0">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d108977.01611261496!2d-64.1896443!3d-31.3994723!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432bdd7b0e45ee3%3A0x9ead673f81a48c44!2sMovibox%20mudanzas%20y%20guardamuebles!5e0!3m2!1ses!2sar!4v1787425038224!5m2!1ses!2sar"
@@ -500,90 +479,106 @@ export default function GuardamueblesPage() {
                   loading="lazy"
                   referrerPolicy="strict-origin-when-cross-origin"
                   className="h-full w-full"
-                  title="Ubicación de Movibox Mudanzas y Guardamuebles en Córdoba"
+                  title="Ubicación de Movibox Guardamuebles en Córdoba"
                 />
               </div>
             </div>
           </div>
         </section>
 
-        {/* =====================================================
-            CASOS DE USO ESPECÍFICOS
-        ====================================================== */}
+        {/* SITUACIONES DE USO */}
         <section className="bg-white py-16 md:py-20">
-          <div className={`${containerWidth}`}>
+          <div className={containerWidth}>
             <div className="mb-10 text-center md:mb-12">
               <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
-                Casos donde guardar muebles es la mejor opción
+                ¿Cuándo necesitás un guardamuebles?
               </h2>
-              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                Conocé cómo el guardamuebles de Movibox resuelve distintas
-                situaciones.
+
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Una alternativa práctica cuando necesitás liberar espacio o
+                guardar tus pertenencias por un tiempo.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {casosUso.map((item) => (
                 <article
                   key={item.title}
                   className="flex h-full flex-col rounded-lg bg-background p-6 text-left shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <item.icon className="mb-4 h-10 w-10 text-secondary" />
+                  <item.icon className="mb-4 h-9 w-9 text-secondary" />
+
                   <h3 className="text-lg font-bold text-primary">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     {item.description}
                   </p>
-                  <div className="mt-5 h-[3px] w-9 rounded-full bg-secondary" />
+
+                  <div className="mt-auto pt-5">
+                    <div className="h-[3px] w-9 rounded-full bg-secondary" />
+                  </div>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* =====================================================
-            PREGUNTAS FRECUENTES
-        ====================================================== */}
+        {/* PREGUNTAS FRECUENTES */}
         <section className="bg-background py-16 md:py-20">
-          <div className={`${containerWidth}`}>
+          <div className={containerWidth}>
             <div className="mb-10 text-center md:mb-12">
               <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
                 Preguntas frecuentes
               </h2>
+
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                Te contamos lo que necesitás saber antes de contratar tu
+                espacio.
+              </p>
             </div>
 
             <FAQ faqs={faqItems} />
           </div>
         </section>
 
-        {/* =====================================================
-            CTA FINAL - MUDANZAS RELACIONADAS
-        ====================================================== */}
+        {/* CTA FINAL */}
         <section className="w-full overflow-hidden bg-primary py-14 md:py-20">
-          <div className={`${containerWidth}`}>
+          <div className={containerWidth}>
             <div className="mx-auto max-w-3xl text-center text-white">
               <span className="mb-3 inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-white/90">
-                MOVIBOX · CÓRDOBA
+                MOVIBOX · GUARDAMUEBLES EN CÓRDOBA
               </span>
+
               <h2 className="text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
-                ¿Mudanza y guardamuebles juntos?
+                Encontrá el espacio que necesitás
               </h2>
+
               <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/90 md:text-base">
-                Coordinamos el traslado y el almacenamiento temporal en Córdoba
-                para que tu mudanza tenga una solución completa.
+                Contanos qué necesitás guardar y te ayudamos a elegir el box
+                adecuado para tus muebles y pertenencias.
               </p>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <Link href="/mudanzas" className={secondaryButtonClass}>
-                  Ver mudanzas
-                  <ArrowRight className="h-4 w-4 shrink-0" />
-                </Link>
+
+              <div className="mt-7 flex flex-wrap justify-center gap-3">
                 <WhatsAppConversionLink
-                  href={`https://wa.me/5493512586221?text=${encodeURIComponent(combinedWhatsAppMessage)}`}
-                  className={outlineButtonClass}
+                  href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20consultar%20por%20un%20guardamuebles%20en%20C%C3%B3rdoba.%20Necesito%20informaci%C3%B3n%20sobre%20precios%20y%20disponibilidad."
+                  className={primaryButtonClass}
                 >
-                  Consultar combo por WhatsApp
+                  <Image
+                    src={wsp}
+                    alt="WhatsApp"
+                    width={22}
+                    height={22}
+                    className="h-5 w-5 object-contain"
+                  />
+                  Consultar por WhatsApp
+                  <ArrowRight className="h-4 w-4 shrink-0" />
                 </WhatsAppConversionLink>
+
+                <Link href="/mudanzas" className={outlineButtonClass}>
+                  Conocer servicio de mudanzas
+                </Link>
               </div>
             </div>
           </div>
