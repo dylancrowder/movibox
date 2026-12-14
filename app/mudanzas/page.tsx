@@ -21,6 +21,8 @@ import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
 import { VehicleImageCarousel } from "@/components/vehicle-image-carousel";
 import wsp from "@/public/images/iconos/whatsapp.webp";
 
+const homeButtonClass =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-sm px-6 text-sm font-bold shadow-card transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2 active:translate-y-0 hover:-translate-y-px";
 export const metadata: Metadata = {
   title: "Mudanzas en Córdoba Capital y Provincia | Movibox",
   description:
@@ -334,7 +336,7 @@ export default function MudanzasPage() {
         {/* =====================================================
             QUÉ INCLUYE TU MUDANZA
         ====================================================== */}
-    {/* =====================================================
+        {/* =====================================================
             QUÉ INCLUYE TU MUDANZA
         ====================================================== */}
         <section
@@ -615,6 +617,54 @@ export default function MudanzasPage() {
                   Consultar por mi mudanza
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </WhatsAppConversionLink>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================== */}
+        {/* CTA FINAL - PEDÍ TU PRESUPUESTO */}
+        {/* ================================================== */}
+        <section className="w-full overflow-hidden bg-primary py-14 md:py-20">
+          <div className={`${containerWidth}`}>
+            <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
+              {/* TEXTO */}
+              <div className="flex flex-col items-center text-center text-white md:items-start md:text-left">
+                <span className="mb-4 text-[10px] font-bold uppercase tracking-[0.18em] text-white/90">
+                  MOVIBOX · CÓRDOBA
+                </span>
+
+                <h2 className="max-w-xl text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
+                  Tu próxima mudanza,
+                  <span className="block">en buenas manos.</span>
+                </h2>
+
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-white/90 md:text-base">
+                  Mudanzas, fletes y guardamuebles en Córdoba. Contanos qué
+                  necesitás y te indicamos el servicio adecuado.
+                </p>
+
+                {/* BOTÓN */}
+                <div className="mt-6">
+                  <WhatsAppConversionLink
+                    href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20consultar%20por%20mudanzas%2C%20fletes%20o%20guardamuebles%20en%20C%C3%B3rdoba.%20%C2%BFMe%20pasan%20un%20presupuesto%3F"
+                    className={`${homeButtonClass} bg-secondary text-secondary-foreground hover:bg-secondary/90`}
+                  >
+                    Pedí un presupuesto
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </WhatsAppConversionLink>
+                </div>
+              </div>
+
+              {/* IMAGEN */}
+              <div className="relative mx-auto aspect-[4/3] w-full max-w-[480px] overflow-hidden rounded-xl shadow-xl md:ml-auto">
+                <Image
+                  src="/images/personal/team.jpg"
+                  alt="Vehículo de Movibox preparado para transportar muebles y pertenencias"
+                  fill
+                  sizes="(max-width: 768px) 90vw, 40vw"
+                  className="object-cover"
+                />
               </div>
             </div>
           </div>
