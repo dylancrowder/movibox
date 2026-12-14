@@ -49,7 +49,7 @@ export function CtaFloatingButtons() {
                 <Button
                   variant={button.variant}
                   size="sm"
-                  className="w-full h-auto py-2 md:py-3 flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 font-bold text-xs md:text-sm shadow-lg hover:scale-105 active:scale-95 border-2 border-white/30 backdrop-blur-sm"
+                  className="h-12 w-full border border-white/30 backdrop-blur-sm md:w-auto"
                 >
                   <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                   <Icon className="h-4 w-4 relative z-10 transition-transform group-hover:scale-125 group-hover:-translate-y-1 flex-shrink-0" />

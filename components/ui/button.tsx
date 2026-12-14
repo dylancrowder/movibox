@@ -5,41 +5,45 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-semibold ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-bold ring-offset-background transition-all duration-200 [&_svg]:pointer-events-none [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
-        // Primary: Naranja para CTAs principales (mudanzas, cotizaciones)
-        primary: "bg-secondary text-secondary-foreground hover:bg-secondary-600 hover:shadow-card-hover hover:-translate-y-1 active:translate-y-0 shadow-card",
-
-        // Secondary: Azul para CTAs secundarios
-        secondary: "bg-primary text-primary-foreground hover:bg-primary-600 hover:shadow-card-hover hover:-translate-y-1 active:translate-y-0 shadow-card",
-
-        // Outline: Borde azul, sin relleno
-        outline: "border-2 border-primary text-primary bg-transparent hover:bg-primary-50 hover:shadow-card transition-all",
-
-        // Ghost: Minimal, solo texto
-        ghost: "text-primary hover:text-primary-600 hover:bg-primary-50 transition-colors",
-
-        // WhatsApp: Verde específico para WhatsApp
-        whatsapp: "bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp-600 hover:shadow-card-hover hover:-translate-y-1 active:translate-y-0 shadow-card",
-
-        // Destructive: Rojo para acciones destructivas
-        destructive: "bg-error text-white hover:bg-red-700 hover:shadow-card-hover hover:-translate-y-1 active:translate-y-0 shadow-card",
-
-        // Link: Solo texto con subrayado
-        link: "text-primary underline-offset-4 hover:underline",
+        primary:
+          "bg-secondary text-white shadow-card hover:-translate-y-px hover:bg-secondary-600 hover:shadow-card-hover active:translate-y-0 active:shadow-card",
+        secondary:
+          "bg-primary text-white shadow-card hover:-translate-y-px hover:bg-primary-600 hover:shadow-card-hover active:translate-y-0 active:shadow-card",
+        whatsapp:
+          "bg-whatsapp text-white shadow-card hover:-translate-y-px hover:bg-whatsapp-600 hover:shadow-card-hover active:translate-y-0 active:shadow-card",
+        navigation:
+          "h-10 px-0 text-primary shadow-none hover:text-primary-600 hover:underline hover:underline-offset-4",
+        tertiary:
+          "border border-primary/25 bg-transparent text-primary shadow-none hover:border-primary/40 hover:bg-primary-50 hover:text-primary-700",
+        outline:
+          "border border-primary bg-transparent text-primary shadow-none hover:bg-primary hover:text-white",
+        ghost:
+          "text-primary shadow-none hover:bg-primary-50 hover:text-primary-700",
+        destructive:
+          "bg-error text-white shadow-card hover:-translate-y-px hover:bg-red-700 hover:shadow-card-hover active:translate-y-0",
+        link:
+          "h-auto px-0 text-primary underline-offset-4 shadow-none hover:underline",
       },
       size: {
-        sm: "h-9 px-4 text-xs rounded-xs",
-        default: "h-11 px-6 text-sm rounded-sm",
-        lg: "h-12 px-8 text-base rounded-sm",
-        icon: "h-10 w-10 rounded-sm",
+        sm: "h-10 px-4 text-xs",
+        default: "h-11 px-5",
+        lg: "h-12 px-6 text-base",
+        icon: "h-10 w-10 p-0",
+        "icon-lg": "h-12 w-12 p-0",
+      },
+      fullWidth: {
+        true: "w-full",
+        false: "",
       },
     },
     defaultVariants: {
       variant: "primary",
       size: "default",
+      fullWidth: false,
     },
   }
 )
@@ -51,11 +55,11 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  ({ className, variant, size, fullWidth, asChild = false, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
     return (
       <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
+        className={cn(buttonVariants({ variant, size, fullWidth, className }))}
         ref={ref}
         {...props}
       />

@@ -34,6 +34,23 @@
 
     /* Radius */
     --radius: 0.5rem;
+
+    /* Button design-system tokens */
+    --button-primary: #ff6a13;
+    --button-primary-hover: #d9570e;
+    --button-secondary: #1e5bc6;
+    --button-secondary-hover: #194aa3;
+    --button-whatsapp: #25d366;
+    --button-whatsapp-hover: #1da852;
+    --button-destructive: #f44336;
+    --button-destructive-hover: #b91c1c;
+    --button-focus: #ff6a13;
+    --button-disabled: #aab5c4;
+    --button-radius: 8px;
+    --button-gap: 8px;
+    --button-height-sm: 40px;
+    --button-height-md: 44px;
+    --button-height-lg: 48px;
   }
 
   .dark {

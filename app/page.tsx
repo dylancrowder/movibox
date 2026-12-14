@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 // ANCHO GENERAL DE TODAS LAS SECCIONES
 const containerWidth = "mx-auto w-[90%] md:w-[80%] max-w-7xl";
 const homeButtonClass =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 text-sm font-bold shadow-sm transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-sm px-6 text-sm font-bold shadow-card transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2 active:translate-y-0 hover:-translate-y-px";
 const googleReviewsUrl =
   "https://share.google/HgF8uA5kwawwJXYdq";
 

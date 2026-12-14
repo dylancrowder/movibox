@@ -55,11 +55,11 @@ export const metadata: Metadata = {
 
 const containerWidth = "mx-auto w-[90%] md:w-[80%] max-w-7xl";
 const primaryButtonClass =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-secondary px-6 text-sm font-bold text-white shadow-card transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] hover:-translate-y-px hover:bg-secondary-600 hover:shadow-card-hover active:translate-y-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2";
 const secondaryButtonClass =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-md bg-secondary px-5 text-sm font-bold text-secondary-foreground shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-primary px-6 text-sm font-bold text-primary-foreground shadow-card transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] hover:-translate-y-px hover:bg-primary-600 hover:shadow-card-hover active:translate-y-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2";
 const outlineButtonClass =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-md border border-primary bg-white px-5 text-sm font-bold text-primary shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary/50";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-sm border border-primary bg-white px-6 text-sm font-bold text-primary shadow-none transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] hover:-translate-y-px hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2";
 
 const jsonLd = {
   "@context": "https://schema.org",

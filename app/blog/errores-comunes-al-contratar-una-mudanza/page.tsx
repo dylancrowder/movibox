@@ -305,7 +305,7 @@ export default function BlogArticle() {
               <Button size="lg" asChild>
                 <Link href="/contacto">Solicitar presupuesto</Link>
               </Button>
-              <Button size="lg" asChild className="bg-[#25D366] hover:bg-[#1da852] text-white font-semibold rounded-lg flex items-center gap-3 shadow-none border border-black">
+              <Button size="lg" asChild variant="whatsapp" className="text-white font-semibold rounded-lg flex items-center gap-3 shadow-none border border-black">
                 <WhatsAppConversionLink href="https://wa.me/5493512586221?text=Hola%20Movibox%2C%20vengo%20de%20Google%20Ads.%20Necesito%20mudanza%20en%20C%C3%B3rdoba.%20%C2%BFMe%20pueden%20hacer%20presupuesto%3F">
                   Consultar por WhatsApp
                 </WhatsAppConversionLink>

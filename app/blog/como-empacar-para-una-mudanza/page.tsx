@@ -109,7 +109,7 @@ export default function EmpacarMudanzaPage() {
                   <div className="border-l-4 border-primary pl-4">
                     <h3 className="text-xl font-semibold text-foreground mb-2">1. Objetos Frágiles</h3>
                     <p className="text-muted-foreground">
-                      Envuelve platos, vasos y vidrio con papel burbuja o papel de embalaje. Coloca dos capas de papel entre cada objeto. Usa cajas más pequeñas para evitar exceso de peso.
+                      Envuelve platos, vasos y vidrio with papel burbuja o papel de embalaje. Coloca dos capas de papel entre cada objeto. Usa cajas más pequeñas para evitar exceso de peso.
                     </p>
                   </div>
 
@@ -178,7 +178,7 @@ export default function EmpacarMudanzaPage() {
                 <p className="text-muted-foreground">
                   En Movibox Mudanzas ofrecemos servicio profesional de embalaje. Nuestro equipo conoce las mejores técnicas para proteger tus pertenencias.
                 </p>
-                <Button asChild size="lg" className="bg-secondary hover:bg-secondary">
+                <Button asChild size="lg">
                   <Link href="/mudanzas">Conocer más sobre nuestros servicios</Link>
                 </Button>
               </div>
