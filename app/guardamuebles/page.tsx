@@ -460,46 +460,48 @@ export default function GuardamueblesPage() {
         {/* =====================================================
             DÓNDE ESTAMOS UBICADOS
         ====================================================== */}
+
         <section className="bg-background py-16 md:py-20">
           <div className={`${containerWidth}`}>
-            <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
-              {/* Foto a la izquierda */}
-              <div className="overflow-hidden rounded-xl shadow-md lg:col-span-7">
-                <div className="relative aspect-[4/3] h-full min-h-[300px] w-full">
+            {/* TITULO */}
+            <div className="mb-8 text-center">
+              <h2 className="text-3xl font-black leading-tight text-primary sm:text-4xl">
+                Conocé nuestras instalaciones
+              </h2>
+
+              <p className="mt-1.5 text-sm font-medium text-slate-600 sm:text-base">
+                Córdoba Capital
+              </p>
+            </div>
+
+            {/* IMAGEN Y MAPA */}
+            <div className="grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+              {/* FOTO */}
+              <div className="overflow-hidden rounded-xl shadow-md">
+                <div className="relative aspect-[4/3] w-full">
                   <Image
                     src={headerchacra}
                     alt="Ubicación del depósito de guardamuebles de Movibox en Córdoba Capital"
                     fill
                     className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                 </div>
               </div>
 
-              {/* Columna derecha ocupando el mismo alto: título arriba + mapa extendido abajo */}
-              <div className="flex flex-col justify-between gap-5 text-left lg:col-span-5">
-                <div>
-                  <h2 className="text-3xl font-black leading-tight text-primary sm:text-4xl">
-                    Dónde estamos ubicados
-                  </h2>
-                  <p className="mt-1.5 text-sm font-medium text-slate-600 sm:text-base">
-                    Córdoba Capital
-                  </p>
-                </div>
-
-                <div className="min-h-[240px] flex-1 overflow-hidden rounded-xl shadow-md">
-                  <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d108977.01611261496!2d-64.1896443!3d-31.3994723!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432bdd7b0e45ee3%3A0x9ead673f81a48c44!2sMovibox%20mudanzas%20y%20guardamuebles!5e0!3m2!1ses!2sar!4v1787425038224!5m2!1ses!2sar"
-                    width="600"
-                    height="450"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    className="h-full w-full"
-                    title="Ubicación de Movibox Mudanzas y Guardamuebles en Córdoba"
-                  />
-                </div>
+              {/* MAPA */}
+              <div className="min-h-[300px] overflow-hidden rounded-xl shadow-md lg:min-h-0">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d108977.01611261496!2d-64.1896443!3d-31.3994723!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432bdd7b0e45ee3%3A0x9ead673f81a48c44!2sMovibox%20mudanzas%20y%20guardamuebles!5e0!3m2!1ses!2sar!4v1787425038224!5m2!1ses!2sar"
+                  width="600"
+                  height="450"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  className="h-full w-full"
+                  title="Ubicación de Movibox Mudanzas y Guardamuebles en Córdoba"
+                />
               </div>
             </div>
           </div>

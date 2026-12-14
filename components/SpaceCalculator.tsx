@@ -1,11 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
 import { STORAGE_MONTHLY_PLANS, formatARS } from "@/lib/commercial-data";
 
@@ -41,7 +37,7 @@ export function SpaceCalculator() {
   const plans = STORAGE_MONTHLY_PLANS;
   const defaultFiveIndex = plans.findIndex((plan) => plan.volumeM3 === 5);
   const [activeIndex, setActiveIndex] = useState(
-    defaultFiveIndex >= 0 ? defaultFiveIndex : 0
+    defaultFiveIndex >= 0 ? defaultFiveIndex : 0,
   );
 
   if (!plans.length) return null;
@@ -62,7 +58,7 @@ export function SpaceCalculator() {
   };
 
   const whatsappHref = `https://wa.me/5493512586221?text=${encodeURIComponent(
-    `Hola, quiero pedir presupuesto para el guardamuebles de ${current.volumeM3} m³ (${formatARS(current.monthlyPriceARS)}/mes).`
+    `Hola, quiero pedir presupuesto para el guardamuebles de ${current.volumeM3} m³ (${formatARS(current.monthlyPriceARS)}/mes).`,
   )}`;
 
   const renderSizeSelector = (className = "") => (
@@ -124,7 +120,8 @@ export function SpaceCalculator() {
             Calculá tu espacio
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm font-medium text-white/95 sm:text-base">
-            Elegí entre guardamuebles de 5, 10 y 15 m³.
+            Dejá tus pertenencias en buenas manos. Nosotros nos encargamos de
+            cuidarlas.
           </p>
         </div>
 
@@ -212,7 +209,7 @@ export function SpaceCalculator() {
                   className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#FF6A13] px-6 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e85d0b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:w-auto"
                 >
                   <ArrowUpRight className="h-4 w-4 shrink-0" />
-                  Pedí tu presupuesto
+                  Consultar disponibilidad
                 </WhatsAppConversionLink>
                 <span className="text-center text-xs text-white/75">
                   Consultá disponibilidad y coordiná en minutos por WhatsApp.
