@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -46,7 +45,7 @@ export const metadata: Metadata = {
       "Encontrá el espacio que necesitás para guardar tus muebles y pertenencias. Opciones de 5, 10 y 15 m³ con contratación mensual.",
     images: [
       {
-        url: "https://www.movibox.com.ar/images/guardamuebles/box2.jpeg",
+        url: "https://www.movibox.com.ar/images/guardamuebles/box-15m3.png",
         alt: "Espacio de guardamuebles de Movibox en Córdoba",
       },
     ],
@@ -56,7 +55,7 @@ export const metadata: Metadata = {
     title: "Guardamuebles en Córdoba | Movibox",
     description:
       "Espacios individuales de 5, 10 y 15 m³ con contratación mensual.",
-    images: ["https://www.movibox.com.ar/images/guardamuebles/box2.jpeg"],
+    images: ["https://www.movibox.com.ar/images/guardamuebles/box-15m3.png"],
   },
 };
 
@@ -139,7 +138,7 @@ const jsonLd = {
         "Alquiler mensual de guardamuebles en Córdoba Capital y Provincia de Córdoba, con espacios separados para cada cliente.",
       url: "https://www.movibox.com.ar/guardamuebles",
       primaryImageOfPage:
-        "https://www.movibox.com.ar/images/guardamuebles/box2.jpeg",
+        "https://www.movibox.com.ar/images/guardamuebles/box-15m3.png",
     },
     {
       "@type": "Service",
@@ -230,9 +229,8 @@ export default function GuardamueblesPage() {
                 </h1>
 
                 <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 sm:text-lg">
-                  Guardá tus muebles y pertenencias en un espacio propio.
-                  Elegí entre opciones de 5, 10 y 15 m³ con contratación
-                  mensual.
+                  Guardá tus muebles y pertenencias en un espacio propio. Elegí
+                  entre opciones de 5, 10 y 15 m³ con contratación mensual.
                 </p>
 
                 <div className="flex w-full justify-center pt-4 md:justify-start md:pt-2">
@@ -420,8 +418,8 @@ export default function GuardamueblesPage() {
                 </p>
 
                 <p className="max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
-                  Elegí el volumen que necesitás y consultanos para encontrar
-                  la opción adecuada para tus muebles y pertenencias.
+                  Elegí el volumen que necesitás y consultanos para encontrar la
+                  opción adecuada para tus muebles y pertenencias.
                 </p>
               </div>
 
