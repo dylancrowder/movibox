@@ -130,7 +130,7 @@ const loads = [
   {
     title: "Electrodomésticos",
     description: "Heladeras, lavarropas y cocinas.",
-    image: "/images/fletes/fiorinocargada.jpeg",
+    image: "/images/header/flota.webp",
     alt: "Carga de electrodomésticos para su traslado",
   },
   {

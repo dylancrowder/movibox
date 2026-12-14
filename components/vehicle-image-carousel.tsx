@@ -6,11 +6,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const vehicles = [
   {
-    src: "/images/fletes/fiorinoflete.webp",
+    src: "/images/header/flota.webp",
     alt: "Camioneta blanca chica de Movibox",
   },
   {
-    src: "/images/camion/camionazul.jpeg",
+    src: "/images/camion/camionazul.png",
     alt: "Camión azul de Movibox para mudanzas y fletes",
   },
 ];

@@ -63,7 +63,7 @@ const servicios = [
   {
     titulo: "Fletes",
     descripcion: "Transporte de muebles, bultos y cargas puntuales.",
-    imagen: "/images/fletes/fiorinoflete.webp",
+    imagen: "/images/header/flota.webp",
     alt: "Fletes y minifletes en Córdoba - Vehículo Movibox",
     href: "/fletes",
   },
@@ -471,7 +471,7 @@ export default function Home() {
             {/* IMAGEN */}
             <div className="relative mx-auto aspect-[4/3] w-full max-w-[480px] overflow-hidden rounded-xl shadow-xl md:ml-auto">
               <Image
-                src="/images/fletes/fiorinoflete.webp"
+                src="/images/header/flota.webp"
                 alt="Vehículo de Movibox preparado para transportar muebles y pertenencias"
                 fill
                 sizes="(max-width: 768px) 90vw, 40vw"
