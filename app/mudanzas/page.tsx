@@ -439,79 +439,88 @@ export default function MudanzasPage() {
         <section
           id="camion"
           aria-labelledby="camion-title"
-          className="scroll-mt-20 bg-white py-16 md:py-20"
+          className="scroll-mt-20 bg-primary py-14 text-white md:py-20"
         >
-          <div className={containerWidth}>
-            <div className="mb-10 text-center md:mb-12">
+          <div className="mx-auto w-[92%] max-w-6xl md:w-[80%]">
+            <div className="text-center">
               <h2
                 id="camion-title"
-                className="text-3xl font-black leading-tight text-primary sm:text-5xl"
+                className="text-3xl font-black leading-tight text-white sm:text-5xl"
               >
                 Nuestro camión de mudanzas
               </h2>
-              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                Unidad equipada con caja cerrada para proteger tu carga y
-                realizar el traslado de forma ordenada.
+              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
+                Conocé el vehículo que usamos para trasladar tus muebles de
+                forma segura y organizada.
               </p>
             </div>
 
-            <div className="mx-auto max-w-4xl">
-              <article className="overflow-hidden rounded-xl border border-slate-200/90 bg-background shadow-md transition-shadow duration-300 hover:shadow-lg">
-                <div className="w-full overflow-hidden bg-slate-100 [&>div]:!w-full [&>div]:!p-0 [&_img]:!h-auto [&_img]:!w-full [&_img]:!max-w-none [&_img]:!rounded-none [&_img]:!object-contain">
-                  <VehicleImageCarousel initialIndex={1} />
+            <div className="mt-7 grid gap-8 2xl:mt-10 2xl:grid-cols-12 2xl:gap-10">
+              <div className="flex w-full flex-col items-center 2xl:col-span-6">
+                <div className="w-full overflow-hidden rounded-2xl border border-white/25 bg-white/10 shadow-xl 2xl:aspect-[4/3] [&>div]:!w-full [&>div]:!rounded-2xl [&>div]:!bg-transparent [&>div]:!p-0 2xl:[&>div]:!h-full 2xl:[&>div]:!aspect-auto">
+                  <VehicleImageCarousel
+                    initialIndex={1}
+                    fillHeight
+                  />
                 </div>
+              </div>
 
-                <div className="border-t border-slate-200/80 bg-white px-5 py-4 sm:px-6 sm:py-5">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-baseline gap-2.5">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Capacidad de carga
-                      </span>
-                      <span className="text-xl font-black text-primary sm:text-2xl">
-                        {truck.capacity}
-                      </span>
-                    </div>
+              <article className="mx-auto flex min-h-[380px] w-full max-w-xl flex-col justify-between rounded-2xl border border-white/30 bg-primary-900 p-6 text-left shadow-2xl sm:min-h-[400px] sm:p-8 2xl:col-span-6 2xl:aspect-[4/3] 2xl:min-h-0 2xl:p-6">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/75">
+                    CAPACIDAD DE CARGA
+                  </p>
+                  <h3 className="mt-1 text-4xl font-black tracking-tight text-white sm:text-5xl">
+                    {truck.capacity}
+                  </h3>
 
-                    <span className="w-fit rounded-md bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary">
-                      Caja cerrada
-                    </span>
+                  <div className="mt-5 inline-flex rounded-md border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white 2xl:mt-3">
+                    Caja cerrada
                   </div>
 
-                  <dl className="mt-3.5 grid grid-cols-3 divide-x divide-slate-200 rounded-lg border border-slate-200/80 bg-background py-2.5 text-center">
+                  <dl className="mt-6 grid grid-cols-3 divide-x divide-white/20 rounded-lg border border-white/20 bg-white/5 py-3 text-center 2xl:mt-4">
                     {[
                       { label: "Largo", value: truck.length },
                       { label: "Ancho", value: truck.width },
                       { label: "Alto", value: truck.height },
                     ].map((item) => (
                       <div key={item.label} className="px-2">
-                        <dt className="block text-[11px] font-medium text-slate-500">
+                        <dt className="block text-[11px] font-medium text-white/70">
                           {item.label}
                         </dt>
-                        <dd className="mt-0.5 block text-sm font-extrabold text-primary sm:text-base">
+                        <dd className="mt-0.5 block text-sm font-extrabold text-white sm:text-base">
                           {item.value}
                         </dd>
                       </div>
                     ))}
                   </dl>
+                  <p className="mt-4 text-sm leading-relaxed text-white/85 2xl:mt-3">
+                    Las medidas y la caja cerrada nos ayudan a planificar el
+                    espacio para tu mudanza. Consultanos y coordinamos según el
+                    volumen de tus pertenencias.
+                  </p>
+                </div>
 
-                  <div className="mt-4">
-                    <WhatsAppConversionLink
-                      href={waLink(
-                        "Hola 👋, quería consultar por una mudanza. ¿Me cuentan cómo trabajan y me pasan un presupuesto?",
-                      )}
-                      className={`${primaryButtonClass} w-full`}
-                    >
-                      <Image
-                        src={wsp}
-                        alt=""
-                        width={24}
-                        height={24}
-                        className="h-5 w-5 object-contain"
-                      />
-                      Presupuesto por WhatsApp
-                      <ArrowRight className="h-4 w-4 shrink-0" />
-                    </WhatsAppConversionLink>
-                  </div>
+                <div className="mt-6 flex flex-col items-center gap-2.5 2xl:mt-4">
+                  <WhatsAppConversionLink
+                    href={waLink(
+                      "Hola 👋, quería consultar por una mudanza. ¿Me cuentan cómo trabajan y me pasan un presupuesto?",
+                    )}
+                    className={`${primaryButtonClass} w-full rounded-lg bg-secondary text-white hover:bg-secondary/90`}
+                  >
+                    <Image
+                      src={wsp}
+                      alt=""
+                      width={24}
+                      height={24}
+                      className="h-5 w-5 object-contain"
+                    />
+                    Presupuesto por WhatsApp
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </WhatsAppConversionLink>
+                  <span className="text-center text-xs text-white/75">
+                    Contanos qué necesitás trasladar y te asesoramos.
+                  </span>
                 </div>
               </article>
             </div>
@@ -876,19 +885,19 @@ export default function MudanzasPage() {
         <section
           id="zonas"
           aria-labelledby="zonas-title"
-          className="scroll-mt-20 bg-background py-16 md:py-20"
+          className="scroll-mt-20 bg-background py-12 md:py-16"
         >
           <div className={containerWidth}>
-            <div className="mt-8">
+            <div className="rounded-2xl border border-primary/10 bg-white/75 px-5 py-8 shadow-sm sm:px-8 md:py-9">
               <h3 className="flex items-center justify-center gap-2 text-center text-base font-bold text-primary">
                 <MapPin aria-hidden="true" className="h-5 w-5 text-secondary" />
                 Zonas donde trabajamos
               </h3>
-              <ul className="mt-4 flex flex-wrap justify-center gap-2">
+              <ul className="mt-5 flex flex-wrap justify-center gap-2">
                 {zonas.map((zona) => (
                   <li
                     key={zona}
-                    className="rounded-full border border-primary/20 bg-white px-3.5 py-1.5 text-sm font-medium text-primary"
+                    className="rounded-full border border-primary/10 bg-primary/[0.04] px-3.5 py-1.5 text-sm font-medium text-primary"
                   >
                     {zona}
                   </li>
