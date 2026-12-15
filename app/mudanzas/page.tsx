@@ -879,42 +879,6 @@ export default function MudanzasPage() {
           className="scroll-mt-20 bg-background py-16 md:py-20"
         >
           <div className={containerWidth}>
-            <div className="mb-10 text-center md:mb-12">
-              <h2
-                id="zonas-title"
-                className="text-3xl font-black leading-tight text-primary sm:text-5xl"
-              >
-                Mudanzas en Córdoba Capital y provincia
-              </h2>
-              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                Trabajamos en toda la ciudad de Córdoba y en distintas
-                localidades de la provincia. Consultanos por tu recorrido.
-              </p>
-            </div>
-
-            <div className="grid gap-5 md:grid-cols-2">
-              <article className="rounded-lg bg-white p-6 shadow-md">
-                <h3 className="text-lg font-bold text-primary">
-                  Mudanzas de casas y departamentos
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                  Cargamos, trasladamos y descargamos muebles, electrodomésticos
-                  y cajas, protegiendo cada pieza durante todo el viaje.
-                </p>
-              </article>
-
-              <article className="rounded-lg bg-white p-6 shadow-md">
-                <h3 className="text-lg font-bold text-primary">
-                  Mudanzas de oficinas y locales
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                  Trasladamos escritorios, archivos, equipos y mobiliario de
-                  oficinas y locales, coordinando horarios para que pares lo
-                  mínimo posible.
-                </p>
-              </article>
-            </div>
-
             <div className="mt-8">
               <h3 className="flex items-center justify-center gap-2 text-center text-base font-bold text-primary">
                 <MapPin aria-hidden="true" className="h-5 w-5 text-secondary" />
