@@ -45,11 +45,12 @@ const zonas = [
   "Córdoba Capital",
   "Villa Carlos Paz",
   "Alta Gracia",
-  "Jesús María",
-  "Río Ceballos",
+  "Unquillo",
+  "Docta",
   "La Calera",
-  "Villa María",
-  "Río Cuarto",
+  "Nueva Córdoba",
+  "Barrio Jardín",
+  "Centro de Córdoba",
 ];
 
 /* =========================================================
