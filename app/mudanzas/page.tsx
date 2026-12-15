@@ -31,13 +31,13 @@ const WHATSAPP_NUMBER = "5493512586221";
 const waLink = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-// ⚠️ Confirmá estas medidas reales del camión (4,20 × 2,10 × 2,20 m ≈ 19,4 m³).
+// ⚠️ Confirmá estas medidas reales del camión (4,40 × 2,30 × 2,0 m ≈ 19,4 m³).
 // Usá el mismo dato en toda la web.
 const truck = {
   capacity: "20 m³",
-  length: "4,20 m",
-  width: "2,10 m",
-  height: "2,20 m",
+  length: "4,40 m",
+  width: "2,30 m",
+  height: "2,0 m",
 };
 
 // ⚠️ Dejá solo las localidades donde realmente trabajan.
