@@ -88,8 +88,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: ogImage,
-        width: 1200,
-        height: 630, // ⚠️ Verificá que la imagen real tenga estas medidas
+        width: 1448,
+        height: 1086,
         alt: "Flota de Movibox para mudanzas en Córdoba Capital y provincia",
       },
     ],

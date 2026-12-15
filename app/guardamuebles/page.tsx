@@ -24,29 +24,46 @@ import wsp from "@/public/images/iconos/whatsapp.webp";
 import box from "@/public/images/guardamuebles/box.jpg";
 import box2 from "@/public/images/guardamuebles/box2.jpeg";
 
+const siteUrl = "https://www.movibox.com.ar";
+const pageUrl = `${siteUrl}/guardamuebles`;
+const ogImage = `${siteUrl}/images/header/headerchacra.webp`;
+const orgId = `${siteUrl}/#movingcompany`;
+const webpageId = `${pageUrl}#webpage`;
+const serviceId = `${pageUrl}#service`;
+const breadcrumbId = `${pageUrl}#breadcrumb`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Guardamuebles en Córdoba | Alquiler mensual | Movibox",
   description:
     "Guardamuebles en Córdoba con espacios individuales de 5, 10 y 15 m³. Alquiler mensual para guardar muebles y pertenencias. Consultá disponibilidad.",
   alternates: {
-    canonical: "https://www.movibox.com.ar/guardamuebles",
+    canonical: pageUrl,
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   openGraph: {
     type: "website",
     locale: "es_AR",
     siteName: "Movibox Mudanzas",
-    url: "https://www.movibox.com.ar/guardamuebles",
+    url: pageUrl,
     title: "Guardamuebles en Córdoba | Alquiler mensual | Movibox",
     description:
       "Encontrá el espacio que necesitás para guardar tus muebles y pertenencias. Opciones de 5, 10 y 15 m³ con contratación mensual.",
     images: [
       {
-        url: "https://www.movibox.com.ar/images/guardamuebles/box-15m3.png",
-        alt: "Espacio de guardamuebles de Movibox en Córdoba",
+        url: ogImage,
+        width: 1536,
+        height: 1024,
+        alt: "Instalaciones de guardamuebles de Movibox en Córdoba",
       },
     ],
   },
@@ -55,7 +72,7 @@ export const metadata: Metadata = {
     title: "Guardamuebles en Córdoba | Movibox",
     description:
       "Espacios individuales de 5, 10 y 15 m³ con contratación mensual.",
-    images: ["https://www.movibox.com.ar/images/guardamuebles/box-15m3.png"],
+    images: [ogImage],
   },
 };
 
@@ -132,23 +149,33 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://www.movibox.com.ar/guardamuebles#webpage",
+      "@id": webpageId,
       name: "Guardamuebles en Córdoba",
       description:
         "Alquiler mensual de guardamuebles en Córdoba Capital y Provincia de Córdoba, con espacios separados para cada cliente.",
-      url: "https://www.movibox.com.ar/guardamuebles",
-      primaryImageOfPage:
-        "https://www.movibox.com.ar/images/guardamuebles/box-15m3.png",
+      url: pageUrl,
+      inLanguage: "es-AR",
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      about: { "@id": orgId },
+      mainEntity: { "@id": serviceId },
+      breadcrumb: { "@id": breadcrumbId },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: ogImage,
+        width: 1536,
+        height: 1024,
+      },
     },
     {
       "@type": "Service",
-      "@id": "https://www.movibox.com.ar/guardamuebles#service",
+      "@id": serviceId,
       name: "Alquiler mensual de guardamuebles",
       serviceType: "Almacenamiento de muebles y pertenencias",
       description:
         "Espacios individuales de guardamuebles con contratación mensual en Córdoba.",
+      url: pageUrl,
       provider: {
-        "@id": "https://www.movibox.com.ar/#movingcompany",
+        "@id": orgId,
       },
       areaServed: [
         { "@type": "City", name: "Córdoba Capital" },
@@ -167,23 +194,26 @@ const jsonLd = {
     },
     {
       "@type": "BreadcrumbList",
+      "@id": breadcrumbId,
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
           name: "Inicio",
-          item: "https://www.movibox.com.ar",
+          item: `${siteUrl}/`,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Guardamuebles en Córdoba",
-          item: "https://www.movibox.com.ar/guardamuebles",
+          item: pageUrl,
         },
       ],
     },
     {
       "@type": "FAQPage",
+      "@id": `${pageUrl}#faq`,
+      isPartOf: { "@id": webpageId },
       mainEntity: faqItems.map((item) => ({
         "@type": "Question",
         name: item.question,
@@ -201,7 +231,9 @@ export default function GuardamueblesPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
 
       <main className="flex min-h-screen flex-col overflow-x-hidden bg-background">

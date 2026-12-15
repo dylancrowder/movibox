@@ -48,8 +48,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/header/headerchacra.webp",
-        width: 1200,
-        height: 630,
+        width: 1536,
+        height: 1024,
         alt: "Mudanzas en Córdoba - Movibox Mudanzas",
         type: "image/webp",
       },
@@ -90,6 +90,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         description:
           'Servicios de mudanzas, fletes y guardamuebles en Córdoba Capital y la provincia.',
         image: 'https://www.movibox.com.ar/images/header/flota.webp',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://www.movibox.com.ar/images/iconos/logo-movibox.svg',
+        },
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Camino Chacra de la Merced Km 1/2',
