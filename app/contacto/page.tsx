@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ScrollAnimation } from "@/components/scroll-animation";
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
-import image_header from "@/public/logisticas.webp";
+
 import ContactoForm from "@/components/ContactoForm";
 import FAQ from "@/components/FAQ";
 import { Button } from "@/components/ui/button";
@@ -140,44 +140,54 @@ export default function ContactoPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }}
       />
-      {/* Hero Sections */}
-      <section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden text-center">
+      <section className="relative flex min-h-[75svh] items-center overflow-hidden pt-24">
         <Image
-          src={image_header}
-          alt="Oficina de Movibox Mudanzas atendiendo consultas de mudanzas y transporte"
+          src="/images/personal/team.jpg"
+          alt="Equipo de Movibox listo para ayudarte con tu mudanza en Córdoba"
           fill
           priority
           fetchPriority="high"
-          className="object-cover"
+          className="object-cover object-center"
           sizes="100vw"
-          quality={90}
+          quality={85}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-black/85 via-black/75 to-black/50" />
-        <div className="relative z-10 mx-auto max-w-3xl px-4">
-          <div className="mb-6 text-left">
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30" />
+        <div className="relative z-10 mx-auto w-[90%] max-w-7xl py-16 md:w-[80%] md:py-24">
+          <div className="max-w-2xl space-y-5 text-left">
             <Breadcrumb items={[]} currentPage="Contacto" inverted />
+            <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">
+              Contacto Movibox Mudanzas
+            </h1>
+            <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 sm:text-lg">
+              Coordiná una consulta sobre mudanzas, fletes o guardamuebles en Córdoba.
+              Dejanos tus datos y contanos qué servicio necesitás.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Button size="lg" asChild variant="whatsapp">
+                <WhatsAppConversionLink href="https://wa.me/5493512586221">
+                  <Image src={wsp} alt="" width={24} height={24} />
+                  Consultar por WhatsApp
+                </WhatsAppConversionLink>
+              </Button>
+              <Button size="lg" asChild>
+                <a href="#formulario">Enviá tu consulta</a>
+              </Button>
+            </div>
           </div>
-          <h1 className="text-5xl font-black text-white drop-shadow-lg md:text-7xl leading-tight">
-            Contacto Movibox Mudanzas
-          </h1>
-          <p className="mt-6 text-lg text-white/90 md:text-xl text-left max-w-prose leading-relaxed">
-            Coordiná una consulta sobre mudanzas, fletes o guardamuebles en Córdoba.
-            Dejanos tus datos y contanos qué servicio necesitás.
-          </p>
         </div>
       </section>
 
       {/* Canales de contacto */}
-      <section className="bg-accent py-32">
-        <div className="container px-4 md:px-6">
+      <section className="bg-background py-16 md:py-20">
+        <div className="mx-auto w-[90%] max-w-7xl md:w-[80%]">
           <ScrollAnimation
             animation="fade-up"
-            className="mx-auto mb-16 max-w-3xl text-center space-y-6"
+            className="mx-auto mb-10 max-w-3xl space-y-4 text-center md:mb-12"
           >
             <span className="inline-block text-sm font-bold uppercase tracking-widest text-primary bg-primary/10 px-3 py-1.5 rounded-full">
               Canales de contacto
             </span>
-            <h2 className="text-balance text-4xl font-black sm:text-5xl text-foreground leading-tight">
+            <h2 className="text-balance text-3xl font-black leading-tight text-primary sm:text-5xl">
               Elegí la vía que prefieras
             </h2>
           <p className="text-lg leading-relaxed text-foreground/80">
@@ -197,7 +207,7 @@ export default function ContactoPage() {
                     href={method.href}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
-                    className="group flex h-full flex-col justify-between rounded-3xl border border-primary/10 bg-white/95 p-6 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                    className="group flex h-full flex-col justify-between rounded-lg bg-white p-6 text-left shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg"
                   >
                     <div className="flex items-center gap-3">
                       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -225,16 +235,16 @@ export default function ContactoPage() {
       </section>
 
       {/* Formulario e información operativa */}
-      <section className="bg-white py-32">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr]">
+      <section id="formulario" className="scroll-mt-24 bg-white py-16 md:py-20">
+        <div className="mx-auto w-[90%] max-w-7xl md:w-[80%]">
+          <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
             <ScrollAnimation animation="fade-up">
               <ContactoForm />
             </ScrollAnimation>
 
             <div className="space-y-8">
               <ScrollAnimation animation="fade-up" delay={120}>
-                <div className="rounded-2xl border-2 border-primary/15 bg-gradient-to-br from-primary/5 to-secondary/5 p-8 shadow-lg shadow-primary/5">
+                <div className="rounded-lg bg-background p-8 shadow-md">
                   <h3 className="text-2xl font-bold text-foreground">
                     Información operativa
                   </h3>
@@ -261,7 +271,7 @@ export default function ContactoPage() {
               <ScrollAnimation animation="fade-up" delay={260}>
                 <div
                   id="ubicacion"
-                  className="overflow-hidden rounded-3xl border border-primary/10 bg-white/95 shadow-lg shadow-primary/5"
+                  className="scroll-mt-24 overflow-hidden rounded-lg bg-white shadow-md"
                 >
                   <div className="p-6">
                     <h3 className="text-xl font-semibold text-foreground">Nuestra base en Córdoba</h3>
@@ -298,13 +308,13 @@ export default function ContactoPage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-muted py-32">
-        <div className="container px-4 md:px-6">
-          <ScrollAnimation animation="fade-up" className="mx-auto mb-16 max-w-3xl text-center space-y-6">
+      <section className="bg-background py-16 md:py-20">
+        <div className="mx-auto w-[90%] max-w-7xl md:w-[80%]">
+          <ScrollAnimation animation="fade-up" className="mx-auto mb-10 max-w-3xl space-y-4 text-center md:mb-12">
             <span className="inline-block text-sm font-bold uppercase tracking-widest text-primary bg-primary/10 px-3 py-1.5 rounded-full">
               Preguntas frecuentes
             </span>
-            <h2 className="text-balance text-4xl font-black sm:text-5xl text-foreground leading-tight">
+            <h2 className="text-balance text-3xl font-black leading-tight text-primary sm:text-5xl">
               Resolvemos tus dudas antes de la mudanza
             </h2>
          <p className="text-lg leading-relaxed text-foreground/80">
@@ -320,10 +330,10 @@ export default function ContactoPage() {
       </section>
 
       {/* Call to action */}
-      <section className="bg-white py-32">
-        <div className="container mx-auto max-w-4xl px-4 text-center md:px-6">
+      <section className="bg-white py-16 md:py-20">
+        <div className="mx-auto w-[90%] max-w-4xl text-center md:w-[80%]">
           <ScrollAnimation animation="fade-up" className="space-y-8">
-            <h2 className="text-4xl font-black sm:text-5xl text-foreground leading-tight">
+            <h2 className="text-3xl font-black leading-tight text-primary sm:text-5xl">
               ¿Listo para coordinar tu mudanza o flete?
             </h2>
         <p className="text-lg leading-relaxed text-foreground/80">

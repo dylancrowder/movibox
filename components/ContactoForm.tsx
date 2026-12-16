@@ -87,7 +87,7 @@ export default function ContactoForm() {
   };
 
   return (
-    <div className="rounded-3xl border border-primary/10 bg-white/95 p-8 shadow-lg shadow-primary/5 backdrop-blur">
+    <div className="rounded-lg border border-primary/10 bg-white p-6 shadow-md sm:p-8">
       <div className="space-y-2">
         <h2 className="text-2xl font-bold text-foreground">Enviá tu consulta</h2>
         <p className="text-sm leading-relaxed text-foreground/70">
