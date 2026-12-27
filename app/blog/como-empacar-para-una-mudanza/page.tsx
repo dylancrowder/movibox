@@ -47,13 +47,10 @@ export default function EmpacarMudanzaPage() {
       {/* Hero */}
       <section className="bg-primary-950 py-20">
         <div className="container px-4 md:px-6">
-          <div className="space-y-6">
+          <div className="space-y-6 text-center md:text-left">
             <h1 className="text-5xl font-black text-white sm:text-6xl leading-tight">
               Cómo Empacar para una Mudanza
             </h1>
-            <p className="text-xl text-white/90 max-w-2xl leading-relaxed">
-              Guía completa con técnicas profesionales, materiales necesarios y recomendaciones de expertos para proteger tus pertenencias.
-            </p>
           </div>
         </div>
       </section>

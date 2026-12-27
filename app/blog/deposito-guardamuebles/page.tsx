@@ -46,9 +46,6 @@ export default function GuardamueblesCostPage() {
           <h1 className="mt-4 text-4xl font-black leading-tight sm:text-5xl">
             ¿Cuánto cuesta un guardamuebles en Córdoba?
           </h1>
-          <p className="mt-5 text-lg text-white/90">
-            Compará el precio mensual según el volumen y consultá qué espacio se adapta a tus pertenencias.
-          </p>
         </div>
       </header>
 

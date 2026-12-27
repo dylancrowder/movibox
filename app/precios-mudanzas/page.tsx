@@ -128,9 +128,6 @@ export default function PreciosMudanzasPage() {
             <h1 className="mt-6 text-4xl font-black leading-tight sm:text-6xl">
               Precios de mudanzas en Córdoba
             </h1>
-            <p className="mt-6 text-xl leading-relaxed text-white/90 sm:text-2xl">
-              Un precio claro, sin sorpresas.
-            </p>
           </div>
         </div>
       </section>

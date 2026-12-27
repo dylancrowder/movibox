@@ -43,9 +43,6 @@ export default function MovingOrFreightArticle() {
           <h1 className="mt-4 text-4xl font-black leading-tight sm:text-5xl">
             Mudanza o flete: diferencias y cómo elegir
           </h1>
-          <p className="mt-5 text-lg text-white/90">
-            Identificá qué tipo de traslado necesitás antes de pedir una cotización.
-          </p>
         </div>
       </header>
 

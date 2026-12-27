@@ -44,13 +44,10 @@ export default function MejorMomentoPage() {
       {/* Hero */}
       <section className="bg-primary-950 py-20">
         <div className="container px-4 md:px-6">
-          <div className="space-y-6">
+          <div className="space-y-6 text-center md:text-left">
             <h1 className="text-5xl font-black text-white sm:text-6xl leading-tight">
               ¿Cuál es el Mejor Momento para Mudarse?
             </h1>
-            <p className="text-xl text-white/90 max-w-2xl leading-relaxed">
-              Análisis detallado de épocas, temporadas y factores clave para elegir el momento ideal de tu mudanza.
-            </p>
           </div>
         </div>
       </section>

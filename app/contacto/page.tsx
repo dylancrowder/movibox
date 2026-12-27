@@ -156,18 +156,14 @@ export default function ContactoPage() {
           className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[85%] bg-gradient-to-r from-black/70 via-black/40 to-transparent"
         />
         <div className="relative z-10 mx-auto w-[90%] max-w-7xl py-16 md:w-[80%] md:py-24">
-          <div className="max-w-2xl space-y-5 text-left">
-            <div className="drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+          <div className="w-full max-w-2xl space-y-5 text-center md:text-left">
+            <div className="flex justify-center drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] md:justify-start">
               <Breadcrumb items={[]} currentPage="Contacto" inverted />
             </div>
             <h1 className="text-4xl font-black leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-6xl">
               Contacto Movibox Mudanzas
             </h1>
-            <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
-              Coordiná una consulta sobre mudanzas, fletes o guardamuebles en Córdoba.
-              Dejanos tus datos y contanos qué servicio necesitás.
-            </p>
-            <div className="flex w-full max-w-md flex-col gap-3 pt-2">
+            <div className="mx-auto flex w-full max-w-md flex-col gap-3 pt-2 md:mx-0">
               <Button size="lg" asChild variant="whatsapp" className="h-auto min-h-14 px-5 py-2.5 text-sm shadow-none hover:shadow-none">
                 <WhatsAppConversionLink href="https://wa.me/5493512586221">
                   <Image src={wsp} alt="" width={24} height={24} className="brightness-0 invert" />
@@ -180,7 +176,7 @@ export default function ContactoPage() {
                 variant="outline"
                 className="h-auto min-h-14 border-2 border-white px-5 py-2.5 text-sm text-white shadow-none hover:bg-white hover:text-primary hover:shadow-none"
               >
-                <a href="#formulario" className="flex items-center gap-3">
+                <a href="#formulario" className="flex items-center justify-center gap-3 md:justify-start">
                   <Send className="!h-6 !w-6" aria-hidden="true" />
                   Enviá tu consulta
                 </a>

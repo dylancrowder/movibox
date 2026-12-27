@@ -215,16 +215,12 @@ export default function Home() {
         <div
           className={`relative z-10 ${containerWidth} pb-32 pt-16 sm:pb-28 md:pb-24`}
         >
-          <div className="flex flex-col items-start text-left md:items-start md:text-left">
+          <div className="flex flex-col items-center text-center md:items-start md:text-left">
             <div className="w-full space-y-5 md:max-w-2xl">
               <h1 className="text-4xl font-black leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-6xl">
                 Mudanzas y guardamuebles en Córdoba
               </h1>
 
-              <p className="max-w-xl text-base font-medium text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
-                Hogares, oficinas y depósitos en Córdoba Capital y provincia.
-                Presupuesto rápido por WhatsApp.
-              </p>
 
               <div className="flex w-full justify-center pt-4 md:justify-start md:pt-2">
                 <HeroButtons />

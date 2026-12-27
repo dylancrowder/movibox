@@ -45,9 +45,6 @@ export default function WhenToUseStoragePage() {
           <h1 className="mt-4 text-4xl font-black leading-tight sm:text-5xl">
             Cuándo conviene usar un guardamuebles
           </h1>
-          <p className="mt-5 text-lg text-white/90">
-            Un recurso para organizar una mudanza, una reforma o un cambio de vivienda.
-          </p>
         </div>
       </header>
 

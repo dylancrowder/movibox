@@ -191,9 +191,6 @@ export default function FAQPage() {
             <h1 className="text-5xl font-black text-white sm:text-6xl leading-tight">
               Preguntas Frecuentes
             </h1>
-            <p className="mx-auto max-w-2xl text-lg text-white/90 leading-relaxed">
-              Resolvemos tus dudas sobre mudanzas, guardamuebles y fletes en Córdoba Capital y provincia.
-            </p>
           </div>
         </div>
       </section>

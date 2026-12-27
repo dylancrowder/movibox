@@ -161,9 +161,6 @@ export default function BlogHomePage() {
           <h1 className="text-4xl font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] md:text-6xl">
             Blog de Movibox Mudanzas
           </h1>
-          <p className="mt-4 text-lg text-white/85 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] md:text-xl">
-            Guías prácticas para organizar mudanzas, comparar servicios de traslado y guardar muebles en Córdoba.
-          </p>
         </div>
       </section>
 

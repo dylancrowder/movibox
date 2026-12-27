@@ -354,7 +354,7 @@ export default function MudanzasPage() {
           <div
             className={`${containerWidth} relative z-10 pb-32 pt-16 sm:pb-28 md:pb-24`}
           >
-            <div className="flex flex-col items-start text-left">
+            <div className="flex flex-col items-center text-center md:items-start md:text-left">
               <div className="w-full space-y-5 md:max-w-2xl">
                 <h1
                   id="hero-title"
@@ -363,13 +363,7 @@ export default function MudanzasPage() {
                   Mudanzas en Córdoba
                 </h1>
 
-                <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
-                  Mudanzas de casas, departamentos y oficinas en Córdoba Capital
-                  y provincia. Camión, ayudantes y protección para tus muebles.
-                  Pedí tu presupuesto por WhatsApp.
-                </p>
-
-                <div className="flex w-full justify-center pt-4 md:justify-start md:pt-2">
+                <div className="flex w-full justify-center md:justify-start">
                   <HeroButtons
                     whatsappMessage="Hola, quiero cotizar una mudanza en Córdoba. ¿Me pasan un presupuesto?"
                     whatsappLabel="Cotizar mi mudanza"

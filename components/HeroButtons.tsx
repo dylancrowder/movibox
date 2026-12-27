@@ -54,7 +54,7 @@ export default function HeroButtons({
           asChild
           variant="outline"
           size="lg"
-          className="h-auto min-h-14 w-full whitespace-normal border-2 border-white px-5 py-2.5 text-left text-sm font-bold text-white shadow-none hover:bg-white hover:text-primary hover:shadow-none lg:w-auto lg:whitespace-nowrap"
+          className="h-auto min-h-14 w-full whitespace-normal border-2 border-white px-5 py-2.5 text-left text-sm font-bold text-white shadow-none hover:bg-white hover:text-primary hover:shadow-none lg:w-auto lg:whitespace-nowrap lg:translate-y-2"
         >
           <Link href="tel:+5493512586221" className="flex w-full items-center justify-center gap-2 lg:w-auto">
             <Phone className="!h-6 !w-6" />

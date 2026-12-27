@@ -260,19 +260,14 @@ export default function FletesPage() {
           />
 
           <div className={`${containerWidth} relative z-10 pb-24 pt-16`}>
-            <div className="flex flex-col items-start text-left md:items-start md:text-left">
-              <div className="space-y-5 md:max-w-2xl">
+            <div className="flex flex-col items-center text-center md:items-start md:text-left">
+              <div className="w-full space-y-5 md:max-w-2xl">
                 <h1 className="text-4xl font-black leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-6xl">
                   Fletes y minifletes en Córdoba
                 </h1>
 
-                <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
-                  Trasladamos muebles, electrodomésticos, compras y mercadería.
-                  Con chofer incluido y ayudantes según lo que necesites
-                  trasladar.
-                </p>
 
-                <div className="w-full pt-1">
+                <div className="flex w-full justify-center pt-1 md:justify-start">
                   <HeroButtons
                     whatsappMessage={whatsappMessage}
                     whatsappLabel="Presupuesto por WhatsApp"
