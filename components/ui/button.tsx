@@ -5,16 +5,16 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-bold ring-offset-background transition-all duration-200 [&_svg]:pointer-events-none [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+  "inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-bold ring-offset-background transition-all duration-200 [&_svg]:pointer-events-none [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       variant: {
         primary:
-          "bg-secondary text-white shadow-card hover:-translate-y-px hover:bg-secondary-600 hover:shadow-card-hover active:translate-y-0 active:shadow-card",
+          "bg-secondary text-white shadow-none hover:-translate-y-px hover:bg-secondary-600 hover:shadow-none active:translate-y-0 active:shadow-none",
         secondary:
-          "bg-primary text-white shadow-card hover:-translate-y-px hover:bg-primary-600 hover:shadow-card-hover active:translate-y-0 active:shadow-card",
+          "bg-primary text-white shadow-none hover:-translate-y-px hover:bg-primary-600 hover:shadow-none active:translate-y-0 active:shadow-none",
         whatsapp:
-          "bg-whatsapp text-white shadow-card hover:-translate-y-px hover:bg-whatsapp-600 hover:shadow-card-hover active:translate-y-0 active:shadow-card",
+          "bg-secondary text-white shadow-none hover:-translate-y-px hover:bg-secondary-600 hover:shadow-none active:translate-y-0 active:shadow-none",
         navigation:
           "h-10 px-0 text-primary shadow-none hover:text-primary-600 hover:underline hover:underline-offset-4",
         tertiary:
@@ -24,7 +24,7 @@ const buttonVariants = cva(
         ghost:
           "text-primary shadow-none hover:bg-primary-50 hover:text-primary-700",
         destructive:
-          "bg-error text-white shadow-card hover:-translate-y-px hover:bg-red-700 hover:shadow-card-hover active:translate-y-0",
+          "bg-error text-white shadow-none hover:-translate-y-px hover:bg-red-700 hover:shadow-none active:translate-y-0",
         link:
           "h-auto px-0 text-primary underline-offset-4 shadow-none hover:underline",
       },

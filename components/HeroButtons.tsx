@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Phone } from "lucide-react";
-import wsp from "@/public/images/iconos/whatsapp.webp";
+import { Clock3, Phone } from "lucide-react";
 import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
 
 interface HeroButtonsProps {
@@ -19,41 +18,43 @@ export default function HeroButtons({
   )}`;
 
   return (
-    <div className="mx-0 mt-8 flex w-full max-w-xs flex-col items-start gap-4 sm:max-w-none sm:flex-row sm:justify-start">
-      {/* WhatsApp - Verde */}
+    <div className="mx-0 mt-6 flex w-full max-w-xs flex-col items-start gap-2">
+      <p className="mb-1 flex items-center gap-2 text-base font-medium text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
+        <Clock3 className="!h-7 !w-7 shrink-0" aria-hidden="true" />
+        <span>
+          Respuesta en menos de <strong>5 minutos</strong>
+        </span>
+      </p>
       <Button
         asChild
         variant="whatsapp"
         size="lg"
-        className="h-auto min-h-12 w-full whitespace-normal rounded-md px-5 py-3 text-center text-sm font-bold sm:w-auto"
+        className="h-auto min-h-14 w-full whitespace-normal px-5 py-2.5 text-left text-sm font-bold shadow-none hover:shadow-none"
       >
         <WhatsAppConversionLink
           href={whatsappUrl}
-          className="flex items-center gap-2"
+          className="flex w-full items-center justify-center gap-2"
         >
           <Image
-            src={wsp}
-            alt="WhatsApp"
-            width={20}
-            height={20}
-            priority
+            src="/images/iconos/wsp.png"
+            alt=""
+            width={24}
+            height={24}
+            className="brightness-0 invert"
           />
           {whatsappLabel}
-          <ArrowRight className="h-4 w-4 shrink-0" />
         </WhatsAppConversionLink>
       </Button>
 
-      {/* Llamar - Secondary (visible on dark overlay) */}
       <Button
         asChild
-        variant="secondary"
+        variant="outline"
         size="lg"
-        className="h-auto min-h-12 w-full whitespace-normal rounded-md px-5 py-3 text-center text-sm font-bold sm:w-auto"
+        className="h-auto min-h-14 w-full whitespace-normal border-2 border-white px-5 py-2.5 text-left text-sm font-bold text-white shadow-none hover:bg-white hover:text-primary hover:shadow-none"
       >
-        <Link href="tel:+5493512586221" className="flex items-center gap-2">
-          <Phone className="h-4 w-4" />
+        <Link href="tel:+5493512586221" className="flex w-full items-center justify-center gap-2">
+          <Phone className="!h-6 !w-6" />
           Llamar ahora
-          <ArrowRight className="h-4 w-4 shrink-0" />
         </Link>
       </Button>
     </div>

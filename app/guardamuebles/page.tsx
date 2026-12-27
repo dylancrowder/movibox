@@ -20,7 +20,7 @@ import { STORAGE_MONTHLY_PLANS } from "@/lib/commercial-data";
 
 import image_header from "@/public/galpon.webp";
 import headerchacra from "@/public/images/header/headerchacra.webp";
-import wsp from "@/public/images/iconos/whatsapp.webp";
+import wsp from "@/public/images/iconos/wsp.png";
 import box from "@/public/images/guardamuebles/box.jpg";
 import box2 from "@/public/images/guardamuebles/box2.jpeg";
 
@@ -79,10 +79,10 @@ export const metadata: Metadata = {
 const containerWidth = "mx-auto w-[90%] md:w-[80%] max-w-7xl";
 
 const primaryButtonClass =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-secondary px-6 text-sm font-bold text-white shadow-card transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] hover:-translate-y-px hover:bg-secondary-600 hover:shadow-card-hover active:translate-y-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-secondary px-6 text-sm font-bold text-white shadow-none transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] hover:-translate-y-px hover:bg-secondary-600 hover:shadow-none active:translate-y-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2";
 
 const outlineButtonClass =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-sm border border-primary bg-white px-6 text-sm font-bold text-primary shadow-none transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] hover:-translate-y-px hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-primary bg-white px-6 text-sm font-bold text-primary shadow-none transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] hover:-translate-y-px hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2";
 
 const casosUso = [
   {
@@ -249,18 +249,21 @@ export default function GuardamueblesPage() {
             quality={60}
           />
 
-          <div className="absolute inset-0 bg-black/60" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[85%] bg-gradient-to-r from-black/70 via-black/40 to-transparent"
+          />
 
           <div
             className={`${containerWidth} relative z-10 pb-32 pt-16 sm:pb-28 md:pb-24`}
           >
             <div className="flex flex-col items-start text-left">
               <div className="w-full space-y-5 md:max-w-2xl">
-                <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">
+                <h1 className="text-4xl font-black leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-6xl">
                   Guardamuebles en Córdoba
                 </h1>
 
-                <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 sm:text-lg">
+                <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
                   Guardá tus muebles y pertenencias en un espacio propio. Elegí
                   entre opciones de 5, 10 y 15 m³ con contratación mensual.
                 </p>
@@ -460,7 +463,7 @@ export default function GuardamueblesPage() {
             alt="WhatsApp"
             width={22}
             height={22}
-            className="h-5 w-5 object-contain"
+            className="h-5 w-5 object-contain brightness-0 invert"
           />
 
           Consultar por este servicio
@@ -640,7 +643,7 @@ export default function GuardamueblesPage() {
                     alt="WhatsApp"
                     width={22}
                     height={22}
-                    className="h-5 w-5 object-contain"
+                    className="h-5 w-5 object-contain brightness-0 invert"
                   />
                   Consultar por WhatsApp
                   <ArrowRight className="h-4 w-4 shrink-0" />

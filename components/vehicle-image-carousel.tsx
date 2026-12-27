@@ -51,7 +51,7 @@ export function VehicleImageCarousel({
           type="button"
           onClick={showPrevious}
           aria-label="Ver vehículo anterior"
-          className="absolute left-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow-md transition hover:bg-white"
+          className="absolute left-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary transition hover:bg-white"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -59,11 +59,11 @@ export function VehicleImageCarousel({
           type="button"
           onClick={showNext}
           aria-label="Ver vehículo siguiente"
-          className="absolute right-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow-md transition hover:bg-white"
+          className="absolute right-4 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary transition hover:bg-white"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
-        <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2 rounded-full bg-white/90 px-3 py-2 shadow-md">
+        <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2 rounded-full bg-white/90 px-3 py-2">
           {vehicles.map((vehicle, index) => (
             <button
               key={vehicle.src}

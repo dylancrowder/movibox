@@ -56,7 +56,6 @@ export default function BlogArticle() {
           sizes="100vw"
           quality={90}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/70 to-black/50" />
         <div className="relative z-10 mx-auto max-w-3xl px-4">
           <Link 
             href="/blog"
@@ -65,10 +64,10 @@ export default function BlogArticle() {
             <ArrowLeft className="h-4 w-4" />
             Volver al blog
           </Link>
-          <h1 className="text-4xl font-black text-white drop-shadow-lg md:text-6xl leading-tight">
+          <h1 className="text-4xl font-black leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] md:text-6xl">
             Errores Comunes al Contratar una Mudanza
           </h1>
-          <p className="mt-4 text-lg text-white/85 md:text-xl flex items-center justify-center gap-4">
+          <p className="mt-4 flex items-center justify-center gap-4 text-lg text-white/85 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] md:text-xl">
             <span className="flex items-center gap-2"><Clock className="h-5 w-5" /> Lectura: 9 min</span>
             <span className="flex items-center gap-2"><AlertCircle className="h-5 w-5" /> Evita estos errores</span>
           </p>
@@ -305,8 +304,12 @@ export default function BlogArticle() {
               <Button size="lg" asChild>
                 <Link href="/contacto">Solicitar presupuesto</Link>
               </Button>
-              <Button size="lg" asChild variant="whatsapp" className="text-white font-semibold rounded-lg flex items-center gap-3 shadow-none border border-black">
-                <WhatsAppConversionLink href="https://wa.me/5493512586221?text=Hola%20Movibox%2C%20vengo%20de%20Google%20Ads.%20Necesito%20mudanza%20en%20C%C3%B3rdoba.%20%C2%BFMe%20pueden%20hacer%20presupuesto%3F">
+              <Button size="lg" asChild variant="whatsapp" className="font-semibold">
+                <WhatsAppConversionLink
+                  href="https://wa.me/5493512586221?text=Hola%20Movibox%2C%20vengo%20de%20Google%20Ads.%20Necesito%20mudanza%20en%20C%C3%B3rdoba.%20%C2%BFMe%20pueden%20hacer%20presupuesto%3F"
+                  className="flex items-center gap-3"
+                >
+                  <Image src="/images/iconos/wsp.png" alt="" width={24} height={24} className="brightness-0 invert" />
                   Consultar por WhatsApp
                 </WhatsAppConversionLink>
               </Button>

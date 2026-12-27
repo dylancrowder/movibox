@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ScrollAnimation } from "@/components/scroll-animation";
-import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, MessageCircle, Send } from "lucide-react";
 
 import ContactoForm from "@/components/ContactoForm";
 import FAQ from "@/components/FAQ";
 import { Button } from "@/components/ui/button";
 import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
-import wsp from "@/public/images/iconos/whatsapp.webp";
+import wsp from "@/public/images/iconos/wsp.png";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { createBreadcrumbJsonLd } from "@/lib/seo";
 
@@ -151,26 +151,39 @@ export default function ContactoPage() {
           sizes="100vw"
           quality={85}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[85%] bg-gradient-to-r from-black/70 via-black/40 to-transparent"
+        />
         <div className="relative z-10 mx-auto w-[90%] max-w-7xl py-16 md:w-[80%] md:py-24">
           <div className="max-w-2xl space-y-5 text-left">
-            <Breadcrumb items={[]} currentPage="Contacto" inverted />
-            <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">
+            <div className="drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+              <Breadcrumb items={[]} currentPage="Contacto" inverted />
+            </div>
+            <h1 className="text-4xl font-black leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-6xl">
               Contacto Movibox Mudanzas
             </h1>
-            <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 sm:text-lg">
+            <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
               Coordiná una consulta sobre mudanzas, fletes o guardamuebles en Córdoba.
               Dejanos tus datos y contanos qué servicio necesitás.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button size="lg" asChild variant="whatsapp">
+            <div className="flex w-full max-w-md flex-col gap-3 pt-2">
+              <Button size="lg" asChild variant="whatsapp" className="h-auto min-h-14 px-5 py-2.5 text-sm shadow-none hover:shadow-none">
                 <WhatsAppConversionLink href="https://wa.me/5493512586221">
-                  <Image src={wsp} alt="" width={24} height={24} />
+                  <Image src={wsp} alt="" width={24} height={24} className="brightness-0 invert" />
                   Consultar por WhatsApp
                 </WhatsAppConversionLink>
               </Button>
-              <Button size="lg" asChild>
-                <a href="#formulario">Enviá tu consulta</a>
+              <Button
+                size="lg"
+                asChild
+                variant="outline"
+                className="h-auto min-h-14 border-2 border-white px-5 py-2.5 text-sm text-white shadow-none hover:bg-white hover:text-primary hover:shadow-none"
+              >
+                <a href="#formulario" className="flex items-center gap-3">
+                  <Send className="!h-6 !w-6" aria-hidden="true" />
+                  Enviá tu consulta
+                </a>
               </Button>
             </div>
           </div>
@@ -346,7 +359,7 @@ export default function ContactoPage() {
               </Button>
               <Button size="lg" asChild variant="whatsapp">
                 <WhatsAppConversionLink href="https://wa.me/5493512586221">
-                  <Image src={wsp} alt="WhatsApp" width={24} height={24} />
+                  <Image src={wsp} alt="WhatsApp" width={24} height={24} className="brightness-0 invert" />
                   Consultar por WhatsApp
                 </WhatsAppConversionLink>
               </Button>

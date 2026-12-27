@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 // ANCHO GENERAL DE TODAS LAS SECCIONES
 const containerWidth = "mx-auto w-[90%] md:w-[80%] max-w-7xl";
 const homeButtonClass =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-sm px-6 text-sm font-bold shadow-card transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2 active:translate-y-0 hover:-translate-y-px";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold shadow-none transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2 active:translate-y-0 hover:-translate-y-px";
 const googleReviewsUrl =
   "https://share.google/HgF8uA5kwawwJXYdq";
 
@@ -207,18 +207,21 @@ export default function Home() {
           quality={60}
         />
 
-        <div className="absolute inset-0 bg-black/60" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[85%] bg-gradient-to-r from-black/70 via-black/40 to-transparent"
+        />
 
         <div
           className={`relative z-10 ${containerWidth} pb-32 pt-16 sm:pb-28 md:pb-24`}
         >
           <div className="flex flex-col items-start text-left md:items-start md:text-left">
             <div className="w-full space-y-5 md:max-w-2xl">
-              <h1 className="text-4xl font-black leading-tight text-white sm:text-6xl">
+              <h1 className="text-4xl font-black leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-6xl">
                 Mudanzas y guardamuebles en Córdoba
               </h1>
 
-              <p className="max-w-xl text-base font-medium text-white/90 sm:text-lg">
+              <p className="max-w-xl text-base font-medium text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
                 Hogares, oficinas y depósitos en Córdoba Capital y provincia.
                 Presupuesto rápido por WhatsApp.
               </p>

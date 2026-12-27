@@ -38,7 +38,7 @@ export default function GuardamueblesCostPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className="bg-primary-700 px-4 py-20 text-center text-white sm:py-28">
+      <header className="bg-primary-950 px-4 py-20 text-center text-white sm:py-28">
         <div className="mx-auto max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-widest text-white/80">
             Guía de guardamuebles
@@ -135,8 +135,9 @@ export default function GuardamueblesCostPage() {
             </p>
             <WhatsAppConversionLink
               href="https://wa.me/5493512586221?text=Hola%2C%20quiero%20consultar%20por%20un%20guardamuebles%20en%20C%C3%B3rdoba."
-              className="mt-5 inline-flex rounded-md bg-primary px-5 py-3 font-semibold text-white hover:bg-primary/90"
+              className="mt-5 inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-secondary px-6 py-3 font-semibold text-white transition hover:bg-secondary-600"
             >
+              <Image src="/images/iconos/wsp.png" alt="" width={24} height={24} className="brightness-0 invert" />
               Consultar por WhatsApp
             </WhatsAppConversionLink>
           </div>

@@ -1,6 +1,6 @@
 // app/layout.tsx
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Manrope } from "next/font/google";
 import "@/app/globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Footer from "@/components/Footer";
@@ -10,7 +10,7 @@ import { Suspense } from "react";
 import Script from "next/script";
 import { ConversionTracking } from "@/components/ConversionTracking";
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin"],
   display: "swap",
   preload: true
@@ -202,7 +202,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
 
-      <body className={inter.className}>
+      <body className={manrope.className}>
         <ThemeProvider attribute="class" defaultTheme="light">
           <Navbar />
           <ConversionTracking />

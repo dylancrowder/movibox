@@ -202,7 +202,7 @@ export default function ContactoForm() {
           type="submit"
           size="lg"
           disabled={isSubmitting}
-          className="w-full font-semibold shadow-lg shadow-primary/20"
+          className="w-full font-semibold shadow-none hover:shadow-none"
         >
           {isSubmitting ? "Enviando consulta..." : "Enviar mensaje"}
         </Button>

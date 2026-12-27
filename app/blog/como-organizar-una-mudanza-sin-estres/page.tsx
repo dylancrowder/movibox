@@ -8,7 +8,6 @@ import image_header from "@/public/logisticas.webp";
 import mudanzaImage from "@/public/images/webimages/pexels-tima-miroshnichenko-6169181.webp";
 import { blogArticleMetadata, blogPostJsonLd } from "@/lib/seo";
 import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
-import wsp from "@/public/images/iconos/whatsapp.webp";
 
 const SLUG = "como-organizar-una-mudanza-sin-estres";
 
@@ -57,7 +56,6 @@ export default function BlogArticle() {
           sizes="100vw"
           quality={90}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/70 to-black/50" />
         <div className="relative z-10 mx-auto max-w-3xl px-4">
           <Link 
             href="/blog"
@@ -66,10 +64,10 @@ export default function BlogArticle() {
             <ArrowLeft className="h-4 w-4" />
             Volver al blog
           </Link>
-          <h1 className="text-4xl font-black text-white drop-shadow-lg md:text-6xl leading-tight">
+          <h1 className="text-4xl font-black leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] md:text-6xl">
             Cómo Organizar una Mudanza sin Estrés
           </h1>
-          <p className="mt-4 text-lg text-white/85 md:text-xl flex items-center justify-center gap-4">
+          <p className="mt-4 flex items-center justify-center gap-4 text-lg text-white/85 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] md:text-xl">
             <span className="flex items-center gap-2"><Clock className="h-5 w-5" /> Lectura: 8 min</span>
             <span className="flex items-center gap-2"><Truck className="h-5 w-5" /> Guía completa</span>
           </p>
@@ -262,7 +260,8 @@ export default function BlogArticle() {
                 <Link href="/contacto">Solicitar presupuesto</Link>
               </Button>
               <Button size="lg" asChild variant="whatsapp">
-                <WhatsAppConversionLink href="https://wa.me/5493512586221">
+                <WhatsAppConversionLink href="https://wa.me/5493512586221" className="flex items-center gap-3">
+                  <Image src="/images/iconos/wsp.png" alt="" width={24} height={24} className="brightness-0 invert" />
                   Consultar por WhatsApp
                 </WhatsAppConversionLink>
               </Button>

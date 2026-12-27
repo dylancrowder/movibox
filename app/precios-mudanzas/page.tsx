@@ -7,7 +7,7 @@ import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { createBreadcrumbJsonLd } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
-import wsp from "@/public/images/iconos/whatsapp.webp";
+import wsp from "@/public/images/iconos/wsp.png";
 import {
   MOVING_HOURLY_PRICE_ARS,
   formatARS,
@@ -97,7 +97,7 @@ function WhatsAppButton({
   return (
     <Button asChild variant="whatsapp" size="lg" className={className}>
       <WhatsAppConversionLink href={href} className="flex items-center gap-3">
-        <Image src={wsp} alt="WhatsApp" width={28} height={28} />
+        <Image src={wsp} alt="WhatsApp" width={28} height={28} className="brightness-0 invert" />
         Consultar por WhatsApp
       </WhatsAppConversionLink>
     </Button>
@@ -112,7 +112,7 @@ export default function PreciosMudanzasPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema) }}
       />
 
-      <section className="bg-primary-700 pb-16 pt-32 text-white sm:pb-24 sm:pt-40">
+      <section className="bg-primary-950 pb-16 pt-32 text-white sm:pb-24 sm:pt-40">
         <div className="container mx-auto max-w-7xl px-4 md:px-6">
           <div className="mb-8">
             <Breadcrumb

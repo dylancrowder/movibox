@@ -35,7 +35,7 @@ export default function MovingOrFreightArticle() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <header className="bg-primary-700 px-4 py-20 text-center text-white sm:py-28">
+      <header className="bg-primary-950 px-4 py-20 text-center text-white sm:py-28">
         <div className="mx-auto max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-widest text-white/80">
             Guía de transporte

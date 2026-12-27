@@ -42,7 +42,7 @@ export default function MejorMomentoPage() {
       />
 
       {/* Hero */}
-      <section className="bg-gradient-to-br from-primary/95 to-primary/80 py-20">
+      <section className="bg-primary-950 py-20">
         <div className="container px-4 md:px-6">
           <div className="space-y-6">
             <h1 className="text-5xl font-black text-white sm:text-6xl leading-tight">

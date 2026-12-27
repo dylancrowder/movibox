@@ -4,7 +4,7 @@ import FAQ from "@/components/FAQ";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import wsp from "@/public/images/iconos/whatsapp.webp";
+import wsp from "@/public/images/iconos/wsp.png";
 import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { createBreadcrumbJsonLd } from "@/lib/seo";
@@ -178,7 +178,7 @@ export default function FAQPage() {
       />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary/95 to-primary/80 py-20">
+      <section className="bg-primary-950 py-20">
         <div className="container px-4 md:px-6">
           <div className="mb-8">
             <Breadcrumb
@@ -298,7 +298,7 @@ export default function FAQPage() {
                 variant="whatsapp"
               >
                 <WhatsAppConversionLink href="https://wa.me/5493512586221" className="flex items-center gap-2">
-                  <Image src={wsp} alt="WhatsApp" width={24} height={24} />
+                  <Image src={wsp} alt="WhatsApp" width={24} height={24} className="brightness-0 invert" />
                   Escribir por WhatsApp
                 </WhatsAppConversionLink>
               </Button>
@@ -318,9 +318,9 @@ export default function FAQPage() {
               Somos tu opción en Córdoba para mudanzas y guardamuebles con camión y galpón.
             </p>
 
-            <Button size="lg" asChild variant="whatsapp" className="bg-[#25D366] hover:bg-[#1da852] text-white font-semibold gap-2">
+            <Button size="lg" asChild variant="whatsapp" className="font-semibold">
               <WhatsAppConversionLink href="https://wa.me/5493512586221?text=Hola,%20después%20de%20revisar%20las%20preguntas%20frecuentes,%20tengo%20más%20dudas%20y%20quiero%20solicitar%20un%20servicio." className="flex items-center gap-2">
-                <Image src={wsp} alt="WhatsApp" width={20} height={20} />
+                <Image src={wsp} alt="WhatsApp" width={20} height={20} className="brightness-0 invert" />
                 Habla con nosotros
               </WhatsAppConversionLink>
             </Button>

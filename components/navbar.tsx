@@ -45,12 +45,12 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b border-white/20 bg-primary shadow-lg shadow-primary/20 transition-transform duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-primary shadow-lg shadow-black/20 transition-transform duration-300 ${
         isVisible ? "translate-y-0" : "lg:-translate-y-full"
       }`}
     >
       <div className="container px-4 md:px-6">
-        <div className="flex items-center justify-between py-4">
+        <div className="flex items-center justify-between py-3">
           {/* Logo */}
           <Link
             href="/"
@@ -60,9 +60,9 @@ export function Navbar() {
             <Image
               src="https://cdn.builder.io/api/v1/image/assets%2F8b62ca2d48894c09820e34e091dc7d21%2F8820e1eb1eec4260809fb46e01336d8d?format=webp&width=800&height=1200"
               alt="Movibox Mudanzas - Empresa de mudanzas y transporte en Córdoba"
-              width={180}
-              height={60}
-              className="object-contain"
+              width={320}
+              height={107}
+              className="h-auto w-[min(64vw,320px)] object-contain"
               quality={60}
 
             />
@@ -97,10 +97,11 @@ export function Navbar() {
             <SheetTrigger asChild className="lg:hidden">
               <Button
                 variant="ghost"
-                className="text-white hover:bg-white/10 hover:text-white"
+                size="icon"
+                className="!h-12 !w-12 text-white hover:bg-white/10 hover:text-white"
                 aria-label="Abrir menú"
               >
-                <Menu className="!h-6 !w-6" />
+                <Menu className="!h-8 !w-8" />
               </Button>
             </SheetTrigger>
 

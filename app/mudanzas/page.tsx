@@ -16,7 +16,7 @@ import FAQ from "@/components/FAQ";
 import HeroButtons from "@/components/HeroButtons";
 import { WhatsAppConversionLink } from "@/components/WhatsAppConversionLink";
 import { VehicleImageCarousel } from "@/components/vehicle-image-carousel";
-import wsp from "@/public/images/iconos/whatsapp.webp";
+import wsp from "@/public/images/iconos/wsp.png";
 
 /* =========================================================
    CONSTANTES
@@ -108,11 +108,11 @@ export const metadata: Metadata = {
 ========================================================= */
 const containerWidth = "mx-auto w-[90%] md:w-[80%] max-w-7xl";
 const homeButtonClass =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-sm px-6 text-sm font-bold shadow-card transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2 active:translate-y-0 hover:-translate-y-px";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-bold shadow-none transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2 active:translate-y-0 hover:-translate-y-px";
 const primaryButtonClass =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-secondary px-6 text-sm font-bold text-white shadow-card transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] hover:-translate-y-px hover:bg-secondary-600 hover:shadow-card-hover active:translate-y-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-secondary px-6 text-sm font-bold text-white shadow-none transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] hover:-translate-y-px hover:bg-secondary-600 hover:shadow-none active:translate-y-0 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2";
 const outlineButtonClass =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-sm border border-primary bg-white px-6 text-sm font-bold text-primary shadow-none transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] hover:-translate-y-px hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-full border border-primary bg-white px-6 text-sm font-bold text-primary shadow-none transition-all duration-200 [&_svg]:size-[18px] [&_svg]:shrink-0 [&_svg]:stroke-[1.8] hover:-translate-y-px hover:bg-primary hover:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-secondary/35 focus-visible:ring-offset-2";
 const inlineLinkClass =
   "font-semibold underline underline-offset-4 hover:no-underline";
 
@@ -346,7 +346,10 @@ export default function MudanzasPage() {
             quality={60}
           />
 
-          <div className="absolute inset-0 bg-black/60" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[85%] bg-gradient-to-r from-black/70 via-black/40 to-transparent"
+          />
 
           <div
             className={`${containerWidth} relative z-10 pb-32 pt-16 sm:pb-28 md:pb-24`}
@@ -355,12 +358,12 @@ export default function MudanzasPage() {
               <div className="w-full space-y-5 md:max-w-2xl">
                 <h1
                   id="hero-title"
-                  className="text-4xl font-black leading-tight text-white sm:text-6xl"
+                  className="text-4xl font-black leading-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-6xl"
                 >
                   Mudanzas en Córdoba
                 </h1>
 
-                <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 sm:text-lg">
+                <p className="max-w-xl text-base font-medium leading-relaxed text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
                   Mudanzas de casas, departamentos y oficinas en Córdoba Capital
                   y provincia. Camión, ayudantes y protección para tus muebles.
                   Pedí tu presupuesto por WhatsApp.
@@ -506,14 +509,14 @@ export default function MudanzasPage() {
                     href={waLink(
                       "Hola 👋, quería consultar por una mudanza. ¿Me cuentan cómo trabajan y me pasan un presupuesto?",
                     )}
-                    className={`${primaryButtonClass} w-full rounded-lg bg-secondary text-white hover:bg-secondary/90`}
+                    className={`${primaryButtonClass} max-w-full bg-secondary text-white hover:bg-secondary/90`}
                   >
                     <Image
                       src={wsp}
                       alt=""
                       width={24}
                       height={24}
-                      className="h-5 w-5 object-contain"
+                      className="h-5 w-5 object-contain brightness-0 invert"
                     />
                     Presupuesto por WhatsApp
                     <ArrowRight className="h-4 w-4 shrink-0" />
@@ -686,7 +689,7 @@ export default function MudanzasPage() {
                     alt=""
                     width={22}
                     height={22}
-                    className="h-5 w-5 object-contain"
+                    className="h-5 w-5 object-contain brightness-0 invert"
                   />
                   Consultar por mi mudanza
                   <ArrowRight className="h-4 w-4 shrink-0" />
@@ -750,7 +753,7 @@ export default function MudanzasPage() {
                       alt=""
                       width={24}
                       height={24}
-                      className="h-5 w-5 object-contain"
+                      className="h-5 w-5 object-contain brightness-0 invert"
                     />
                     Presupuesto por WhatsApp
                     <ArrowRight className="h-4 w-4 shrink-0" />

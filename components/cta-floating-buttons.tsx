@@ -49,9 +49,8 @@ export function CtaFloatingButtons() {
                 <Button
                   variant={button.variant}
                   size="sm"
-                  className="h-12 w-full border border-white/30 backdrop-blur-sm md:w-auto"
+                  className="h-12 w-full md:w-auto"
                 >
-                  <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                   <Icon className="h-4 w-4 relative z-10 transition-transform group-hover:scale-125 group-hover:-translate-y-1 flex-shrink-0" />
                   <span className="relative z-10 text-center md:text-left whitespace-normal md:whitespace-nowrap">{button.label}</span>
                 </Button>

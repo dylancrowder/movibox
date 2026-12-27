@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { ScrollAnimation } from "@/components/scroll-animation";
 import { Button } from "@/components/ui/button";
-import wsp from "@/public/images/iconos/whatsapp.webp";
+import wsp from "@/public/images/iconos/wsp.png";
 import mudanzaImage from "@/public/images/webimages/pexels-tima-miroshnichenko-6169181.webp"
 import camion from "@/public/images/webimages/camion_blog.webp"
 import deposito from "@/public/images/webimages/hombre-de-tiro-medio-trabajando-en-almacen.webp"
@@ -154,15 +154,14 @@ export default function BlogHomePage() {
           sizes="100vw"
           quality={90}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/70 to-black/50" />
         <div className="relative z-10 mx-auto max-w-3xl px-4">
-          <div className="mb-6 text-left">
+          <div className="mb-6 text-left drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
             <Breadcrumb items={[]} currentPage="Blog" inverted />
           </div>
-          <h1 className="text-4xl font-bold text-white drop-shadow-lg md:text-6xl">
+          <h1 className="text-4xl font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] md:text-6xl">
             Blog de Movibox Mudanzas
           </h1>
-          <p className="mt-4 text-lg text-white/85 md:text-xl">
+          <p className="mt-4 text-lg text-white/85 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] md:text-xl">
             Guías prácticas para organizar mudanzas, comparar servicios de traslado y guardar muebles en Córdoba.
           </p>
         </div>
@@ -257,9 +256,9 @@ export default function BlogHomePage() {
             <p className="text-lg text-muted-foreground">
               Mudanzas y guardamuebles en Córdoba Capital y provincia. Presupuesto sin cargo.
             </p>
-            <Button size="lg" asChild variant="whatsapp" className="bg-[#25D366] hover:bg-[#1da852] text-white font-semibold gap-2">
+            <Button size="lg" asChild variant="whatsapp" className="font-semibold">
               <WhatsAppConversionLink href="https://wa.me/5493512586221?text=Hola%20Movibox%2C%20encontr%C3%A9%20sus%20servicios%20en%20Google%20Ads.%20%C2%BFMe%20pueden%20asesorar%20sobre%20mudanzas%20o%20guardamuebles%3F" className="flex items-center gap-2">
-                <Image src={wsp} alt="WhatsApp" width={20} height={20} />
+                <Image src={wsp} alt="WhatsApp" width={20} height={20} className="brightness-0 invert" />
                 Consultar servicios
               </WhatsAppConversionLink>
             </Button>
