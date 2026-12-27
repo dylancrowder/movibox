@@ -18,45 +18,47 @@ export default function HeroButtons({
   )}`;
 
   return (
-    <div className="mx-0 mt-6 flex w-full max-w-xs flex-col items-start gap-2">
+    <div className="mx-0 mt-6 flex w-full max-w-xs flex-col items-start gap-2 lg:w-fit lg:max-w-none">
       <p className="mb-1 flex items-center gap-2 text-base font-medium text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
         <Clock3 className="!h-7 !w-7 shrink-0" aria-hidden="true" />
         <span>
           Respuesta en menos de <strong>5 minutos</strong>
         </span>
       </p>
-      <Button
-        asChild
-        variant="whatsapp"
-        size="lg"
-        className="h-auto min-h-14 w-full whitespace-normal px-5 py-2.5 text-left text-sm font-bold shadow-none hover:shadow-none"
-      >
-        <WhatsAppConversionLink
-          href={whatsappUrl}
-          className="flex w-full items-center justify-center gap-2"
+      <div className="flex w-full flex-col gap-2 lg:w-fit lg:flex-row">
+        <Button
+          asChild
+          variant="whatsapp"
+          size="lg"
+          className="h-auto min-h-14 w-full whitespace-normal px-5 py-2.5 text-left text-sm font-bold shadow-none hover:shadow-none lg:w-auto lg:whitespace-nowrap"
         >
-          <Image
-            src="/images/iconos/wsp.png"
-            alt=""
-            width={24}
-            height={24}
-            className="brightness-0 invert"
-          />
-          {whatsappLabel}
-        </WhatsAppConversionLink>
-      </Button>
+          <WhatsAppConversionLink
+            href={whatsappUrl}
+            className="flex w-full items-center justify-center gap-2 lg:w-auto"
+          >
+            <Image
+              src="/images/iconos/wsp.png"
+              alt=""
+              width={24}
+              height={24}
+              className="brightness-0 invert"
+            />
+            {whatsappLabel}
+          </WhatsAppConversionLink>
+        </Button>
 
-      <Button
-        asChild
-        variant="outline"
-        size="lg"
-        className="h-auto min-h-14 w-full whitespace-normal border-2 border-white px-5 py-2.5 text-left text-sm font-bold text-white shadow-none hover:bg-white hover:text-primary hover:shadow-none"
-      >
-        <Link href="tel:+5493512586221" className="flex w-full items-center justify-center gap-2">
-          <Phone className="!h-6 !w-6" />
-          Llamar ahora
-        </Link>
-      </Button>
+        <Button
+          asChild
+          variant="outline"
+          size="lg"
+          className="h-auto min-h-14 w-full whitespace-normal border-2 border-white px-5 py-2.5 text-left text-sm font-bold text-white shadow-none hover:bg-white hover:text-primary hover:shadow-none lg:w-auto lg:whitespace-nowrap"
+        >
+          <Link href="tel:+5493512586221" className="flex w-full items-center justify-center gap-2 lg:w-auto">
+            <Phone className="!h-6 !w-6" />
+            Llamar ahora
+          </Link>
+        </Button>
+      </div>
     </div>
   );
 }

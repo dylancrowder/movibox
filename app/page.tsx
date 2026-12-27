@@ -308,13 +308,12 @@ export default function Home() {
                       {servicio.descripcion}
                     </p>
 
-                    {/* BOTÓN VER SERVICIO EN AZUL SUTIL */}
                     <div className="mt-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-md border border-white/25 bg-primary/90 px-3.5 py-1.5 text-xs font-bold tracking-wide text-white shadow-sm transition-all duration-300 group-hover:border-white/50 group-hover:bg-primary sm:text-sm">
+                      <span className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full bg-secondary px-4 text-xs font-bold text-white shadow-none transition-all duration-200 group-hover:-translate-y-px group-hover:bg-secondary-600">
                         Ver servicio
                         <ArrowRight
                           aria-hidden="true"
-                          className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                         />
                       </span>
                     </div>

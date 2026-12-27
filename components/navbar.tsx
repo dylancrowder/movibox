@@ -62,7 +62,7 @@ export function Navbar() {
               alt="Movibox Mudanzas - Empresa de mudanzas y transporte en Córdoba"
               width={320}
               height={107}
-              className="h-auto w-[min(64vw,320px)] object-contain"
+              className="h-auto w-[min(52vw,200px)] object-contain lg:w-[220px]"
               quality={60}
 
             />
