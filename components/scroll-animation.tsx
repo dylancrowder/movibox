@@ -1,6 +1,8 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
+import { gsap } from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 interface ScrollAnimationProps {
   children: React.ReactNode
@@ -17,48 +19,54 @@ export function ScrollAnimation({
   delay = 0,
   threshold = 0.1,
 }: ScrollAnimationProps) {
-  const [isVisible, setIsVisible] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold },
-    )
+    const element = ref.current
+    if (!element) return
 
-    if (ref.current) observer.observe(ref.current)
+    gsap.registerPlugin(ScrollTrigger)
+    const context = gsap.context(() => {
+      const media = gsap.matchMedia()
 
-    return () => observer.disconnect()
-  }, [threshold])
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const from = {
+          "fade-up": { autoAlpha: 0, y: 24 },
+          "fade-in": { autoAlpha: 0 },
+          "slide-in-right": { autoAlpha: 0, x: 24 },
+          "slide-in-left": { autoAlpha: 0, x: -24 },
+          "zoom-in": { autoAlpha: 0, scale: 0.95 },
+        }[animation]
 
-  const baseClasses =
-    "will-change-[opacity,transform] transition-opacity transition-transform duration-700"
+        gsap.fromTo(
+          element,
+          from,
+          {
+            autoAlpha: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 0.7,
+            delay: delay / 1000,
+            ease: "power2.out",
+            clearProps: "transform,opacity,visibility",
+            scrollTrigger: {
+              trigger: element,
+              start: `top ${Math.round((1 - threshold) * 100)}%`,
+              once: true,
+            },
+          }
+        )
+      })
 
-  const hiddenState = {
-    "fade-up": "opacity-0 translate-y-6",
-    "fade-in": "opacity-0",
-    "slide-in-right": "opacity-0 translate-x-6",
-    "slide-in-left": "opacity-0 -translate-x-6",
-    "zoom-in": "opacity-0 scale-95",
-  }[animation]
+      return () => media.revert()
+    }, element)
 
-  const visibleState = "opacity-100 translate-x-0 translate-y-0 scale-100"
+    return () => context.revert()
+  }, [animation, delay, threshold])
 
   return (
-    <div
-      ref={ref}
-      className={`
-        ${className}
-        ${baseClasses}
-        ${isVisible ? visibleState : hiddenState}
-      `}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
+    <div ref={ref} data-gsap-managed className={className}>
       {children}
     </div>
   )

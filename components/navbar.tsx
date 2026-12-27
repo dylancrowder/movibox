@@ -45,6 +45,7 @@ export function Navbar() {
 
   return (
     <header
+      data-gsap-navbar
       className={`fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-primary shadow-lg shadow-black/20 transition-transform duration-300 ${
         isVisible ? "translate-y-0" : "lg:-translate-y-full"
       }`}

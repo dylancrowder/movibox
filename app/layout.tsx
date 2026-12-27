@@ -9,6 +9,7 @@ import { Navbar } from "@/components/navbar";
 import { Suspense } from "react";
 import Script from "next/script";
 import { ConversionTracking } from "@/components/ConversionTracking";
+import { ScrollAnimations } from "@/components/ScrollAnimations";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -205,6 +206,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={manrope.className}>
         <ThemeProvider attribute="class" defaultTheme="light">
           <Navbar />
+          <ScrollAnimations />
           <ConversionTracking />
 
           {/* Google Tag Manager (noscript) */}

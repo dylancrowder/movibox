@@ -18,14 +18,17 @@ export default function HeroButtons({
   )}`;
 
   return (
-    <div className="mx-0 mt-6 flex w-full max-w-xs flex-col items-start gap-2 lg:w-fit lg:max-w-none">
+    <div
+      data-gsap-hero-cta
+      className="mx-0 mt-6 flex w-full max-w-xs flex-col items-start gap-2 lg:w-fit lg:max-w-none"
+    >
       <p className="mb-1 flex items-center gap-2 text-base font-medium text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
         <Clock3 className="!h-7 !w-7 shrink-0" aria-hidden="true" />
         <span>
           Respuesta en menos de <strong>5 minutos</strong>
         </span>
       </p>
-      <div className="flex w-full flex-col gap-2 lg:w-fit lg:flex-row">
+      <div className="flex w-full flex-col gap-2 lg:w-fit lg:flex-row lg:gap-4">
         <Button
           asChild
           variant="whatsapp"

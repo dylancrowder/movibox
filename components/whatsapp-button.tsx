@@ -61,7 +61,13 @@ export function WhatsAppButton() {
         : "Solicitar presupuesto de mudanza por WhatsApp";
 
     return (
-      <Button asChild variant="whatsapp" size="icon" className={buttonClasses}>
+      <Button
+        asChild
+        variant="whatsapp"
+        size="icon"
+        className={buttonClasses}
+        data-gsap-floating-cta
+      >
         <WhatsAppConversionLink
           href={`https://wa.me/5493512586221?text=${encodedMessage}`}
           title={title}
@@ -84,6 +90,7 @@ export function WhatsAppButton() {
       variant="whatsapp"
       size="icon"
       className={buttonClasses}
+      data-gsap-floating-cta
       title="Contacto por WhatsApp – Mudanzas y fletes en Córdoba"
       aria-label="Contactar por WhatsApp para mudanzas y fletes en Córdoba"
     >

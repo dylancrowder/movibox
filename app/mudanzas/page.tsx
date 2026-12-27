@@ -534,11 +534,15 @@ export default function MudanzasPage() {
             ¿CÓMO AGENDAR TU MUDANZA?
         ====================================================== */}
         <section
+          data-gsap-sequence
           aria-labelledby="como-agendar-title"
           className="bg-background py-16 md:py-20"
         >
           <div className={containerWidth}>
-            <div className="mb-12 text-center md:mb-14">
+            <div
+              data-gsap-sequence-heading
+              className="mb-12 text-center md:mb-14"
+            >
               <h2
                 id="como-agendar-title"
                 className="text-3xl font-black leading-tight text-primary sm:text-5xl"
@@ -562,6 +566,7 @@ export default function MudanzasPage() {
                   className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full overflow-visible lg:block"
                 >
                   <path
+                    data-gsap-route-segment="1"
                     d="M396 80 H668 Q748 80 748 160 V192"
                     fill="none"
                     stroke="#2563EB"
@@ -571,6 +576,7 @@ export default function MudanzasPage() {
                     opacity="0.55"
                   />
                   <path
+                    data-gsap-route-segment="2"
                     d="M748 352 V384 Q748 464 668 464 H396"
                     fill="none"
                     stroke="#2563EB"
@@ -579,16 +585,43 @@ export default function MudanzasPage() {
                     strokeLinecap="round"
                     opacity="0.55"
                   />
-                  <circle cx="396" cy="80" r="4" fill="#FF6A13" />
-                  <circle cx="748" cy="192" r="4" fill="#FF6A13" />
-                  <circle cx="748" cy="352" r="4" fill="#FF6A13" />
-                  <circle cx="396" cy="464" r="4" fill="#FF6A13" />
+                  <circle
+                    data-gsap-step-dot="1"
+                    cx="396"
+                    cy="80"
+                    r="4"
+                    fill="#FF6A13"
+                  />
+                  <circle
+                    data-gsap-step-dot="2"
+                    cx="748"
+                    cy="192"
+                    r="4"
+                    fill="#FF6A13"
+                  />
+                  <circle
+                    data-gsap-step-dot="2"
+                    cx="748"
+                    cy="352"
+                    r="4"
+                    fill="#FF6A13"
+                  />
+                  <circle
+                    data-gsap-step-dot="3"
+                    cx="396"
+                    cy="464"
+                    r="4"
+                    fill="#FF6A13"
+                  />
                 </svg>
 
                 <ol className="relative z-10 grid grid-cols-1 lg:grid-cols-[44%_56%] lg:grid-rows-[160px_160px_160px] lg:gap-y-8">
                   {/* PASO 1 */}
                   <li className="contents">
-                    <article className="flex min-h-[160px] w-full flex-col justify-center rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:col-start-1 lg:row-start-1 lg:w-[90%]">
+                    <article
+                      data-gsap-step
+                      className="flex min-h-[160px] w-full flex-col justify-center rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:col-start-1 lg:row-start-1 lg:w-[90%]"
+                    >
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-xl font-black tracking-tight text-primary">
                           01
@@ -608,17 +641,24 @@ export default function MudanzasPage() {
                   </li>
 
                   <div
+                    data-gsap-step-connector="1"
                     aria-hidden="true"
                     className="flex flex-col items-center py-1.5 lg:hidden"
                   >
                     <div className="h-2 w-2 rounded-full bg-secondary" />
-                    <div className="h-7 w-0 border-l-2 border-dashed border-primary/35" />
+                    <div
+                      data-gsap-connector-line
+                      className="h-7 w-0 border-l-2 border-dashed border-primary/35"
+                    />
                     <div className="h-1.5 w-1.5 rounded-full bg-primary/45" />
                   </div>
 
                   {/* PASO 2 */}
                   <li className="contents">
-                    <article className="flex min-h-[160px] w-full flex-col justify-center rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:col-start-2 lg:row-start-2 lg:w-[90%] lg:justify-self-end">
+                    <article
+                      data-gsap-step
+                      className="flex min-h-[160px] w-full flex-col justify-center rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:col-start-2 lg:row-start-2 lg:w-[90%] lg:justify-self-end"
+                    >
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-xl font-black tracking-tight text-primary">
                           02
@@ -638,17 +678,24 @@ export default function MudanzasPage() {
                   </li>
 
                   <div
+                    data-gsap-step-connector="2"
                     aria-hidden="true"
                     className="flex flex-col items-center py-1.5 lg:hidden"
                   >
                     <div className="h-2 w-2 rounded-full bg-secondary" />
-                    <div className="h-7 w-0 border-l-2 border-dashed border-primary/35" />
+                    <div
+                      data-gsap-connector-line
+                      className="h-7 w-0 border-l-2 border-dashed border-primary/35"
+                    />
                     <div className="h-1.5 w-1.5 rounded-full bg-primary/45" />
                   </div>
 
                   {/* PASO 3 */}
                   <li className="contents">
-                    <article className="flex min-h-[160px] w-full flex-col justify-center rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:col-start-1 lg:row-start-3 lg:w-[90%]">
+                    <article
+                      data-gsap-step
+                      className="flex min-h-[160px] w-full flex-col justify-center rounded-xl border border-primary/15 bg-[#EEF4FF] p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-7 lg:col-start-1 lg:row-start-3 lg:w-[90%]"
+                    >
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-xl font-black tracking-tight text-primary">
                           03
@@ -670,14 +717,21 @@ export default function MudanzasPage() {
               </div>
 
               <div
+                data-gsap-step-connector="3"
                 aria-hidden="true"
                 className="flex flex-col items-center pb-1 pt-1.5 lg:hidden"
               >
                 <div className="h-1.5 w-1.5 rounded-full bg-secondary/80" />
-                <div className="h-5 w-0 border-l-2 border-dashed border-primary/30" />
+                <div
+                  data-gsap-connector-line
+                  className="h-5 w-0 border-l-2 border-dashed border-primary/30"
+                />
               </div>
 
-              <div className="mt-3 flex justify-center lg:mt-10">
+              <div
+                data-gsap-sequence-cta
+                className="mt-3 flex justify-center lg:mt-10"
+              >
                 <WhatsAppConversionLink
                   href={waLink(
                     "Hola, quiero consultar por una mudanza. Necesito un presupuesto.",
