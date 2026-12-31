@@ -14,19 +14,19 @@ const boxDetailsByVolume: Record<
   }
 > = {
   5: {
-    src: "/images/guardamuebles/box-5m3.png",
+    src: "/images/guardamuebles/box-5m3.webp",
     alt: "Box de guardamuebles de 5 m³ de Movibox",
     capacityText:
       "Ideal para guardar cajas, una mudanza chica o cosas que necesitás liberar por un tiempo.",
   },
   10: {
-    src: "/images/guardamuebles/box-10m3.png",
+    src: "/images/guardamuebles/box-10m3.webp",
     alt: "Box de guardamuebles de 10 m³ de Movibox",
     capacityText:
       "Ideal para departamento de estudiantes o de persona sola, con muebles y cajas.",
   },
   15: {
-    src: "/images/guardamuebles/box-15m3.png",
+    src: "/images/guardamuebles/box-15m3.webp",
     alt: "Box de guardamuebles de 15 m³ de Movibox",
     capacityText:
       "Ideal para casa grande o familiar, con más lugar para muebles, electrodomésticos y cajas.",
@@ -44,7 +44,7 @@ export function SpaceCalculator() {
 
   const current = plans[activeIndex];
   const detail = boxDetailsByVolume[current.volumeM3] ?? {
-    src: "/images/guardamuebles/box-10m3.png",
+    src: "/images/guardamuebles/box-10m3.webp",
     alt: `Box de guardamuebles de ${current.volumeM3} m³ de Movibox`,
     capacityText: current.description,
   };

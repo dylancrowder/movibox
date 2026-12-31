@@ -72,21 +72,21 @@ const servicios = [
 // BENEFICIOS / CUIDADOS
 const beneficios = [
   {
-    imagen: "/images/iconos/Paquete protegido con escudo y manos.png",
+    imagen: "/images/iconos/Paquete protegido con escudo y manos.webp",
     alt: "Paquete protegido durante la mudanza",
     titulo: "Trabajo cuidadoso",
     descripcion:
       "Manipulamos cada objeto con atención, desde la carga hasta la descarga.",
   },
   {
-    imagen: "/images/iconos/Escudo protector con paquete isométrico.png",
+    imagen: "/images/iconos/Escudo protector con paquete isométrico.webp",
     alt: "Escudo protegiendo un paquete",
     titulo: "Protección en cada detalle",
     descripcion:
       "Utilizamos mantas, fajas y elementos de protección para cuidar tus muebles durante el traslado.",
   },
   {
-    imagen: "/images/iconos/Ícono de depósito con candado naranja.png",
+    imagen: "/images/iconos/Ícono de depósito con candado naranja.webp",
     alt: "Depósito con candado",
     titulo: "Servicio de guardamuebles",
     descripcion:

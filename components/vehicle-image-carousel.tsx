@@ -10,7 +10,7 @@ const vehicles = [
     alt: "Camioneta blanca chica de Movibox",
   },
   {
-    src: "/images/camion/camionazul.png",
+    src: "/images/camion/camionazul.webp",
     alt: "Camión azul de Movibox para mudanzas y fletes",
   },
 ];

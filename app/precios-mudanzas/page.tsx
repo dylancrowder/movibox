@@ -193,7 +193,7 @@ export default function PreciosMudanzasPage() {
            <ScrollAnimation animation="slide-in-right">
   <div className="relative overflow-hidden rounded-md border border-neutral-300 bg-white shadow-card">
     <Image
-      src="/images/webimages/cobertura-cordoba.png"
+      src="/images/webimages/cobertura-cordoba.webp"
       alt="Zona de cobertura de mudanzas en Córdoba Capital"
       width={1200}
       height={900}
